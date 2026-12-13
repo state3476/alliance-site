@@ -1,0 +1,58 @@
+name: 名簿の更新とサイト公開
+
+on:
+  schedule:
+    - cron: "10 19 * * *"   # 毎日 04:10（日本時間）
+  workflow_dispatch:         # 手動実行ボタン
+  push:
+    branches: [main]         # お知らせ・編成などを編集したときは公開だけ行う
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 前回のデータを復元
+        uses: actions/cache/restore@v4
+        with:
+          path: public/data
+          key: alliance-data-${{ github.run_id }}
+          restore-keys: alliance-data-
+
+      - name: 名簿を取得
+        if: github.event_name != 'push'
+        env:
+          WOS_API_KEY: ${{ secrets.WOS_API_KEY }}
+        run: node scripts/fetch.mjs
+
+      - name: データを保存（キャッシュ）
+        if: always() && github.event_name != 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: public/data
+          key: alliance-data-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
