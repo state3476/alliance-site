@@ -1,0 +1,18 @@
+{
+  "tag": "",
+  "name": "",
+  "kid": 3476,
+  "catchphrase": "",
+  "intro": "",
+  "officers": [
+    { "role": "R5（盟主）", "name": "" },
+    { "role": "R4", "name": "" }
+  ],
+  "policy": [],
+  "active_hours": "",
+  "recruiting": "",
+  "links": [
+    { "label": "王国ポータル", "url": "https://state3476.github.io/" },
+    { "label": "Discord", "url": "" }
+  ]
+}

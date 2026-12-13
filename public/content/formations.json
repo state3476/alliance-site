@@ -1,0 +1,21 @@
+{
+  "note": "イベントごとの出撃メンバーです。兵器・峡谷は1軍団あたり出撃30人・補欠10人までです。",
+  "layout": { "label": "都市配置図", "url": "", "note": "配置図ツールで作った図へのリンクを入れてください。" },
+  "events": [
+    {
+      "title": "兵器（熔鉱炉争奪戦）",
+      "date": "",
+      "legions": [
+        { "name": "第1軍団", "time": "", "combatants": [], "substitutes": [] },
+        { "name": "第2軍団", "time": "", "combatants": [], "substitutes": [] }
+      ]
+    },
+    {
+      "title": "峡谷",
+      "date": "",
+      "legions": [
+        { "name": "第1軍団", "time": "", "combatants": [], "substitutes": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>同盟サイト</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF2F6;
+    --surface: #FFFFFF;
+    --ink: #142233;
+    --muted: #5E7084;
+    --line: #D5DEE8;
+    --band: #102A43;
+    --band-ink: #E8F1FA;
+    --band-muted: #9FB6CC;
+    --accent: #2F80C8;
+    --accent-soft: #D7E8F7;
+    --flame: #D9772B;
+    --flame-soft: #F7DEC8;
+    --ok: #2E8B57;
+    --down: #C0473A;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1622; --surface: #12212F; --ink: #E3ECF5; --muted: #93A7BB; --line: #22364A;
+      --band: #071019; --band-ink: #E3ECF5; --band-muted: #7F96AC;
+      --accent: #6CB2F0; --accent-soft: #173450; --flame: #F0A060; --flame-soft: #4A2E17;
+      --ok: #5CC28A; --down: #F07C70;
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+    font-size: 15px; line-height: 1.65;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--flame); outline-offset: 2px; border-radius: 3px; }
+  .num { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+
+  /* ヘッダー */
+  header.band { background: var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top, 0px); }
+  header.band .in { max-width: 1100px; margin: 0 auto; padding: 14px 20px 0; }
+  .brandrow { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 18px; color: var(--band-ink); }
+  .brand .num { font-size: 26px; font-weight: 700; margin-right: 6px; letter-spacing: .02em; }
+  .updated { margin-left: auto; font-size: 12px; color: var(--band-muted); }
+  nav.tabs { display: flex; gap: 4px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs a {
+    color: var(--band-muted); padding: 8px 14px 10px; font-size: 14px; white-space: nowrap;
+    border-bottom: 3px solid transparent;
+  }
+  nav.tabs a:hover { color: var(--band-ink); text-decoration: none; }
+  nav.tabs a[aria-current=page] { color: var(--band-ink); border-bottom-color: var(--flame); font-weight: 700; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 22px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; line-height: 1.35; }
+  h2 { font-size: 17px; margin: 34px 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  h2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .lead { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .dim { color: var(--muted); font-size: 12px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 14px 0 6px; }
+  .stats div { padding: 10px 14px; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+  .stats dt { font-size: 12px; color: var(--muted); }
+  .stats dd { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.2; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  .note { font-size: 13px; color: var(--muted); padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; background: var(--surface); margin: 8px 0 14px; }
+  .note b { color: var(--ink); }
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  th { font-size: 12px; font-weight: 500; color: var(--muted); background: color-mix(in srgb, var(--bg) 60%, var(--surface)); }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable[aria-sort=descending]::after { content: " ▼"; font-size: 9px; }
+  th.sortable[aria-sort=ascending]::after { content: " ▲"; font-size: 9px; }
+  td.r, th.r { text-align: right; }
+  td.wrap { white-space: normal; min-width: 7.5em; }
+  td .num { font-size: 16px; }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 40%, transparent); }
+  .rk { color: var(--muted); width: 3em; }
+  h1 .tag { font-size: 1.05em; }
+  .tag { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+
+  .bar { display: grid; grid-template-columns: minmax(80px, 1fr) 5.4em; align-items: center; gap: 10px; min-width: 180px; }
+  .bar i { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar i b { display: block; height: 100%; background: var(--accent); }
+  .bar > span { text-align: right; }
+
+  .delta { font-size: 12px; }
+  .delta.up { color: var(--ok); }
+  .delta.down { color: var(--down); }
+
+  .pill { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); line-height: 1.7; }
+  .pill.r5 { border-color: var(--flame); color: var(--flame); font-weight: 700; }
+  .pill.r4 { border-color: var(--accent); color: var(--accent); }
+
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  .seg button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .seg button[aria-selected=true] { border-color: var(--flame); color: var(--flame); font-weight: 700; }
+
+  .toolsrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
+  input[type=search] { font: inherit; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); width: min(280px, 100%); }
+  button.more { font: inherit; font-size: 14px; padding: 7px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; margin-top: 10px; }
+
+  /* 日程 */
+  .events { display: grid; gap: 10px; }
+  .ev { display: grid; grid-template-columns: 7.5em 1fr; gap: 14px; padding: 12px 14px; align-items: start; }
+  .ev .when { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .ev .when b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 22px; color: var(--ink); font-weight: 700; }
+  .ev h3 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ev p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .ev.now { border-color: var(--flame); box-shadow: inset 4px 0 0 var(--flame); }
+  .kind { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .kind.svs, .kind.castle { background: var(--flame-soft); color: var(--flame); }
+  details.past summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 18px 0 10px; }
+
+  /* ルール・ツール */
+  .rules { display: grid; gap: 12px; }
+  .rules section { padding: 14px 16px; }
+  .rules h3 { margin: 0 0 6px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+  .rules ul { margin: 0; padding-left: 1.3em; }
+  .rules li { margin: 2px 0; }
+  .status { font-size: 11px; padding: 1px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+  .status.ok { border-color: var(--ok); color: var(--ok); }
+  .toolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .tool { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .tool h3 { margin: 0; font-size: 16px; }
+  .tool p { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+  .tool .go { margin-top: 8px; font-size: 14px; }
+  .tool.off { opacity: .65; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0 24px; }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 560px) {
+    main { padding: 16px 14px 56px; }
+    header.band .in { padding: 12px 14px 0; }
+    .ev { grid-template-columns: 1fr; gap: 4px; }
+    .ev .when b { display: inline; margin-right: 6px; }
+    th, td { padding: 7px 9px; }
+    .bar { grid-template-columns: 1fr; min-width: 0; }
+    .bar i { display: none; }
+    .hsp { display: none; }
+  }
+
+  /* 同盟サイト用 */
+  code { font-size: 12px; padding: 1px 5px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+  .notices { display: grid; gap: 10px; }
+  .notice { padding: 12px 14px; }
+  .notice h3 { margin: 2px 0 4px; font-size: 16px; }
+  .notice p { margin: 0; font-size: 14px; }
+  .notice.pinned { border-color: var(--flame); box-shadow: inset 4px 0 0 var(--flame); }
+  .about { padding: 6px 16px; }
+  .about dl { margin: 0; display: grid; grid-template-columns: 7em 1fr; }
+  .about dt, .about dd { padding: 9px 0; border-bottom: 1px solid var(--line); margin: 0; font-size: 14px; }
+  .about dt { color: var(--muted); font-size: 13px; }
+  .about dl > :nth-last-child(-n+2) { border-bottom: 0; }
+  .about ul { margin: 0; padding-left: 1.2em; }
+  .layoutcard { padding: 12px 16px; margin: 6px 0 4px; }
+  .layoutcard h3 { margin: 0 0 4px; font-size: 15px; }
+  .legions { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .legion { padding: 12px 16px; }
+  .legion h3 { margin: 0 0 8px; font-size: 16px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .legion .cols { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+  .legion h4 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .cnt { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .cnt .num { font-size: 18px; color: var(--ink); margin-right: 1px; }
+  .cnt.over, .cnt.over .num { color: var(--down); font-weight: 700; }
+  ol.names { margin: 0; padding-left: 1.6em; font-size: 14px; columns: 2; column-gap: 16px; }
+  .legion .cols > div:last-child ol.names { columns: 1; }
+  @media (max-width: 560px) { .legion .cols { grid-template-columns: 1fr; } .about dl { grid-template-columns: 6em 1fr; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <div class="brandrow">
+      <a class="brand" href="#/" id="brand">同盟サイト</a>
+      <span class="updated" id="updated"></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#/">ホーム</a>
+      <a href="#/members">名簿</a>
+      <a href="#/formations">編成・配置</a>
+      <a href="#/tools">ツール</a>
+    </nav>
+  </div>
+</header>
+<main id="app"><p class="dim">読み込み中…</p></main>
+<footer>非公式のファンサイトです。Century Games Pte. Ltd. とは関係ありません。名簿のデータは Whiteout Stats API から毎日取得しています。</footer>
+
+<script>
+"use strict";
+const app = document.getElementById("app");
+
+const cache = new Map();
+async function load(rel) {
+  if (cache.has(rel)) return cache.get(rel);
+  const p = fetch(rel, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  cache.set(rel, p);
+  return p;
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const int = n => (n == null || n === "" || isNaN(n) ? "–" : Number(n).toLocaleString("ja-JP"));
+function jp(n) {
+  if (n == null || n === "" || isNaN(n)) return "–";
+  n = Number(n); const a = Math.abs(n);
+  if (a >= 1e8) return Number((n / 1e8).toFixed(a >= 1e10 ? 0 : 2)).toLocaleString("ja-JP") + "億";
+  if (a >= 1e4) return Number((n / 1e4).toFixed(a >= 1e6 ? 0 : 1)).toLocaleString("ja-JP") + "万";
+  return n.toLocaleString("ja-JP");
+}
+function ago(iso) {
+  if (!iso) return "";
+  return new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+}
+function bar(v, max) {
+  const pct = max > 0 && v ? Math.max(2, Math.round((Number(v) / max) * 100)) : 0;
+  return `<div class="bar"><i><b style="width:${pct}%"></b></i><span class="num">${jp(v)}</span></div>`;
+}
+function rankPill(label, rank) {
+  const r = Number(rank) || 0;
+  return `<span class="pill ${r === 5 ? "r5" : r === 4 ? "r4" : ""}">${esc(label || (r ? "R" + r : "–"))}</span>`;
+}
+const filled = v => v != null && String(v).trim() !== "";
+const SETUP = `<div class="note"><b>準備中</b>：所属同盟が決まったら、<code>config.json</code> の <code>tag</code> に同盟タグを入れると、翌日から名簿が自動で表示されます。</div>`;
+
+// 並べ替えできる表
+function sortableTable({ columns, rows, initialSort, pageSize = 100, filter }) {
+  const wrap = document.createElement("div");
+  let sort = { ...initialSort }, shown = pageSize;
+  const val = (r, c) => (c.sortVal ? c.sortVal(r) : r[c.key]);
+  function render() {
+    const f = filter ? filter() : () => true;
+    let list = rows.filter(f);
+    const col = columns.find(c => c.key === sort.key);
+    if (col) list = [...list].sort((a, b) => {
+      const x = val(a, col), y = val(b, col);
+      const nx = x == null || x === "", ny = y == null || y === "";
+      if (nx || ny) return nx === ny ? 0 : nx ? 1 : -1;
+      const c = typeof x === "number" || typeof y === "number" ? Number(x) - Number(y) : String(x).localeCompare(String(y), "ja");
+      return sort.dir === "asc" ? c : -c;
+    });
+    const maxes = {};
+    for (const c of columns) if (c.bar) maxes[c.key] = Math.max(0, ...list.map(r => Number(r[c.key]) || 0));
+    wrap.innerHTML = `<div class="tablewrap"><table><thead><tr>${columns.map(c =>
+      `<th class="${c.r ? "r " : ""}${c.sp === false ? "hsp " : ""}${c.nosort ? "" : "sortable"}" data-k="${c.key}" ${c.nosort ? "" : `tabindex="0" aria-sort="${sort.key === c.key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}"`}>${c.label}</th>`).join("")}</tr></thead>
+      <tbody>${list.slice(0, shown).map((r, i) => `<tr>${columns.map(c => `<td class="${c.r ? "r" : ""}${c.sp === false ? " hsp" : ""}${c.cls ? " " + c.cls : ""}">${c.cell(r, i, maxes[c.key])}</td>`).join("")}</tr>`).join("") ||
+      `<tr><td colspan="${columns.length}" class="dim">該当なし</td></tr>`}</tbody></table></div>
+      ${list.length > shown ? `<button type="button" class="more">さらに表示（残り ${list.length - shown} 件）</button>` : ""}`;
+    wrap.querySelectorAll("th.sortable").forEach(th => {
+      const go = () => { const k = th.dataset.k; sort = { key: k, dir: sort.key === k && sort.dir === "desc" ? "asc" : "desc" }; render(); };
+      th.onclick = go; th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+    });
+    const more = wrap.querySelector("button.more");
+    if (more) more.onclick = () => { shown += pageSize; render(); };
+  }
+  render();
+  wrap.rerender = render;
+  return wrap;
+}
+
+// ---------- ホーム（紹介・お知らせ） ----------
+async function viewHome() {
+  const [a, n, roster] = await Promise.all([load("content/alliance.json"), load("content/notices.json"), load("data/roster.json")]);
+  const tag = a?.tag || roster?.alliance?.abbr || "";
+  const name = a?.name || roster?.alliance?.name || "";
+  const ready = filled(tag) || filled(name);
+  const notices = [...(n?.notices || [])].sort((x, y) => (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0) || String(y.date || "").localeCompare(String(x.date || "")));
+  const officers = (a?.officers || []).filter(o => filled(o.name));
+  const stat = (label, v) => `<div><dt>${label}</dt><dd class="num">${v}</dd></div>`;
+  const placeholder = t => `<span class="dim">（${t}）</span>`;
+  app.innerHTML = `
+    <h1>${ready ? `${tag ? `<span class="tag">[${esc(tag)}]</span> ` : ""}${esc(name)}` : "同盟名（未設定）"}</h1>
+    <p class="lead">${filled(a?.catchphrase) ? esc(a.catchphrase) : "王国" + esc(a?.kid ?? "") + "の同盟です。"}</p>
+    ${roster ? `<dl class="stats">
+      ${stat("同盟戦力", jp(roster.alliance?.power))}
+      ${stat("王国内順位", roster.alliance?.power_rank ? int(roster.alliance.power_rank) + "位" : "–")}
+      ${stat("メンバー", int(roster.alliance?.count ?? roster.members?.length))}
+    </dl>` : ""}
+    <div class="grid2">
+      <div>
+        <h2>お知らせ</h2>
+        <div class="notices">${notices.length ? notices.map(x => `
+          <article class="card notice${x.pinned ? " pinned" : ""}">
+            <div class="dim">${x.pinned ? "📌 " : ""}${esc(x.date || "")}</div>
+            <h3>${esc(x.title || "")}</h3>
+            ${x.body ? `<p>${esc(x.body).replace(/\n/g, "<br>")}</p>` : ""}
+          </article>`).join("") : `<div class="note">お知らせはまだありません。</div>`}</div>
+      </div>
+      <div>
+        <h2>同盟について</h2>
+        <section class="card about">
+          <dl>
+            <dt>紹介</dt><dd>${filled(a?.intro) ? esc(a.intro).replace(/\n/g, "<br>") : placeholder("未設定")}</dd>
+            <dt>役職</dt><dd>${officers.length ? officers.map(o => `${esc(o.role)}：${esc(o.name)}`).join("<br>") : placeholder("未設定")}</dd>
+            <dt>方針</dt><dd>${(a?.policy || []).length ? `<ul>${a.policy.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : placeholder("未設定")}</dd>
+            <dt>主な活動時間</dt><dd>${filled(a?.active_hours) ? esc(a.active_hours) : placeholder("未設定")}</dd>
+            <dt>募集</dt><dd>${filled(a?.recruiting) ? esc(a.recruiting) : placeholder("未設定")}</dd>
+          </dl>
+        </section>
+      </div>
+    </div>`;
+}
+
+// ---------- 名簿 ----------
+async function viewMembers() {
+  const [roster, lab, extra, cfgMeta] = await Promise.all([load("data/roster.json"), load("data/labyrinth.json"), load("content/members.json"), load("data/meta.json")]);
+  if (!roster) { app.innerHTML = `<h1>名簿</h1>` + SETUP; return; }
+  const L = new Map((lab?.rows || []).map(r => [String(r.uid), r]));
+  const X = extra?.extra || {};
+  const m = (roster.members || []).map(x => {
+    const l = L.get(String(x.uid)); const e = X[x.nick_name] || {};
+    return { ...x, _lab: l?.score ?? null, _labRank: l?.rank ?? null, _time: e.time || "", _role: e.role || "", _note: e.note || "" };
+  });
+  const hasExtra = m.some(x => x._time || x._role || x._note);
+  app.innerHTML = `
+    <h1>名簿</h1>
+    <p class="lead">${int(m.length)}人　更新 ${ago(roster.updated_at)}。地底探検は王国内の上位${L.size}人の記録で、それより下の人は「圏外」です。</p>
+    <div class="toolsrow"><input type="search" id="q" placeholder="領主を検索" autocomplete="off" aria-label="領主を検索"></div>
+    <div id="list"></div>
+    ${hasExtra ? "" : `<p class="dim" style="margin-top:12px">活動時間・担当・メモは <code>content/members.json</code> に書くと表示されます。</p>`}`;
+  const q = app.querySelector("#q");
+  const table = sortableTable({
+    rows: m, initialSort: { key: "alliance_rank", dir: "desc" },
+    filter: () => { const v = q.value.trim().toLowerCase(); return r => !v || String(r.nick_name || "").toLowerCase().includes(v); },
+    columns: [
+      { key: "nick_name", label: "領主", cls: "wrap", cell: r => esc(r.nick_name) },
+      { key: "alliance_rank", label: "階級", sortVal: r => Number(r.alliance_rank) || 0, cell: r => rankPill(r.alliance_rank_label, r.alliance_rank) },
+      { key: "_lab", label: "地底探検", r: true, cell: r => r._lab != null ? `<span class="num">${int(r._lab)}</span> <span class="dim">${r._labRank}位</span>` : `<span class="dim">圏外</span>` },
+      { key: "power", label: "戦力", bar: true, cell: (r, i, mx) => bar(r.power, mx) },
+      { key: "furnace_level", label: "炉Lv", r: true, sp: false, cell: r => `<span class="num">${r.furnace_level ?? "–"}</span>` },
+      ...(hasExtra ? [
+        { key: "_time", label: "活動時間", cell: r => esc(r._time) || `<span class="dim">–</span>` },
+        { key: "_role", label: "担当", cell: r => esc(r._role) || `<span class="dim">–</span>` },
+        { key: "_note", label: "メモ", nosort: true, cell: r => esc(r._note) },
+      ] : []),
+    ],
+  });
+  q.oninput = () => table.rerender();
+  app.querySelector("#list").append(table);
+}
+
+// ---------- 編成・配置 ----------
+async function viewFormations() {
+  const f = await load("content/formations.json");
+  const CAP = { combatants: 30, substitutes: 10 };
+  const lay = f?.layout || {};
+  const list = (arr, cap) => {
+    const a = arr || [];
+    const over = a.length > cap;
+    return `<div class="cnt${over ? " over" : ""}"><span class="num">${a.length}</span>/${cap}人${over ? "（上限を超えています）" : ""}</div>
+      ${a.length ? `<ol class="names">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="dim" style="margin:0">未定</p>`}`;
+  };
+  app.innerHTML = `
+    <h1>編成・配置</h1>
+    <p class="lead">${esc(f?.note || "")}</p>
+    <section class="card layoutcard">
+      <h3>${esc(lay.label || "都市配置図")}</h3>
+      ${lay.url ? `<a href="${esc(lay.url)}" target="_blank" rel="noopener">配置図を開く ↗</a>` : `<p class="dim" style="margin:0">${esc(lay.note || "未設定")}</p>`}
+    </section>
+    ${(f?.events || []).map(e => `
+      <h2>${esc(e.title)} <small>${esc(e.date || "日程未定")}</small></h2>
+      <div class="legions">${(e.legions || []).map(l => `
+        <section class="card legion">
+          <h3>${esc(l.name)} <span class="dim">${esc(l.time || "時間未定")}</span></h3>
+          <div class="cols">
+            <div><h4>出撃</h4>${list(l.combatants, CAP.combatants)}</div>
+            <div><h4>補欠</h4>${list(l.substitutes, CAP.substitutes)}</div>
+          </div>
+        </section>`).join("")}</div>`).join("")}`;
+}
+
+// ---------- ツール ----------
+async function viewTools() {
+  const t = await load("content/tools.json");
+  app.innerHTML = `
+    <h1>ツール</h1>
+    <p class="lead">${esc(t?.note || "")}</p>
+    <div class="toolgrid">${(t?.tools || []).map(x => `
+      <article class="card tool${x.url ? "" : " off"}">
+        <h3>${esc(x.name)}</h3>
+        <p>${esc(x.description || "")}</p>
+        <div class="go">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">開く ↗</a>` : `<span class="dim">準備中</span>`}</div>
+      </article>`).join("")}</div>`;
+}
+
+async function route() {
+  const page = location.hash.replace(/^#\/?/, "").split("/")[0] || "";
+  document.querySelectorAll("#tabs a").forEach(a => {
+    const k = a.getAttribute("href").replace(/^#\/?/, "");
+    if (k === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  app.innerHTML = `<p class="dim">読み込み中…</p>`;
+  try {
+    if (page === "members") await viewMembers();
+    else if (page === "formations") await viewFormations();
+    else if (page === "tools") await viewTools();
+    else await viewHome();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="note">表示中に問題が起きました。ページを読み込み直してください。</div>`;
+  }
+  window.scrollTo(0, 0);
+}
+
+(async () => {
+  const [a, roster] = await Promise.all([load("content/alliance.json"), load("data/roster.json")]);
+  const tag = a?.tag || roster?.alliance?.abbr || "";
+  const name = a?.name || roster?.alliance?.name || "";
+  const title = tag || name ? `${tag ? `[${tag}] ` : ""}${name}` : "同盟サイト（準備中）";
+  document.title = title;
+  document.getElementById("brand").innerHTML = tag ? `<span class="tag" style="font-size:22px">[${esc(tag)}]</span> ${esc(name)}` : esc(name || "同盟サイト（準備中）");
+  const links = (a?.links || []).filter(l => l.url);
+  if (links.length) document.getElementById("tabs").insertAdjacentHTML("beforeend", links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join(""));
+  if (roster?.updated_at) document.getElementById("updated").textContent = "名簿更新 " + ago(roster.updated_at);
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
