@@ -203,8 +203,12 @@
   .guide .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 6px 0 10px; }
   .guide .form { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: var(--surface); }
   .guide .fhead { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-bottom: 4px; }
-  .guide .ratio { font-size: 26px; font-weight: 700; letter-spacing: .02em; }
-  .guide .form dl { margin: 0; display: grid; grid-template-columns: 5em 1fr; font-size: 14px; }
+  .guide .ratio { display: flex; align-items: baseline; gap: 6px; }
+  .guide .ratio small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .guide .ratio { margin-left: auto; white-space: nowrap; }
+  .guide .fhead { flex-wrap: wrap; row-gap: 2px; }
+  .guide .ratio b { font-size: 28px; font-weight: 700; letter-spacing: .02em; }
+  .guide .form dl { margin: 0; display: grid; grid-template-columns: 3.6em 1fr; font-size: 14px; }
   .guide .form dt { color: var(--muted); font-size: 12px; padding: 3px 0; }
   .guide .form dd { margin: 0; padding: 3px 0; }
   .guide details.more { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 6px; }
@@ -449,8 +453,8 @@ function guideBlock(b) {
   if (b.ol) return `<ol>${b.ol.map(x => `<li>${rich(x)}</li>`).join("")}</ol>`;
   if (b.forms) return `<div class="forms">${b.forms.map(f => `
     <div class="form">
-      <div class="fhead"><span class="kind">${esc(f.label)}</span><span class="ratio num">${esc(f.ratio)}</span></div>
-      <dl><dt>主英雄</dt><dd>${esc(f.main)}</dd><dt>乗せ英雄</dt><dd>${esc(f.join)}</dd></dl>
+      <div class="fhead"><span class="kind">${esc(f.label)}</span><span class="ratio"><small>盾:槍:弓</small><b class="num">${esc(f.ratio)}</b></span></div>
+      <dl><dt>主英雄</dt><dd>${esc(f.main)}</dd>${f.join ? `<dt>乗せ</dt><dd>${esc(f.join)}</dd>` : ""}</dl>
     </div>`).join("")}</div>`;
   if (b.table) return `<div class="tablewrap"><table${(b.table.head || []).length >= 5 ? ` class="wide"` : ""}><thead><tr>${(b.table.head || []).map(h => `<th>${rich(h)}</th>`).join("")}</tr></thead>
     <tbody>${(b.table.rows || []).map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -489,7 +493,7 @@ async function viewGuides(id) {
           <summary>${esc(one.detailsLabel || "詳しいデータ")}</summary>
           ${(one.sections || []).filter(sec => sec.collapse).map(guideSection).join("")}
         </details>` : ""}
-      ${one.source ? `<p class="src">出典：${esc(one.source)}。</p>` : ""}
+      ${one.source ? `<p class="src">出典：${esc(one.source)}</p>` : ""}
     </article>`;
 }
 
