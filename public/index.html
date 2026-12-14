@@ -181,6 +181,26 @@
   .cnt.over, .cnt.over .num { color: var(--down); font-weight: 700; }
   ol.names { margin: 0; padding-left: 1.6em; font-size: 14px; columns: 2; column-gap: 16px; }
   .legion .cols > div:last-child ol.names { columns: 1; }
+  /* 攻略 */
+  .guidelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .guidelist a.card { display: block; padding: 14px 16px; color: var(--ink); }
+  .guidelist a.card:hover { text-decoration: none; border-color: var(--accent); }
+  .guidelist h3 { margin: 2px 0 4px; font-size: 16px; }
+  .guidelist p { margin: 0; font-size: 13px; color: var(--muted); }
+  .guide { max-width: 900px; }
+  .guide .back { font-size: 13px; }
+  .guide h3 { font-size: 14px; margin: 18px 0 6px; }
+  .guide p { margin: 6px 0; }
+  .guide ul, .guide ol { margin: 6px 0; padding-left: 1.4em; }
+  .guide li { margin: 3px 0; }
+  .guide .tablewrap { margin: 6px 0 10px; }
+  .guide td { white-space: normal; min-width: 4.5em; }
+  .guide table.wide { min-width: 680px; }
+  .guide .small { font-size: 12px; color: var(--muted); }
+  .guide .warn { font-size: 13px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--flame); background: var(--flame-soft); margin: 10px 0; }
+  .guide section.conclusion { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--flame); border-radius: 8px; padding: 2px 16px 10px; margin-top: 16px; }
+  .guide section.conclusion h2 { margin-top: 14px; }
+  .guide .src { font-size: 12px; color: var(--muted); margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; }
   @media (max-width: 560px) { .legion .cols { grid-template-columns: 1fr; } .about dl { grid-template-columns: 6em 1fr; } }
 </style>
 </head>
@@ -195,6 +215,7 @@
       <a href="#/">ホーム</a>
       <a href="#/members">名簿</a>
       <a href="#/formations">編成・配置</a>
+      <a href="#/guides">攻略</a>
       <a href="#/tools">ツール</a>
     </nav>
   </div>
@@ -407,8 +428,56 @@ async function viewTools() {
       </article>`).join("")}</div>`;
 }
 
+// ---------- 攻略 ----------
+// guides.json の本文で使える書式: **太字** のみ（ほかの文字はすべてエスケープ）
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+function guideBlock(b) {
+  if (b.p) return `<p>${rich(b.p)}</p>`;
+  if (b.h3) return `<h3>${rich(b.h3)}</h3>`;
+  if (b.small) return `<p class="small">${rich(b.small)}</p>`;
+  if (b.warn) return `<div class="warn">${rich(b.warn)}</div>`;
+  if (b.ul) return `<ul>${b.ul.map(x => `<li>${rich(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol>${b.ol.map(x => `<li>${rich(x)}</li>`).join("")}</ol>`;
+  if (b.table) return `<div class="tablewrap"><table${(b.table.head || []).length >= 5 ? ` class="wide"` : ""}><thead><tr>${(b.table.head || []).map(h => `<th>${rich(h)}</th>`).join("")}</tr></thead>
+    <tbody>${(b.table.rows || []).map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return "";
+}
+async function viewGuides(id) {
+  const g = await load("content/guides.json");
+  const list = g?.guides || [];
+  const one = id && list.find(x => x.id === id);
+  if (!one) {
+    app.innerHTML = `
+      <h1>攻略</h1>
+      <p class="lead">${esc(g?.note || "")}</p>
+      ${list.length ? `<div class="guidelist">${list.map(x => `
+        <a class="card" href="#/guides/${encodeURIComponent(x.id)}">
+          <div class="dim">${esc(x.date || "")}</div>
+          <h3>${esc(x.title)}</h3>
+          <p>${esc(x.summary || "")}</p>
+        </a>`).join("")}</div>` : `<div class="note">まだありません。</div>`}`;
+    return;
+  }
+  document.title = one.title;
+  app.innerHTML = `
+    <article class="guide">
+      <a class="back" href="#/guides">← 攻略の一覧</a>
+      <h1>${esc(one.title)}</h1>
+      <p class="lead">${esc(one.date || "")}${one.source ? `　出典：${esc(one.source)}` : ""}</p>
+      ${(one.sections || []).map(sec => `
+        <section${sec.conclusion ? ` class="conclusion"` : ""}>
+          <h2>${rich(sec.heading)}</h2>
+          ${(sec.blocks || []).map(guideBlock).join("")}
+        </section>`).join("")}
+      ${one.source ? `<p class="src">出典：${esc(one.source)}。数値はスライドから読み取ったものです。</p>` : ""}
+    </article>`;
+}
+
+let baseTitle = document.title;
 async function route() {
-  const page = location.hash.replace(/^#\/?/, "").split("/")[0] || "";
+  document.title = baseTitle;
+  const parts = location.hash.replace(/^#\/?/, "").split("/");
+  const page = parts[0] || "";
   document.querySelectorAll("#tabs a").forEach(a => {
     const k = a.getAttribute("href").replace(/^#\/?/, "");
     if (k === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -418,6 +487,7 @@ async function route() {
     if (page === "members") await viewMembers();
     else if (page === "formations") await viewFormations();
     else if (page === "tools") await viewTools();
+    else if (page === "guides") await viewGuides(decodeURIComponent(parts[1] || ""));
     else await viewHome();
   } catch (e) {
     console.error(e);
@@ -431,7 +501,7 @@ async function route() {
   const tag = a?.tag || roster?.alliance?.abbr || "";
   const name = a?.name || roster?.alliance?.name || "";
   const title = tag || name ? `${tag ? `[${tag}] ` : ""}${name}` : "同盟サイト（準備中）";
-  document.title = title;
+  document.title = baseTitle = title;
   document.getElementById("brand").innerHTML = tag ? `<span class="tag" style="font-size:22px">[${esc(tag)}]</span> ${esc(name)}` : esc(name || "同盟サイト（準備中）");
   const links = (a?.links || []).filter(l => l.url);
   if (links.length) document.getElementById("tabs").insertAdjacentHTML("beforeend", links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join(""));
