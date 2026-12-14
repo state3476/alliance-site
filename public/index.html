@@ -200,6 +200,15 @@
   .guide .warn { font-size: 13px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--flame); background: var(--flame-soft); margin: 10px 0; }
   .guide section.conclusion { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--flame); border-radius: 8px; padding: 2px 16px 10px; margin-top: 16px; }
   .guide section.conclusion h2 { margin-top: 14px; }
+  .guide .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 6px 0 10px; }
+  .guide .form { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: var(--surface); }
+  .guide .fhead { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-bottom: 4px; }
+  .guide .ratio { font-size: 26px; font-weight: 700; letter-spacing: .02em; }
+  .guide .form dl { margin: 0; display: grid; grid-template-columns: 5em 1fr; font-size: 14px; }
+  .guide .form dt { color: var(--muted); font-size: 12px; padding: 3px 0; }
+  .guide .form dd { margin: 0; padding: 3px 0; }
+  .guide details.more { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 6px; }
+  .guide details.more > summary { cursor: pointer; font-size: 15px; font-weight: 700; padding: 10px 0; color: var(--accent); }
   .guide .src { font-size: 12px; color: var(--muted); margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; }
   @media (max-width: 560px) { .legion .cols { grid-template-columns: 1fr; } .about dl { grid-template-columns: 6em 1fr; } }
 </style>
@@ -438,10 +447,20 @@ function guideBlock(b) {
   if (b.warn) return `<div class="warn">${rich(b.warn)}</div>`;
   if (b.ul) return `<ul>${b.ul.map(x => `<li>${rich(x)}</li>`).join("")}</ul>`;
   if (b.ol) return `<ol>${b.ol.map(x => `<li>${rich(x)}</li>`).join("")}</ol>`;
+  if (b.forms) return `<div class="forms">${b.forms.map(f => `
+    <div class="form">
+      <div class="fhead"><span class="kind">${esc(f.label)}</span><span class="ratio num">${esc(f.ratio)}</span></div>
+      <dl><dt>主英雄</dt><dd>${esc(f.main)}</dd><dt>乗せ英雄</dt><dd>${esc(f.join)}</dd></dl>
+    </div>`).join("")}</div>`;
   if (b.table) return `<div class="tablewrap"><table${(b.table.head || []).length >= 5 ? ` class="wide"` : ""}><thead><tr>${(b.table.head || []).map(h => `<th>${rich(h)}</th>`).join("")}</tr></thead>
     <tbody>${(b.table.rows || []).map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   return "";
 }
+const guideSection = sec => `
+  <section${sec.conclusion ? ` class="conclusion"` : ""}>
+    <h2>${rich(sec.heading)}</h2>
+    ${(sec.blocks || []).map(guideBlock).join("")}
+  </section>`;
 async function viewGuides(id) {
   const g = await load("content/guides.json");
   const list = g?.guides || [];
@@ -463,13 +482,14 @@ async function viewGuides(id) {
     <article class="guide">
       <a class="back" href="#/guides">← 攻略の一覧</a>
       <h1>${esc(one.title)}</h1>
-      <p class="lead">${esc(one.date || "")}${one.source ? `　出典：${esc(one.source)}` : ""}</p>
-      ${(one.sections || []).map(sec => `
-        <section${sec.conclusion ? ` class="conclusion"` : ""}>
-          <h2>${rich(sec.heading)}</h2>
-          ${(sec.blocks || []).map(guideBlock).join("")}
-        </section>`).join("")}
-      ${one.source ? `<p class="src">出典：${esc(one.source)}。数値はスライドから読み取ったものです。</p>` : ""}
+      <p class="lead">${esc(one.date || "")}</p>
+      ${(one.sections || []).filter(sec => !sec.collapse).map(guideSection).join("")}
+      ${(one.sections || []).some(sec => sec.collapse) ? `
+        <details class="more">
+          <summary>${esc(one.detailsLabel || "詳しいデータ")}</summary>
+          ${(one.sections || []).filter(sec => sec.collapse).map(guideSection).join("")}
+        </details>` : ""}
+      ${one.source ? `<p class="src">出典：${esc(one.source)}。</p>` : ""}
     </article>`;
 }
 
