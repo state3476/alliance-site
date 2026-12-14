@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>同盟サイト</title>
+<title>同盟サイト(未定)</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,6 +214,16 @@ async function load(rel) {
   return p;
 }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// 炉Lv: API の furnace_level は 1〜30 が通常の Lv、31 からは火晶の小段階を 1 ずつ数えた値
+// （31〜34 = 30-1〜30-4、35 = FC1、36〜39 = FC1-1〜FC1-4、40 = FC2 … 70 = FC8）。
+function furnaceLabel(v) {
+  const n = Number(v);
+  if (v == null || v === "" || isNaN(n) || n <= 0) return "–";
+  if (n <= 30) return String(n);
+  const k = n - 30, fc = Math.floor(k / 5), sub = k % 5;
+  if (fc === 0) return `30-${sub}`;
+  return sub ? `FC${fc}-${sub}` : `FC${fc}`;
+}
 const int = n => (n == null || n === "" || isNaN(n) ? "–" : Number(n).toLocaleString("ja-JP"));
 function jp(n) {
   if (n == null || n === "" || isNaN(n)) return "–";
@@ -341,7 +351,7 @@ async function viewMembers() {
       { key: "alliance_rank", label: "階級", sortVal: r => Number(r.alliance_rank) || 0, cell: r => rankPill(r.alliance_rank_label, r.alliance_rank) },
       { key: "_lab", label: "地底探検", r: true, cell: r => r._lab != null ? `<span class="num">${int(r._lab)}</span> <span class="dim">${r._labRank}位</span>` : `<span class="dim">圏外</span>` },
       { key: "power", label: "戦力", bar: true, cell: (r, i, mx) => bar(r.power, mx) },
-      { key: "furnace_level", label: "炉Lv", r: true, sp: false, cell: r => `<span class="num">${r.furnace_level ?? "–"}</span>` },
+      { key: "furnace_level", label: "炉Lv", r: true, sp: false, cell: r => `<span class="num" title="${esc(r.furnace_level ?? "")}">${furnaceLabel(r.furnace_level)}</span>` },
       ...(hasExtra ? [
         { key: "_time", label: "活動時間", cell: r => esc(r._time) || `<span class="dim">–</span>` },
         { key: "_role", label: "担当", cell: r => esc(r._role) || `<span class="dim">–</span>` },
