@@ -208,9 +208,16 @@
   .guide .ratio { margin-left: auto; white-space: nowrap; }
   .guide .fhead { flex-wrap: wrap; row-gap: 2px; }
   .guide .ratio b { font-size: 28px; font-weight: 700; letter-spacing: .02em; }
-  .guide .form dl { margin: 0; display: grid; grid-template-columns: 3.6em 1fr; font-size: 14px; }
+  .guide .form dl { margin: 0; display: grid; grid-template-columns: 3.6em 1fr; font-size: 14px; align-items: center; }
   .guide .form dt { color: var(--muted); font-size: 12px; padding: 3px 0; }
   .guide .form dd { margin: 0; padding: 3px 0; }
+  /* 英雄の顔アイコン（画像はゲーム内のもの。2026-12-15 公式サポートの了承あり） */
+  .heroes { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+  .hero { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 66px; font-size: 11px; white-space: nowrap; letter-spacing: -.02em; line-height: 1.3; text-align: center; color: var(--ink); }
+  .hero img { width: 48px; height: 48px; border-radius: 50%; display: block; background: var(--line); }
+  .heroes.sm { gap: 4px 6px; }
+  .heroes.sm .hero { width: 52px; font-size: 10px; }
+  .heroes.sm .hero img { width: 34px; height: 34px; }
   .guide details.more { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 6px; }
   .guide details.more > summary { cursor: pointer; font-size: 15px; font-weight: 700; padding: 10px 0; color: var(--accent); }
   .guide .src { font-size: 12px; color: var(--muted); margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -442,6 +449,10 @@ async function viewTools() {
 }
 
 // ---------- 攻略 ----------
+// 英雄の名前 → 顔アイコン（public/img/heroes/）。ない英雄は名前だけ出す
+const HERO_IMG = { "ジェロニモ": "jeronimo", "ブラッドリー": "bradley", "ミア": "mia", "無名": "wuming", "ウェイン": "wayne", "レネ": "renee", "ヘクトー": "hector", "エディス": "edith", "ゴードン": "gordon", "グエン": "gwen", "ノラ": "norah", "レイナ": "reina", "リオン": "lynn", "アクモス": "ahmose", "グレッグ": "greg", "ローガン": "logan", "アロンゾ": "alonso", "フレンダー": "flender", "フリント": "flint", "ナタリア": "natalia", "ジャスミン": "jasmine", "ジンマン": "zinman", "ボーガン": "bokan", "ルム・ボーガン": "bokan", "ジャセル": "jasser", "ソユン": "seoyoon", "ジーナ": "gina", "ジェシー": "jessie", "パトリック": "patrick", "セルゲイ": "sergey", "リンセツ": "lingxue", "バシティ": "bahiti", "クラリス": "cloris", "チャーリー": "charlie", "スミス": "smith", "ユージーン": "eugene" };
+const heroRow = (names, sm) => `<div class="heroes${sm ? " sm" : ""}">${String(names || "").split(/[・、,]/).map(n => n.trim()).filter(Boolean).map(n =>
+  `<span class="hero">${HERO_IMG[n] ? `<img src="img/heroes/${HERO_IMG[n]}.png" alt="" loading="lazy">` : ""}${esc(n)}</span>`).join("")}</div>`;
 // guides.json の本文で使える書式: **太字** のみ（ほかの文字はすべてエスケープ）
 const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 function guideBlock(b) {
@@ -454,7 +465,7 @@ function guideBlock(b) {
   if (b.forms) return `<div class="forms">${b.forms.map(f => `
     <div class="form">
       <div class="fhead"><span class="kind">${esc(f.label)}</span><span class="ratio"><small>盾:槍:弓</small><b class="num">${esc(f.ratio)}</b></span></div>
-      <dl><dt>主英雄</dt><dd>${esc(f.main)}</dd>${f.join ? `<dt>乗せ</dt><dd>${esc(f.join)}</dd>` : ""}</dl>
+      <dl><dt>主英雄</dt><dd>${heroRow(f.main)}</dd>${f.join ? `<dt>乗せ</dt><dd>${heroRow(f.join, true)}</dd>` : ""}</dl>
     </div>`).join("")}</div>`;
   if (b.table) return `<div class="tablewrap"><table${(b.table.head || []).length >= 5 ? ` class="wide"` : ""}><thead><tr>${(b.table.head || []).map(h => `<th>${rich(h)}</th>`).join("")}</tr></thead>
     <tbody>${(b.table.rows || []).map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
