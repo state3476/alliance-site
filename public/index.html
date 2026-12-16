@@ -222,6 +222,24 @@
   .guide details.more > summary { cursor: pointer; font-size: 15px; font-weight: 700; padding: 12px 0; color: var(--accent); }
   .guide .src { font-size: 12px; color: var(--muted); margin-top: 32px; border-top: 1px solid var(--line); padding-top: 12px; }
   @media (max-width: 560px) { .legion .cols { grid-template-columns: 1fr; } .about dl { grid-template-columns: 6em 1fr; } }
+  /* 霜竜エリア */
+  .kidtag { font-family: var(--font-num, inherit); font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .kidtag.mine { color: var(--flame-ink, #A2492A); }
+  .arank { font-weight: 700; }
+  .arank.out { color: var(--muted); font-weight: 500; }
+  .kidbars { display: grid; gap: 4px; margin: 8px 0 0; }
+  .kidbars > div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; font-size: 13px; }
+  .kidbars .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .kidbars .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent, #4F63C2); display: inline-block; }
+  .kidbars .dots i.t10 { background: var(--flame, #F29A76); }
+  .labbest { display: grid; line-height: 1.3; }
+  .labbest small { color: var(--muted); font-size: 12px; }
+  .labn { font-weight: 700; }
+  .labn.zero { color: var(--muted); font-weight: 500; }
+  @media (max-width: 760px) { #list th, #list td, #plist th, #plist td { padding-left: 6px; padding-right: 6px; } }
+  .labn.weak { color: var(--down, #C0473A); }
+  .mode { margin-top: 12px; }
+  .warnweak { font-size: 11px; color: var(--down, #C0473A); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -237,11 +255,12 @@
       <a href="#/formations">編成・配置</a>
       <a href="#/guides">攻略</a>
       <a href="#/tools">ツール</a>
+      <a href="#/area">霜竜エリア</a>
     </nav>
   </div>
 </header>
 <main id="app"><p class="dim">読み込み中…</p></main>
-<footer>非公式のファンサイトです。Century Games Pte. Ltd. とは関係ありません。名簿のデータは Whiteout Stats API から毎日取得しています。</footer>
+<footer>非公式のファンサイトです。Century Games Pte. Ltd. とは関係ありません。名簿と霜竜エリアのデータは Whiteout Stats API から毎日取得しています。</footer>
 
 <script>
 "use strict";
@@ -508,6 +527,120 @@ async function viewGuides(id) {
     </article>`;
 }
 
+// ---------- 霜竜エリアの強い同盟 ----------
+async function viewArea() {
+  const d = await load("data/area.json");
+  const MY = 3476;
+  if (!d || !(d.alliances || []).length) {
+    app.innerHTML = `<h1>霜竜エリアの強い同盟</h1><div class="note">データはまだありません。次の自動取得（1日1回）のあとに表示されます。</div>`;
+    return;
+  }
+  const B = d.border_rank || 95;
+  const LN = d.lab_top_n || 100;
+  const hasLab = (d.players || []).length > 0;
+  const base = d.base || {};
+  const all = d.alliances.map((a, i) => {
+    const b = base[`${a.kid}|${a.abbr}`];
+    return { ...a, _rank: i + 1, _diff: b != null ? a.power - b : null };
+  });
+  const border = all[B - 1];
+  const mine = all.filter(a => a.kid === MY);
+  const kids = new Set((d.states || []).map(s => s.kid));
+  // 王国ごとの上位50入り
+  const top50 = all.slice(0, 50);
+  const byKid = new Map();
+  for (const a of top50) { const e = byKid.get(a.kid) || { kid: a.kid, list: [] }; e.list.push(a); byKid.set(a.kid, e); }
+  const kidRow = k => `<div><span class="kidtag ${k.kid === MY ? "mine" : ""}">#${k.kid}</span><span class="dots" title="${k.list.map(a => `${a._rank}位 [${esc(a.abbr)}]`).join("、")}">${k.list.map(a => `<i class="${a._rank <= 10 ? "t10" : ""}"></i>`).join("")} <span class="dim">${k.list.length}（${k.list.map(a => `${a._rank}位 [${esc(a.abbr)}]`).join("・")}）</span></span></div>`;
+  const kidRows = [...byKid.values()].sort((a, b) => b.list.length - a.list.length || a.list[0]._rank - b.list[0]._rank);
+  app.innerHTML = `
+    <h1>霜竜エリアの強い同盟</h1>
+    <p class="lead">#${d.from}〜#${d.to} の各王国の同盟戦力ランキングをまとめて、戦力の順に並べました。更新 ${ago(d.updated_at)}（1日1回）。</p>
+    <dl class="stats">
+      <div><dt>王国</dt><dd class="num">${kids.size}</dd></div>
+      <div><dt>${B}位の戦力</dt><dd class="num">${border ? jp(border.power) : "–"}</dd></div>
+      <div><dt>#${MY} の最上位</dt><dd class="num">${mine[0] ? `${mine[0]._rank}位` : "–"}</dd></div>
+      <div><dt>#${MY} の${B}位以内</dt><dd class="num">${mine.filter(a => a._rank <= B).length}同盟</dd></div>
+    </dl>
+    <div class="seg mode" role="tablist" id="mode">
+      <button role="tab" aria-selected="true" data-m="a">同盟で見る</button>
+      <button role="tab" aria-selected="false" data-m="p">地底探検の上位（強い人）</button>
+    </div>
+    <div id="paneA">
+    <div class="seg" role="tablist" id="seg">
+      <button role="tab" aria-selected="true" data-v="50">上位50</button>
+      <button role="tab" aria-selected="false" data-v="${B}">${B}位まで</button>
+      <button role="tab" aria-selected="false" data-v="all">すべて（${all.length}）</button>
+      <button role="tab" aria-selected="false" data-v="mine">#${MY} だけ</button>
+    </div>
+    <div class="toolsrow"><input type="search" id="q" placeholder="同盟タグ・名前・王国番号で検索" autocomplete="off" aria-label="同盟を検索"></div>
+    <div id="list"></div>
+    <p class="dim" style="margin-top:8px">「トップの人」は同盟でいちばん地底探検が高い人と、エリア全体での順位。「上位${LN}人」はエリアの地底探検の上位${LN}人に入っている人数です。戦力が高くても強い人が少ない同盟は、駐屯で守りきれないことがあります（<span class="warnweak">赤い数字</span>＝${B}位以内なのに上位${LN}人が1人以下で、柱が少ない同盟）。</p>
+    </div>
+    <div id="paneP" hidden>
+      <div class="toolsrow"><input type="search" id="pq" placeholder="領主・同盟タグ・王国番号で検索" autocomplete="off" aria-label="領主を検索"></div>
+      <div id="plist"></div>
+      <p class="dim" style="margin-top:8px">各王国の地底探検ランキング上位${esc(d.lab_limit ?? 50)}人を集めて、点数の順に並べました（エリアの上位${(d.players || []).length}人まで）。同盟の欄の「${B}位以内」は、その同盟が戦力で${B}位以内にいるかどうかです。</p>
+    </div>
+    <div id="paneK">
+    <h2>王国ごとの上位50入り <small>丸1つ＝1同盟、オレンジは10位以内</small></h2>
+    <div class="card" style="padding:12px 16px"><div class="kidbars">${kidRows.filter(k => k.list.length > 1 || k.kid === MY).map(kidRow).join("")}</div>
+      ${kidRows.some(k => k.list.length === 1 && k.kid !== MY) ? `<details style="margin-top:8px"><summary class="dim" style="cursor:pointer">1同盟だけの王国（${kidRows.filter(k => k.list.length === 1 && k.kid !== MY).length}）</summary><div class="kidbars">${kidRows.filter(k => k.list.length === 1 && k.kid !== MY).map(kidRow).join("")}</div></details>` : ""}</div>
+    <p class="dim" style="margin-top:12px">Whiteout Stats API の「同盟戦力」で並べています。霜竜の参戦資格はゲーム内の「総力ランキング」で決まるので、数字や順位が少し違うことがあります（12/14 のゲーム内表示では 1位 [LUV] #3473 468億、95位 [CNC] #3490 233億）。各王国の上位15同盟までを集めています。${d.base_day ? `前日比は ${esc(d.base_day)} の値との差です。` : "前日比は2日目から出ます。"}</p>
+    </div>`;
+  let view = "50";
+  const q = app.querySelector("#q");
+  const table = sortableTable({
+    rows: all, initialSort: { key: "_rank", dir: "asc" }, pageSize: 200,
+    filter: () => {
+      const v = q.value.trim().toLowerCase().replace(/^#/, "");
+      return r => (view === "all" || (view === "mine" ? r.kid === MY : r._rank <= Number(view))) &&
+        (!v || String(r.abbr).toLowerCase().includes(v) || String(r.name).toLowerCase().includes(v) || String(r.kid).includes(v));
+    },
+    columns: [
+      { key: "_rank", label: "順位", r: true, cell: r => `<span class="num arank ${r._rank > B ? "out" : ""}">${r._rank}</span>` },
+      { key: "abbr", label: "同盟", cls: "wrap", cell: r => `<span class="labbest"><span><span class="tag">[${esc(r.abbr)}]</span> ${esc(r.name)}</span><small><span class="kidtag ${r.kid === MY ? "mine" : ""}">#${r.kid}</span>・王国内${r.srank}位</small></span>` },
+      { key: "power", label: "戦力", bar: true, cell: (r, i, mx) => bar(r.power, mx) },
+      ...(hasLab ? [
+        { key: "_labBest", label: "トップの人", cls: "wrap", sortVal: r => r.lab_best?.score ?? null, cell: r => r.lab_best ? `<span class="labbest"><span>${esc(r.lab_best.nick)}</span><small>エリア${r.lab_best.arank}位</small></span>` : `<span class="dim">圏外</span>` },
+        { key: "lab_n", label: `上位<br>${LN}人`, r: true, cell: r => `<span class="num labn ${r._rank <= B && r.lab_n <= 1 ? "weak" : r.lab_n ? "" : "zero"}" ${r._rank <= B && r.lab_n <= 1 ? `title="柱が少ない"` : ""}>${r.lab_n}</span>` },
+      ] : []),
+      { key: "_diff", label: "前日比", r: true, sp: false, cell: r => r._diff == null ? `<span class="dim">–</span>` : `<span class="delta ${r._diff >= 0 ? "up" : "down"}">${r._diff >= 0 ? "▲" : "▼"}${jp(Math.abs(r._diff))}</span>` },
+      { key: "members", label: "人数", r: true, sp: false, cell: r => `<span class="num">${int(r.members)}</span>` },
+    ],
+  });
+  app.querySelector("#list").append(table);
+  q.oninput = () => table.rerender();
+  app.querySelectorAll("#seg button").forEach(b => b.onclick = () => {
+    view = b.dataset.v;
+    app.querySelectorAll("#seg button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    table.rerender();
+  });
+  // 地底探検の上位
+  const inB = new Map(all.map(a => [`${a.kid}|${a.abbr}`, a._rank]));
+  const P = (d.players || []).map(p => ({ ...p, _ar: inB.get(`${p.kid}|${p.abbr}`) ?? null }));
+  const pq = app.querySelector("#pq");
+  const ptable = sortableTable({
+    rows: P, initialSort: { key: "arank", dir: "asc" }, pageSize: 100,
+    filter: () => { const v = pq.value.trim().toLowerCase().replace(/^#/, ""); return r => !v || String(r.nick).toLowerCase().includes(v) || String(r.abbr).toLowerCase().includes(v) || String(r.kid).includes(v); },
+    columns: [
+      { key: "arank", label: "順位", r: true, cell: r => `<span class="num arank">${r.arank}</span>` },
+      { key: "nick", label: "領主", cls: "wrap", cell: r => esc(r.nick) },
+      { key: "abbr", label: "同盟", cell: r => `<span class="labbest"><span>${r.abbr ? `<span class="tag">[${esc(r.abbr)}]</span>` : `<span class="dim">なし</span>`}</span><small><span class="kidtag ${r.kid === MY ? "mine" : ""}">#${r.kid}</span>${r._ar != null && r._ar <= B ? `・同盟${r._ar}位` : `・${B}位外`}</small></span>` },
+      { key: "score", label: "地底探検", r: true, cell: r => `<span class="num">${jp(r.score)}</span>` },
+    ],
+  });
+  app.querySelector("#plist").append(ptable);
+  pq.oninput = () => ptable.rerender();
+  if (!hasLab) app.querySelector("#mode").hidden = true;
+  app.querySelectorAll("#mode button").forEach(b => b.onclick = () => {
+    const m = b.dataset.m;
+    app.querySelectorAll("#mode button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    app.querySelector("#paneA").hidden = m !== "a";
+    app.querySelector("#paneK").hidden = m !== "a";
+    app.querySelector("#paneP").hidden = m !== "p";
+  });
+}
+
 let baseTitle = document.title;
 async function route() {
   document.title = baseTitle;
@@ -522,6 +655,7 @@ async function route() {
     if (page === "members") await viewMembers();
     else if (page === "formations") await viewFormations();
     else if (page === "tools") await viewTools();
+    else if (page === "area") await viewArea();
     else if (page === "guides") await viewGuides(decodeURIComponent(parts[1] || ""));
     else await viewHome();
   } catch (e) {
