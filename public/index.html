@@ -4,36 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>同盟サイト(未定)</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 10 160 170'%3E%3Cpath d='M100 48 C92 36 95 25 104 18 C104 28 113 31 112 41 C111 47 106 50 100 48 Z' fill='%23F08A3C'/%3E%3Cellipse cx='40' cy='124' rx='14' ry='23' transform='rotate(-22 40 124)' fill='%23FFC93A'/%3E%3Cellipse cx='160' cy='124' rx='14' ry='23' transform='rotate(22 160 124)' fill='%23FFC93A'/%3E%3Cellipse cx='100' cy='112' rx='66' ry='64' fill='%23FFD95A'/%3E%3Cellipse cx='100' cy='134' rx='42' ry='34' fill='%23FFE68C'/%3E%3Cpath d='M46 142 Q100 162 154 142 L156 156 Q100 178 44 156 Z' fill='%238FD3C7'/%3E%3Cellipse cx='64' cy='120' rx='10' ry='5.5' fill='%23F4A7A0' opacity='.75'/%3E%3Cellipse cx='136' cy='120' rx='10' ry='5.5' fill='%23F4A7A0' opacity='.75'/%3E%3Cellipse cx='78' cy='104' rx='6.5' ry='8.5' fill='%233A2A22'/%3E%3Cellipse cx='122' cy='104' rx='6.5' ry='8.5' fill='%233A2A22'/%3E%3Ccircle cx='80' cy='101' r='2.3' fill='%23FFF'/%3E%3Ccircle cx='124' cy='101' r='2.3' fill='%23FFF'/%3E%3Cpath d='M91 116 L109 116 L100 127 Z' fill='%23F2A03D' stroke='%23F2A03D' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=M+PLUS+1p:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
 <style>
+  /* デザインシステム「3476 雪あかり」（2026-12-14） */
   :root {
-    --bg: #EEF2F6;
+    --bg: #F3F4FB;
     --surface: #FFFFFF;
-    --ink: #142233;
-    --muted: #5E7084;
-    --line: #D5DEE8;
-    --band: #102A43;
-    --band-ink: #E8F1FA;
-    --band-muted: #9FB6CC;
-    --accent: #2F80C8;
-    --accent-soft: #D7E8F7;
-    --flame: #D9772B;
-    --flame-soft: #F7DEC8;
-    --ok: #2E8B57;
+    --sunk: #ECEEF8;
+    --ink: #2A2D4A;
+    --muted: #62668A;
+    --line: #E2E3F0;
+    --band: #FFFFFF;
+    --band-ink: #2A2D4A;
+    --band-muted: #62668A;
+    --accent: #4F63C2;
+    --accent-soft: #E9ECFA;
+    --on-accent: #FFFFFF;
+    --flame: #F29A76;
+    --flame-soft: #FDEDE6;
+    --flame-ink: #A2492A;
+    --mint: #8FD3C7;
+    --mint-soft: #E3F5F1;
+    --mint-ink: #22695C;
+    --ok: #2E7D57;
     --down: #C0473A;
+    --r-sm: 12px; --r-md: 18px; --r-lg: 24px;
+    --font-round: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
     color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0B1622; --surface: #12212F; --ink: #E3ECF5; --muted: #93A7BB; --line: #22364A;
-      --band: #071019; --band-ink: #E3ECF5; --band-muted: #7F96AC;
-      --accent: #6CB2F0; --accent-soft: #173450; --flame: #F0A060; --flame-soft: #4A2E17;
-      --ok: #5CC28A; --down: #F07C70;
-      color-scheme: dark;
-    }
   }
   *, *::before, *::after { box-sizing: border-box; }
   body {
@@ -44,42 +44,44 @@
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  :focus-visible { outline: 2px solid var(--flame); outline-offset: 2px; border-radius: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
   .num { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
 
   /* ヘッダー */
-  header.band { background: var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top, 0px); }
-  header.band .in { max-width: 1100px; margin: 0 auto; padding: 16px 24px 0; }
-  .brandrow { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .brand { font-weight: 700; font-size: 18px; color: var(--band-ink); }
-  .brand .num { font-size: 26px; font-weight: 700; margin-right: 8px; letter-spacing: .02em; }
+  header.band { background: var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--line); }
+  header.band .in { max-width: 1100px; margin: 0 auto; padding: 12px 24px 0; }
+  .brandrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .piyo { width: 30px; height: 30px; flex: none; }
+  .brand { font-family: var(--font-round); font-weight: 800; font-size: 18px; color: var(--band-ink); }
+  .brand:hover { text-decoration: none; }
+  .brand .num { font-size: 22px; font-weight: 800; margin-right: 8px; letter-spacing: .02em; font-family: var(--font-round); }
   .updated { margin-left: auto; font-size: 12px; color: var(--band-muted); }
-  nav.tabs { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs { display: flex; gap: 8px; margin-top: 12px; padding-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
   nav.tabs::-webkit-scrollbar { display: none; }
   nav.tabs a {
-    color: var(--band-muted); padding: 8px 16px 12px; font-size: 14px; white-space: nowrap;
-    border-bottom: 3px solid transparent;
+    color: var(--band-muted); padding: 8px 16px; font-size: 14px; white-space: nowrap;
+    border-radius: 999px; background: var(--sunk); font-weight: 500;
   }
   nav.tabs a:hover { color: var(--band-ink); text-decoration: none; }
-  nav.tabs a[aria-current=page] { color: var(--band-ink); border-bottom-color: var(--flame); font-weight: 700; }
+  nav.tabs a[aria-current=page] { color: var(--on-accent); background: var(--accent); font-weight: 700; }
 
   main { max-width: 1100px; margin: 0 auto; padding: 24px 24px 64px; }
-  h1 { font-size: 22px; margin: 0 0 4px; line-height: 1.35; }
-  h2 { font-size: 17px; margin: 32px 0 8px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font-family: var(--font-round); font-weight: 800; font-size: 24px; margin: 0 0 4px; line-height: 1.35; }
+  h2 { font-family: var(--font-round); font-weight: 800; font-size: 19px; margin: 32px 0 8px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   h2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
   .lead { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
   .dim { color: var(--muted); font-size: 12px; }
 
-  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 16px 0 8px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; margin: 16px 0 8px; }
   .stats div { padding: 12px 16px; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
   .stats dt { font-size: 12px; color: var(--muted); }
   .stats dd { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.2; }
 
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-  .note { font-size: 13px; color: var(--muted); padding: 12px 16px; border: 1px dashed var(--line); border-radius: 8px; background: var(--surface); margin: 8px 0 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .note { font-size: 13px; color: var(--muted); padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); margin: 8px 0 16px; }
   .note b { color: var(--ink); }
 
-  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   th, td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
   tbody tr:last-child td { border-bottom: 0; }
@@ -105,36 +107,35 @@
   .delta.down { color: var(--down); }
 
   .pill { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); line-height: 1.7; }
-  .pill.r5 { border-color: var(--flame); color: var(--flame); font-weight: 700; }
+  .pill.r5 { border-color: var(--flame); background: var(--flame-soft); color: var(--flame-ink); font-weight: 700; }
   .pill.r4 { border-color: var(--accent); color: var(--accent); }
 
   .seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
   .seg button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
-  .seg button[aria-selected=true] { border-color: var(--flame); color: var(--flame); font-weight: 700; }
+  .seg button[aria-selected=true] { font-weight: 700; }
 
   .toolsrow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
-  input[type=search] { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); width: min(280px, 100%); }
-  button.more { font: inherit; font-size: 14px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; margin-top: 12px; }
+  input[type=search] { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); width: min(280px, 100%); }
+  button.more { font: inherit; font-size: 14px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); cursor: pointer; margin-top: 12px; }
 
   /* 日程 */
   .events { display: grid; gap: 12px; }
   .ev { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 12px 16px; align-items: start; }
   .ev .when { font-size: 13px; color: var(--muted); line-height: 1.4; }
   .ev .when b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 22px; color: var(--ink); font-weight: 700; }
-  .ev h3 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ev h3 { margin: 0; font-family: var(--font-round); font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .ev p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-  .ev.now { border-color: var(--flame); box-shadow: inset 4px 0 0 var(--flame); }
-  .kind { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-  .kind.svs, .kind.castle { background: var(--flame-soft); color: var(--flame); }
+  .ev.now { border: 2px solid var(--flame); }
+  .kind { font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
   details.past summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 16px 0 12px; }
 
   /* ルール・ツール */
   .rules { display: grid; gap: 12px; }
   .rules section { padding: 16px 16px; }
-  .rules h3 { margin: 0 0 8px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+  .rules h3 { margin: 0 0 8px; font-family: var(--font-round); font-size: 16px; display: flex; gap: 8px; align-items: center; }
   .rules ul { margin: 0; padding-left: 1.3em; }
   .rules li { margin: 2px 0; }
-  .status { font-size: 11px; padding: 1px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+  .status { font-size: 12px; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
   .status.ok { border-color: var(--ok); color: var(--ok); }
   .toolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
   .tool { padding: 16px 16px; display: flex; flex-direction: column; gap: 4px; }
@@ -162,7 +163,7 @@
   .notice { padding: 12px 16px; }
   .notice h3 { margin: 2px 0 4px; font-size: 16px; }
   .notice p { margin: 0; font-size: 14px; }
-  .notice.pinned { border-color: var(--flame); box-shadow: inset 4px 0 0 var(--flame); }
+  .notice.pinned { border: 2px solid var(--flame); }
   .about { padding: 8px 16px; }
   .about dl { margin: 0; display: grid; grid-template-columns: 7em 1fr; }
   .about dt, .about dd { padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; font-size: 14px; }
@@ -173,7 +174,7 @@
   .layoutcard h3 { margin: 0 0 4px; font-size: 15px; }
   .legions { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
   .legion { padding: 12px 16px; }
-  .legion h3 { margin: 0 0 8px; font-size: 16px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .legion h3 { margin: 0 0 8px; font-family: var(--font-round); font-size: 16px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
   .legion .cols { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
   .legion h4 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 500; }
   .cnt { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
@@ -197,11 +198,11 @@
   .guide td { white-space: normal; min-width: 4.5em; }
   .guide table.wide { min-width: 680px; }
   .guide .small { font-size: 12px; color: var(--muted); }
-  .guide .warn { font-size: 13px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--flame); background: var(--flame-soft); margin: 12px 0; }
-  .guide section.conclusion { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--flame); border-radius: 8px; padding: 2px 16px 12px; margin-top: 16px; }
+  .guide .warn { font-size: 13px; padding: 12px 16px; border-radius: var(--r-md); border: 1px solid var(--flame); background: var(--flame-soft); color: var(--flame-ink); margin: 12px 0; }
+  .guide section.conclusion { background: var(--surface); border: 2px solid var(--flame); border-radius: var(--r-md); padding: 2px 16px 12px; margin-top: 16px; }
   .guide section.conclusion h2 { margin-top: 16px; }
   .guide .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 8px 0 12px; }
-  .guide .form { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--surface); }
+  .guide .form { border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 16px; background: var(--surface); }
   .guide .fhead { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 12px; }
   .guide .ratio { display: flex; align-items: baseline; gap: 8px; }
   .guide .ratio small { font-size: 11px; color: var(--muted); white-space: nowrap; }
@@ -240,12 +241,41 @@
   .labn.weak { color: var(--down, #C0473A); }
   .mode { margin-top: 12px; }
   .warnweak { font-size: 11px; color: var(--down, #C0473A); white-space: nowrap; }
+
+  .guidelist a.card.gcard { display: flex; align-items: center; gap: 16px; }
+  .gcard .faces { flex: none; display: flex; }
+  .gcard .faces img { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--surface); background: var(--line); }
+  .gcard .faces img + img { margin-left: -16px; }
+  /* ===== あしらい（2026-12-18 追加。らぶ64 を参考に。デザインシステム「雪あかり」のあしらいのルール） ===== */
+  :root { --grad-btn: linear-gradient(180deg, #5B6FD0, #4458B8); --grad-now: linear-gradient(180deg, #BA563D, #A2492A); --halo: 0 0 0 4px rgba(91,111,208,.18); }
+  /* ページの頭の帯（最初の見出し＋説明） */
+  main > h1:first-child { position: relative; margin: 0 0 16px; padding: 20px 96px 20px 16px; border-radius: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 120 90'%3E%3Cg stroke='%23fff' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M30 12v20M20 22h20M23 15l14 14M37 15L23 29'/%3E%3Cpath d='M92 40v14M85 47h14M87 42l10 10M97 42l-10 10'/%3E%3Cpath d='M62 66v10M57 71h10'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='106' cy='16' r='3'/%3E%3Ccircle cx='12' cy='56' r='2.5'/%3E%3Ccircle cx='74' cy='22' r='2'/%3E%3C/g%3E%3C/svg%3E") right 8px top 8px no-repeat, linear-gradient(180deg, #D3DAF7, #E3E7FA); }
+  main > h1:first-child:has(+ .lead) { margin-bottom: 0; padding-bottom: 4px; border-radius: 24px 24px 0 0; }
+  main > h1:first-child + .lead { margin: 0 0 24px; padding: 4px 16px 20px; border-radius: 0 0 24px 24px; color: var(--ink);
+    background: linear-gradient(180deg, #E3E7FA, #F7EEF0); }
+  /* 見出しの前の小さなアイコン（雪の結晶） */
+  main h2::before { content: ""; flex: none; align-self: center; width: 28px; height: 28px; border-radius: 9px;
+    background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F63C2' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  main h2 { gap: 8px 12px; }
+  /* ボタン（グラデーション＋光の輪） */
+  button.more, .calc button, #nowBtn, .tool .go a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 16px;
+    background: var(--grad-btn); color: #FFFFFF; font-weight: 700; box-shadow: var(--halo); text-decoration: none; cursor: pointer; }
+  button.more:hover, .calc button:hover, #nowBtn:hover, .tool .go a:hover { filter: brightness(1.06); text-decoration: none; }
+  .tool .go a { min-height: 44px; font-size: 14px; }
+  nav.tabs a[aria-current=page], .seg button[aria-selected=true] { background: var(--grad-btn); border-color: transparent; color: #FFFFFF; box-shadow: var(--halo); }
+  /* カード：ごく薄い下の影 */
+  .card { box-shadow: 0 1px 0 var(--line); }
+  /* 大事な言葉のマーカー */
+  .mk { background: linear-gradient(transparent 60%, #FDDCCB 60%); font-weight: 700; }
 </style>
 </head>
 <body>
 <header class="band">
   <div class="in">
     <div class="brandrow">
+      <svg class="piyo" viewBox="20 10 160 170" aria-hidden="true"><path d="M100 48 C92 36 95 25 104 18 C104 28 113 31 112 41 C111 47 106 50 100 48 Z" fill="#F08A3C"/><ellipse cx="40" cy="124" rx="14" ry="23" transform="rotate(-22 40 124)" fill="#FFC93A"/><ellipse cx="160" cy="124" rx="14" ry="23" transform="rotate(22 160 124)" fill="#FFC93A"/><ellipse cx="100" cy="112" rx="66" ry="64" fill="#FFD95A"/><ellipse cx="100" cy="134" rx="42" ry="34" fill="#FFE68C"/><path d="M46 142 Q100 162 154 142 L156 156 Q100 178 44 156 Z" fill="#8FD3C7"/><ellipse cx="64" cy="120" rx="10" ry="5.5" fill="#F4A7A0" opacity=".75"/><ellipse cx="136" cy="120" rx="10" ry="5.5" fill="#F4A7A0" opacity=".75"/><ellipse cx="78" cy="104" rx="6.5" ry="8.5" fill="#3A2A22"/><ellipse cx="122" cy="104" rx="6.5" ry="8.5" fill="#3A2A22"/><circle cx="80" cy="101" r="2.3" fill="#FFF"/><circle cx="124" cy="101" r="2.3" fill="#FFF"/><path d="M91 116 L109 116 L100 127 Z" fill="#F2A03D" stroke="#F2A03D" stroke-width="3" stroke-linejoin="round"/></svg>
       <a class="brand" href="#/" id="brand">同盟サイト</a>
       <span class="updated" id="updated"></span>
     </div>
@@ -495,6 +525,15 @@ const guideSection = sec => `
     <h2>${rich(sec.heading)}</h2>
     ${(sec.blocks || []).map(guideBlock).join("")}
   </section>`;
+// 一覧のカードに、その攻略の最初の編成の主英雄の顔を重ねて出す
+function firstMain(g) {
+  for (const sec of g.sections || []) for (const b of sec.blocks || []) if (b.forms && b.forms[0]) return b.forms[0].main;
+  return "";
+}
+const faceStack = names => {
+  const ids = String(names || "").split(/[・、,]/).map(n => HERO_IMG[n.trim()]).filter(Boolean).slice(0, 3);
+  return ids.length ? `<span class="faces">${ids.map(i => `<img src="img/heroes/${i}.png" alt="" loading="lazy">`).join("")}</span>` : "";
+};
 async function viewGuides(id) {
   const g = await load("content/guides.json");
   const list = g?.guides || [];
@@ -504,10 +543,11 @@ async function viewGuides(id) {
       <h1>攻略</h1>
       <p class="lead">${esc(g?.note || "")}</p>
       ${list.length ? `<div class="guidelist">${list.map(x => `
-        <a class="card" href="#/guides/${encodeURIComponent(x.id)}">
-          <div class="dim">${esc(x.date || "")}</div>
+        <a class="card gcard" href="#/guides/${encodeURIComponent(x.id)}">
+          ${faceStack(firstMain(x))}
+          <div><div class="dim">${esc(x.date || "")}</div>
           <h3>${esc(x.title)}</h3>
-          <p>${esc(x.summary || "")}</p>
+          <p>${esc(x.summary || "")}</p></div>
         </a>`).join("")}</div>` : `<div class="note">まだありません。</div>`}`;
     return;
   }
