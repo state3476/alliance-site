@@ -1,7 +1,7 @@
 // Whiteout Stats API から同盟の名簿を取り、public/data/ に保存する。
 // config.json の tag（同盟タグ）が空のあいだは何もしない（ガワだけの状態）。
-// 1回の実行で使う API の回数は2回（名簿＋王国の地底探検ランキング）。
-// ほかに、霜竜の覇者のエリア（config.json の area）の各王国の同盟ランキングを1日1回取る（約66回）。
+// 1回の実行で使う API の回数は2回（名簿＋王国の地底探検ランキング）＋1日1回のメンバーの詳細。
+// ほかに、名簿の全員のくわしい情報を1日1回取る（1人2回ぶん。100人なら約200回）。
 // 必要な環境変数: WOS_API_KEY（GitHub の Secrets に保存）
 
 import fs from "node:fs/promises";
@@ -67,82 +67,79 @@ const pick = (o, fields) => Object.fromEntries(fields.filter((f) => o?.[f] !== u
 
 const listBoards = (boards) => Array.isArray(boards) ? boards : Object.entries(boards || {}).map(([key, v]) => ({ key, ...(Array.isArray(v) ? { rows: v } : v) }));
 
-// ---------- 霜竜エリアの強い同盟（1日1回） ----------
-// エリア内の各王国の「同盟戦力ランキング」上位を集めて、戦力の順に並べる。
-// 前の日の値を base に持っておき、サイトで前日比を出す。
-async function fetchArea(log) {
-  const A = config.area;
-  if (!A) return;
-  let prev = null;
-  try { prev = JSON.parse(await fs.readFile(path.join(DATA, "area.json"), "utf8")); } catch {}
-  const minH = A.min_hours ?? 20;
-  if (prev?.updated_at && Date.now() - Date.parse(prev.updated_at) < minH * 3600e3) {
-    log.push(`霜竜エリア: 前回の取得から${minH}時間たっていないので取得しない`);
-    return;
-  }
-  const jstDay = (t) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
-  // 地底探検（個人の強さの目安）も同じ返事に入っているので、回数を増やさずに取る
-  const states = [], alliances = [], players = [];
-  const perState = A.per_state ?? 15, labLimit = A.lab_limit ?? 50;
-  for (let kid = A.from; kid <= A.to; kid++) {
-    let s = null;
-    try { s = await api(`/states/${kid}?include=boards&limit=${Math.max(perState, labLimit)}`); }
-    catch (e) { if (/回数枠/.test(e.message)) throw e; log.push(`#${kid}: ${e.message}`); continue; }
-    if (!s) continue;
-    const st = s.state ?? s;
-    const bl = listBoards(s.boards ?? st.boards);
-    const ap = bl.find((b) => b.key === "alliance_power");
-    const rows = firstArray(ap, ["rows", "entries", "items", "ranks"]).slice(0, perState);
-    const lab = bl.find((b) => b.key === "labyrinth");
-    firstArray(lab, ["rows", "entries", "items", "ranks"]).slice(0, labLimit).forEach((r, i) => players.push({
-      kid, srank: r.rank ?? i + 1, uid: r.uid ?? null, nick: r.nick_name ?? "", abbr: r.alliance_abbr ?? "", score: Number(r.score) || 0,
-    }));
-    states.push({ kid, power: st.power ?? null, players: st.player_count ?? null, cached_at: s.cached_at ?? null, fresh: s.fresh ?? null });
-    rows.forEach((r, i) => alliances.push({
-      kid, srank: r.rank ?? i + 1, abbr: r.abbr ?? "", name: r.name ?? "",
-      power: Number(r.score ?? r.power) || 0, members: r.member_count ?? r.count ?? null, leader: r.leader_name ?? "",
-    }));
-  }
-  alliances.sort((a, b) => b.power - a.power);
-  // 地底探検：エリア全体の順位を付け、同盟ごとに「いちばん強い人」と「エリア上位N人に入っている人数」をまとめる
-  players.sort((a, b) => b.score - a.score);
-  players.forEach((p, i) => { p.arank = i + 1; });
-  const topN = A.lab_top_n ?? 100;
-  const byA = new Map();
-  for (const p of players) {
-    if (!p.abbr) continue;
-    const k = `${p.kid}|${p.abbr}`;
-    const e = byA.get(k) || { best: p, n: 0, top: [] };
-    if (p.arank <= topN) { e.n++; if (e.top.length < 3) e.top.push(p.arank); }
-    byA.set(k, e);
-  }
-  for (const a of alliances) {
-    const e = byA.get(`${a.kid}|${a.abbr}`);
-    a.lab_best = e ? { nick: e.best.nick, score: e.best.score, arank: e.best.arank } : null;
-    a.lab_n = e ? e.n : 0;
-    a.lab_top = e ? e.top : [];
-  }
+// ---------- メンバーの個別ページ（1日1回、2026-12-24） ----------
+// 名簿の全員の英雄・兵士・領主装備・戦力の内訳を public/data/players/<uid>.json に保存する。
+// API は1人1回の数え方（50人ずつ、/players と /players/stats で2回ずつ）。
+const AVATAR_KEYS = ["avatar_image", "avatar", "avatar_url", "avatar_img", "head_img", "headimg", "profile_image", "icon_url"];
+function findAvatar(o) {
+  if (!o || typeof o !== "object") return null;
+  for (const k of AVATAR_KEYS) if (typeof o[k] === "string" && /^https?:\/\//.test(o[k])) return o[k];
+  for (const [k, v] of Object.entries(o)) if (/avatar|head_?img/i.test(k) && typeof v === "string" && /^https?:\/\//.test(v)) return v;
+  for (const v of Object.values(o)) if (v && typeof v === "object" && !Array.isArray(v)) { const a = findAvatar(v); if (a) return a; }
+  return null;
+}
+const HERO_GEAR = ["slot", "name", "enhancement_level", "refine_level", "quality_label", "red"];
+function slimPlayer(o) {
+  const sec = (k) => o?.[k] ?? o?.player?.[k] ?? null;
+  const pl = o?.player ?? {};
+  const heroes = firstArray(sec("heroes"), ["heroes", "team", "items"]).map((h) => ({
+    ...pick(h, ["name", "level", "star", "stars", "star_label", "quality", "power", "position", "exclusive_gear_level"]),
+    skills: (h.skill_levels || []).map((x) => x.level),
+    ex: h.exclusive_gear ? pick(h.exclusive_gear, ["name", "level"]) : null,
+    gear: (h.gear || []).map((g) => pick(g, HERO_GEAR)),
+  }));
+  const cg = sec("chief_gear");
+  const ranks = sec("ranks");
+  const troops = firstArray(sec("troops") ?? sec("troop_levels"), ["troops", "items"]).map((t) => pick(t, ["type", "tier", "fire_crystal_level"]));
+  return {
+    base: { ...pick(pl, ["uid", "chief_id", "nick_name", "kid", "power", "furnace_level", "kills", "office", "x", "y"]), avatar: pl.avatar_url ?? findAvatar(pl),
+      alliance: pl.alliance ? pick(pl.alliance, ["abbr", "name", "rank", "rank_label"]) : null },
+    ranks: ranks ? { ...pick(ranks, ["power_rank", "kills_rank", "furnace_rank", "migrant_rank", "labyrinth", "labyrinth_rank"]),
+      boards: (ranks.leaderboards || []).map((b) => pick(b, ["name", "value", "state_rank"])) } : null,
+    heroes, troops,
+    chief_gear: cg ? (cg.hidden ? { hidden: true } : { items: (cg.items || []).map((x) => ({ ...pick(x, ["slot", "name", "quality", "tier", "star", "strength_level"]), gems: (x.gems || []).length })) }) : null,
+    cached_at: o?.cached_at ?? null,
+  };
+}
+const PLAYERS = path.join(DATA, "players");
+const jstDay = (t) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
+async function fetchPlayers(members, log) {
   const today = jstDay(Date.now());
-  let base = prev?.base ?? null, baseDay = prev?.base_day ?? null;
-  if (prev?.day && prev.day !== today) {
-    base = Object.fromEntries((prev.alliances || []).map((a) => [`${a.kid}|${a.abbr}`, a.power]));
-    baseDay = prev.day;
+  let idx = null;
+  try { idx = JSON.parse(await fs.readFile(path.join(PLAYERS, "index.json"), "utf8")); } catch {}
+  if (idx?.date === today) { log.push("メンバーの詳細: 今日は取得済み"); return; }
+  const list = members.filter((m) => m.uid != null);
+  if (budget < list.length * 2 + 50) { log.push(`メンバーの詳細: 回数が足りないので飛ばす（残り ${budget}）`); return; }
+  const rows = [];
+  for (let i = 0; i < list.length; i += 50) {
+    const part = list.slice(i, i + 50), ids = part.map((m) => m.uid).join(",");
+    const r = await api(`/players?ids=${ids}&id_type=uid&include=base,heroes,ranks,chief_gear,troops&max_age=86400`);
+    budget -= part.length - 1; lastCallAt = Date.now() + (part.length - 1) * 1000; // 1人1回なので、人数ぶん待つ
+    const s = await api(`/players/stats?ids=${ids}&id_type=uid&max_age=86400`);
+    budget -= part.length - 1; lastCallAt = Date.now() + (part.length - 1) * 1000;
+    const got = firstArray(r, ["players", "items"]), st = new Map(firstArray(s, ["players", "items"]).map((x) => [String(x.uid), x.stats ?? null]));
+    for (const o of got) {
+      const uid = String(o.uid ?? o.player?.uid ?? "");
+      if (!uid) continue;
+      const m = part.find((x) => String(x.uid) === uid) || {};
+      const file = path.join("players", `${uid}.json`);
+      let old = null;
+      try { old = JSON.parse(await fs.readFile(path.join(DATA, file), "utf8")); } catch {}
+      const sp = slimPlayer(o), stats = st.get(uid) ?? old?.stats ?? null;
+      const hist = (old?.hist || []).filter((h) => h[0] !== today);
+      hist.push([today, sp.base.power ?? m.power ?? null, sp.ranks?.labyrinth ?? null, sp.base.furnace_level ?? m.furnace_level ?? null]);
+      await writeJSON(file, { updated_at: now, ...sp, stats, hist: hist.slice(-90) });
+      rows.push([Number(uid), sp.base.nick_name ?? m.nick_name ?? ""]);
+    }
   }
-  await writeJSON("area.json", {
-    updated_at: now, day: today, from: A.from, to: A.to, border_rank: A.border_rank ?? 95,
-    states, alliances: alliances.slice(0, A.keep ?? 150), base, base_day: baseDay,
-    lab_limit: labLimit, lab_top_n: topN, players: players.slice(0, A.players_keep ?? 200),
-  });
-  log.push(`霜竜エリア: ${states.length}王国・${alliances.length}同盟・地底探検 ${players.length}人`);
+  await writeJSON(path.join("players", "index.json"), { updated_at: now, date: today, count: rows.length, players: rows });
+  log.push(`メンバーの詳細: ${rows.length}人`);
 }
 
 const log = [];
 try {
   const usage = await api("/usage", { counted: false });
   budget = Math.max(0, (usage?.daily?.remaining ?? 5000) - (config.daily_safety_margin ?? 50));
-
-  try { await fetchArea(log); }
-  catch (e) { console.error(e); log.push(`霜竜エリアのエラー: ${e.message}`); }
 
   if (!TAG) {
     log.push("同盟タグが未設定なので、名簿は取得しない");
@@ -154,6 +151,8 @@ try {
     .map((m) => pick(m, ["uid", "nick_name", "alliance_rank", "alliance_rank_label", "power", "furnace_level", "kills"]));
   await writeJSON("roster.json", { updated_at: now, alliance: pick(info, ["abbr", "name", "power", "power_rank", "count", "leader_name"]), members });
   log.push(`名簿: ${members.length}人`);
+  try { await fetchPlayers(members, log); }
+  catch (e) { console.error(e); log.push(`メンバーの詳細のエラー: ${e.message}`); if (/回数枠/.test(e.message)) throw e; }
 
   // 地底探検の順位を名簿に付けるため、王国のランキングも取る
   const s = await api(`/states/${KID}?include=boards&limit=100`);

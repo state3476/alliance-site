@@ -1,17 +1,5 @@
 {
   "kid": 3476,
   "tag": "YMD",
-  "daily_safety_margin": 50,
-  "area": {
-    "from": 3444,
-    "to": 3509,
-    "per_state": 15,
-    "keep": 150,
-    "min_hours": 20,
-    "border_rank": 95,
-    "note": "霜竜の覇者のエリア（12/14 のゲーム内表示で同じエリアにいた王国の範囲）。1日1回、各王国の同盟戦力ランキング上位を取る",
-    "lab_limit": 50,
-    "players_keep": 200,
-    "lab_top_n": 100
-  }
+  "daily_safety_margin": 50
 }

@@ -236,25 +236,61 @@
   .guide details.more > summary { cursor: pointer; font-size: 15px; font-weight: 700; padding: 12px 0; color: var(--accent); }
   .guide .src { font-size: 12px; color: var(--muted); margin-top: 32px; border-top: 1px solid var(--line); padding-top: 12px; }
   @media (max-width: 560px) { .legion .cols { grid-template-columns: 1fr; } .about dl { grid-template-columns: 6em 1fr; } }
-  /* 霜竜エリア */
-  .kidtag { font-family: var(--font-num, inherit); font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .kidtag.mine { color: var(--flame-ink, #A2492A); }
-  .arank { font-weight: 700; }
-  .arank.out { color: var(--muted); font-weight: 500; }
-  .kidbars { display: grid; gap: 4px; margin: 8px 0 0; }
-  .kidbars > div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; font-size: 13px; }
-  .kidbars .dots { display: flex; gap: 4px; flex-wrap: wrap; }
-  .kidbars .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent, #4F63C2); display: inline-block; }
-  .kidbars .dots i.t10 { background: var(--flame, #F29A76); }
-  .labbest { display: grid; line-height: 1.3; }
-  .labbest small { color: var(--muted); font-size: 12px; }
-  .labn { font-weight: 700; }
-  .labn.zero { color: var(--muted); font-weight: 500; }
-  @media (max-width: 760px) { #list th, #list td, #plist th, #plist td { padding-left: 6px; padding-right: 6px; } }
-  .labn.weak { color: var(--down, #C0473A); }
-  .mode { margin-top: 12px; }
-  .warnweak { font-size: 11px; color: var(--down, #C0473A); white-space: nowrap; }
-
+  /* メンバーの個別ページ（2026-12-24、王国ポータルの個人ページから） */
+  a.plink { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a.plink:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .pnav { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 12px; font-size: 13px; }
+  .pnav a { color: var(--accent); max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .phead { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: center; padding: 20px; margin-top: 8px; }
+  .phead .pav-l { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; position: relative; overflow: hidden; font-family: var(--font-round); font-weight: 800; font-size: 36px; color: var(--ink); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .phead .pav-l img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  main .phead h1, .phead h1 { margin: 0; font-size: 24px; overflow-wrap: anywhere; color: var(--ink); background: none !important; padding: 0; min-height: 0; border-radius: 0; text-shadow: none; }
+  .phead h1::after, .phead h1::before { display: none !important; }
+  .phead p { margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
+  .pstats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; }
+  .pstats dt { font-size: 11px; color: var(--muted); }
+  .pstats dd { margin: 0; font-size: 18px; font-weight: 700; }
+  .rchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .rchip { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .rchip small { font-size: 12px; color: var(--muted); }
+  details.more-info summary { cursor: pointer; color: var(--accent); font-size: 13px; margin: 4px 0 8px; }
+  .pbar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: var(--sunk); }
+  .pbar i { display: block; height: 100%; }
+  .plegend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 16px; }
+  .plegend li { display: grid; grid-template-columns: 12px 1fr auto; gap: 2px 8px; align-items: center; font-size: 13px; }
+  .plegend .sw { width: 12px; height: 12px; border-radius: 4px; }
+  .plegend small { grid-column: 2 / -1; color: var(--muted); font-size: 11px; }
+  .grid2 { display: grid; gap: 12px; }
+  @media (min-width: 860px) { .grid2 { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .gcol { padding: 16px; }
+  .gcol h3 { margin: 0 0 8px; font-size: 15px; }
+  .spark { width: 100%; height: auto; max-height: 150px; display: block; margin: 0 auto; }
+  .spark polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .spark circle { fill: var(--accent); }
+  .spark text { font-size: 11px; fill: var(--muted); }
+  .troops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .troops .card { padding: 12px; text-align: center; display: grid; gap: 2px; }
+  .troops small { font-size: 12px; color: var(--muted); }
+  .troops b { font-size: 26px; font-family: "Barlow Condensed", var(--font-round), sans-serif; }
+  .troops .fc { font-size: 12px; font-weight: 700; color: var(--flame-ink, #A2492A); background: var(--flame-soft, #FDEDE6); border-radius: 999px; padding: 1px 8px; justify-self: center; }
+  .pheroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .phero { padding: 14px; }
+  .phero p { margin: 4px 0 0; font-size: 13px; }
+  .phero .hh2 { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; margin-bottom: 4px; }
+  .phero .hh2 b { display: block; font-size: 16px; }
+  .phero .hh2 .hen, .phero .hh2 .dim { display: block; font-size: 12px; color: var(--muted); }
+  .phero .hp { font-weight: 700; }
+  .hart { position: relative; display: grid; place-items: center; overflow: hidden; }
+  .hart.sm { width: 64px; aspect-ratio: 4 / 5; border-radius: 10px; }
+  .hart .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .hart .hnoimg b { font-size: 8px; letter-spacing: .05em; color: rgba(255,255,255,.95); text-align: center; line-height: 1.2; }
+  .hart.has-art .hnoimg { display: none; }
+  .hgear { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .hgear li { min-width: 0; white-space: nowrap; display: flex; gap: 4px; align-items: baseline; font-size: 12px; background: var(--sunk); border-radius: 8px; padding: 2px 8px; overflow: hidden; }
+  .hgear li span { flex: none; min-width: 1.2em; color: var(--muted); font-weight: 700; }
+  .hgear li.red b { color: var(--down, #C0473A); }
+  .hgear small { color: var(--muted); }
+  @media (max-width: 560px) { .phead { grid-template-columns: 64px 1fr; padding: 16px; } .phead .pav-l { width: 64px; height: 64px; font-size: 26px; } }
   .guidelist a.card.gcard { display: flex; align-items: center; gap: 16px; }
   .gcard .faces { flex: none; display: flex; }
   .gcard .faces img { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--surface); background: var(--line); }
@@ -277,9 +313,8 @@
   body[data-page="members"] { --band-img: url("img/band/members.webp"); }
   body[data-page="formations"] { --band-img: url("img/band/formations.webp"); }
   body[data-page="guides"] { --band-img: url("img/band/guides.webp"); }
-  body[data-page="area"] { --band-img: url("img/band/area.webp"); }
   body[data-page="tools"] { --band-img: url("img/band/tools.webp"); }
-  body[data-page="home"] main > h1:first-child::after, body[data-page="members"] main > h1:first-child::after, body[data-page="formations"] main > h1:first-child::after, body[data-page="guides"] main > h1:first-child::after, body[data-page="area"] main > h1:first-child::after, body[data-page="tools"] main > h1:first-child::after { border-radius: 50%; box-shadow: 0 0 0 4px #FFFFFF, 0 8px 18px rgba(14,58,134,.35); filter: none; }
+  body[data-page="home"] main > h1:first-child::after, body[data-page="members"] main > h1:first-child::after, body[data-page="formations"] main > h1:first-child::after, body[data-page="guides"] main > h1:first-child::after, body[data-page="tools"] main > h1:first-child::after { border-radius: 50%; box-shadow: 0 0 0 4px #FFFFFF, 0 8px 18px rgba(14,58,134,.35); filter: none; }
   /* 見出しの前の小さなアイコン（雪の結晶） */
   main h2::before { content: ""; flex: none; align-self: center; width: 28px; height: 28px; border-radius: 9px;
     background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F63C2' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
@@ -352,7 +387,6 @@
         <a href="#/formations">編成・配置</a>
         <a href="#/guides">攻略</a>
         <a href="#/tools">ツール</a>
-        <a href="#/area">霜竜エリア</a>
       </nav>
     <span class="updated" id="updated"></span>
   </div>
@@ -401,7 +435,7 @@
 })();
 </script>
 <main id="app"><p class="dim">読み込み中…</p></main>
-<footer>非公式のファンサイトです。Century Games Pte. Ltd. とは関係ありません。名簿と霜竜エリアのデータは Whiteout Stats API から毎日取得しています。</footer>
+<footer>非公式のファンサイトです。Century Games Pte. Ltd. とは関係ありません。名簿とメンバーのくわしい情報は Whiteout Stats API から毎日取得しています。</footer>
 
 <script>
 "use strict";
@@ -539,7 +573,7 @@ async function viewMembers() {
   const hasExtra = m.some(x => x._time || x._role || x._note);
   app.innerHTML = `
     <h1>名簿</h1>
-    <p class="lead">${int(m.length)}人　更新 ${ago(roster.updated_at)}。地底探検は王国内の上位${L.size}人の記録で、それより下の人は「圏外」です。</p>
+    <p class="lead">${int(m.length)}人　更新 ${ago(roster.updated_at)}。名前を押すと、その人のくわしい情報が開きます。地底探検は王国内の上位${L.size}人の記録で、それより下の人は「圏外」です。</p>
     <div class="toolsrow"><input type="search" id="q" placeholder="領主を検索" autocomplete="off" aria-label="領主を検索"></div>
     <div id="list"></div>
     ${hasExtra ? "" : `<p class="dim" style="margin-top:12px">活動時間・担当・メモは <code>content/members.json</code> に書くと表示されます。</p>`}`;
@@ -548,7 +582,7 @@ async function viewMembers() {
     rows: m, initialSort: { key: "alliance_rank", dir: "desc" },
     filter: () => { const v = q.value.trim().toLowerCase(); return r => !v || String(r.nick_name || "").toLowerCase().includes(v); },
     columns: [
-      { key: "nick_name", label: "領主", cls: "wrap", cell: r => esc(r.nick_name) },
+      { key: "nick_name", label: "領主", cls: "wrap", cell: r => r.uid != null ? `<a class="plink" href="#/member/${encodeURIComponent(r.uid)}">${esc(r.nick_name)}</a>` : esc(r.nick_name) },
       { key: "alliance_rank", label: "階級", sortVal: r => Number(r.alliance_rank) || 0, cell: r => rankPill(r.alliance_rank_label, r.alliance_rank) },
       { key: "_lab", label: "地底探検", r: true, cell: r => r._lab != null ? `<span class="num">${int(r._lab)}</span> <span class="dim">${r._labRank}位</span>` : `<span class="dim">圏外</span>` },
       { key: "power", label: "戦力", bar: true, cell: (r, i, mx) => bar(r.power, mx) },
@@ -678,120 +712,126 @@ async function viewGuides(id) {
     </article>`;
 }
 
-// ---------- 霜竜エリアの強い同盟 ----------
-async function viewArea() {
-  const d = await load("data/area.json");
-  const MY = 3476;
-  if (!d || !(d.alliances || []).length) {
-    app.innerHTML = `<h1>霜竜エリアの強い同盟</h1><div class="note">データはまだありません。次の自動取得（1日1回）のあとに表示されます。</div>`;
+// ---------- メンバーの個別ページ（2026-12-24） ----------
+// data/players/<uid>.json（この同盟のメンバー全員を1日1回、Whiteout Stats から）。
+// まだ無いときは、王国ポータル（同じ state3476.github.io）の上位600人のデータを使う。英雄の絵と名前も王国ポータルから借りる。
+const PORTAL = "../";
+const TROOP = { infantry: "盾兵", lancer: "槍兵", marksman: "弓兵" };
+const TROOP_BG = { infantry: ["#DCE4FF", "#8EA2EE"], lancer: ["#D9F3EA", "#6CC6A6"], marksman: ["#FFE6D6", "#F2A06A"] };
+const STAT_ROWS = [["troop_power", "兵士", "#5B6FD0"], ["building_power", "建築", "#8FD3C7"], ["research_power", "研究", "#9CD3F0"], ["hero_power", "英雄", "#F2A03D"],
+  ["hero_gear_power", "英雄装備", "#F4C27A"], ["chief_gear_power", "領主装備", "#C89BE0"], ["chief_charm_power", "領主宝石", "#E7A6C8"], ["pet_power", "ペット", "#9ED8A0"], ["expert_power", "専門家", "#B8B8D8"]];
+const BOARD_JA_RAW = { "power": "戦力", "personal power": "個人戦力", "kills": "撃破数", "kill count": "撃破数", "furnace": "溶鉱炉", "furnace level": "溶鉱炉",
+  "labyrinth": "地底探検 総合", "land of heroes": "英雄の地", "cave of monsters": "獣の洞窟", "charm mine": "宝石鉱山", "research center": "地下科学研究所",
+  "gear forge": "装備の鍛冶炉", "gaia heart": "大地の心", "pet power": "ペット", "chief gear": "領主装備", "chief charm": "領主宝石", "troop power": "兵士の戦力",
+  "hero total": "英雄（装備こみ）", "hero power": "英雄", "single hero": "英雄1人の戦力", "hero no equip": "英雄（装備なし）", "hero equip": "英雄装備",
+  "building power": "建築", "research power": "研究", "migrant score": "移民スコア", "island prosperity": "島の繁栄度", "master power": "専門家", "expert power": "専門家",
+  "rebel conquest": "反乱軍の討伐", "alliance power": "同盟の戦力", "alliance kills": "同盟の撃破数" };
+const BOARD_JA = new Proxy({}, { get: (_, k) => BOARD_JA_RAW[String(k).toLowerCase().replace(/^the\s+/, "").replace(/[_-]/g, " ").replace(/\s+/g, " ").trim()] });
+function sparkline(hist, i, fmt) {
+  const pts = (hist || []).filter(h => h[i] != null);
+  if (pts.length < 2) return `<p class="dim">記録が2日分たまると、ここに伸びのグラフが出ます。</p>`;
+  const W = 360, H = 120, L = 6, R = 6, T = 10, B = 20, ys = pts.map(h => Number(h[i])), lo = Math.min(...ys), hi = Math.max(...ys), sp = hi - lo || 1;
+  const X = k => L + (W - L - R) * k / (pts.length - 1), Y = v => T + (H - T - B) * (1 - (v - lo) / sp);
+  const d0 = ys[ys.length - 1] - ys[0];
+  return `<svg viewBox="0 0 ${W} ${H}" class="spark" role="img" aria-label="伸び"><polyline points="${pts.map((h, k) => `${X(k)},${Y(Number(h[i]))}`).join(" ")}"/>
+    ${pts.map((h, k) => `<circle cx="${X(k)}" cy="${Y(Number(h[i]))}" r="2.5"><title>${esc(h[0])}　${fmt(h[i])}</title></circle>`).join("")}
+    <text x="${L}" y="${H - 4}">${esc(pts[0][0].slice(5).replace("-", "/"))}</text><text x="${W - R}" y="${H - 4}" text-anchor="end">${esc(pts[pts.length - 1][0].slice(5).replace("-", "/"))}</text></svg>
+    <p class="dim">${esc(pts[0][0].slice(5).replace("-", "/"))} から ${d0 >= 0 ? "+" : "−"}${fmt(Math.abs(d0))}</p>`;
+}
+const AV_COLORS = ["#E9ECFA", "#E3F5F1", "#FDEDE6", "#F3E8FB", "#FFF4D6", "#E6F2FB"];
+function avatar(name, uid, url) {
+  const ch = Array.from(String(name || "?").trim())[0] || "?";
+  let h = 0; for (const c of String(uid ?? name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const img = /^https:\/\//.test(url || "") ? `<img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  return `<span class="av" style="background:${AV_COLORS[h % AV_COLORS.length]}" aria-hidden="true">${esc(ch)}${img}</span>`;
+}
+const CG_SLOTS = [[/helm|cap|hat/i, "帽子", "槍兵"], [/charm|watch/i, "時計", "槍兵"], [/chest|coat/i, "コート", "盾兵"], [/leg|pant/i, "ズボン", "盾兵"], [/accessor|ring/i, "指輪", "弓兵"], [/weapon|staff|cudgel|cane/i, "杖", "弓兵"]];
+const CG_RANKS = [[/red/i, "神話"], [/gold|orange|yellow/i, "レジェンド"], [/purple|violet/i, "エピック"], [/blue/i, "レア"], [/green/i, "グッド"]];
+const CG_NAMES = { // [帽子, 時計, コート, ズボン, 指輪, 杖]
+  "グッド": ["粗末な帽子", "粗製時計", "粗製コート", "粗製ズボン", "粗末な指輪", "粗製杖"],
+  "レア": ["暖かい風帽", "耐用の懐中時計", "防寒コート", "防寒服", "堅忍の指輪", "堅実な杖"],
+  "エピック": ["烈風の支配者", "星芒の針", "勇気礼賛", "凍土の啓発者", "啓発の印", "星火の歌"],
+  "レジェンド": ["無畏の先駆者", "運命の振り子", "曙光の誇り", "凱旋の道", "霧の庇護", "知恵のキー"],
+  "神話": ["寒霜王冠", "刹那悠久", "列王の加護", "征服者の歩み", "灼陽の輝き", "黄金の意志"],
+  "神話T4": ["極光の使者", "時光プリズム", "星辰の詩", "幻夜の舞曲", "永夜の刻印", "凛冬の心"],
+  "神話T5": ["北極星の冠", "永劫の烙印", "雪色の黎明", "流星の軌跡", "光の誓約", "極耀の威光"],
+};
+function chiefGearJa(x) {
+  const si = CG_SLOTS.findIndex(([r]) => r.test(String(x.slot || x.name || "")));
+  const t = String(x.tier || ""), rank = (CG_RANKS.find(([r]) => r.test(t)) || [, ""])[1], tn = Number((t.match(/T(\d+)/i) || [])[1]) || 0;
+  const key = rank === "神話" ? (tn >= 5 ? "神話T5" : tn === 4 ? "神話T4" : "神話") : rank;
+  return { slot: si >= 0 ? CG_SLOTS[si][1] : (x.slot || ""), troop: si >= 0 ? CG_SLOTS[si][2] : "",
+    name: (si >= 0 && CG_NAMES[key]?.[si]) || x.name || "", rank: rank ? `${rank}${tn ? ` T${tn}` : ""}${x.star ? ` ★${x.star}` : ""}` : `${x.quality ?? ""}${t ? ` ${t}` : ""}` };
+}
+function heroArtP(h) {
+  const [a, b] = TROOP_BG[h.troop] || ["#EEE", "#CCC"];
+  return `<div class="hart sm" style="background:linear-gradient(160deg, ${a}, ${b})"><span class="hnoimg"><b>NO<br>IMAGE</b></span>
+    <img class="art" src="${PORTAL}img/heroes/${esc(h.id)}.webp" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has-art')"></div>`;
+}
+async function viewMember(uid) {
+  const [own, roster] = await Promise.all([load(`data/players/${encodeURIComponent(uid)}.json`), load("data/roster.json")]);
+  const d = own || await load(`${PORTAL}data/players/${encodeURIComponent(uid)}.json`);
+  const hdb = await load(`${PORTAL}content/heroes.json`);
+  const ms = [...(roster?.members || [])].sort((a, b) => (b.power || 0) - (a.power || 0));
+  const mi = ms.findIndex(m => String(m.uid) === String(uid)), me = ms[mi];
+  const nav = mi >= 0 ? `<nav class="pnav">${mi > 0 ? `<a href="#/member/${ms[mi - 1].uid}">← ${esc(ms[mi - 1].nick_name)}</a>` : "<span></span>"}<a href="#/members">名簿へ</a>${mi < ms.length - 1 ? `<a href="#/member/${ms[mi + 1].uid}">${esc(ms[mi + 1].nick_name)} →</a>` : "<span></span>"}</nav>` : `<p class="dim"><a href="#/members">名簿へ</a></p>`;
+  const hByEn = new Map((hdb?.heroes || []).map(h => [h.en.toLowerCase().replace(/[^a-z]/g, ""), h]));
+  const heroOf = n => hByEn.get(String(n || "").toLowerCase().replace(/[^a-z]/g, "")) || null;
+  const starJa = h => { const m = String(h.star_label || "").match(/(\d+)-Star(?:\s*\(Tier (\d+)\))?/i); return m ? `★${m[1]}${m[2] ? `（${m[2]}段階目）` : ""}` : h.stars != null ? `★${h.stars}` : ""; };
+  const GEAR = [[/goggle|helm|hat|cap|hood|mask|head/i, "頭"], [/glove|gauntlet|hand/i, "手"], [/belt|waist/i, "腰"], [/boot|shoe|feet|foot/i, "足"], [/armor|armour|vest|coat|plate|mail|chest/i, "胴"]];
+  const gearJa = g => { const n = String(g.name || g.slot || ""); return (GEAR.find(([r]) => r.test(n)) || [, "装備"])[1]; };
+  const gearOrder = g => ["頭", "手", "腰", "足", "胴"].indexOf(gearJa(g)) + 1 || 9;
+  if (!d) {
+    app.innerHTML = nav + `<h1>${esc(me?.nick_name || "メンバー")}</h1>` + (me ? `<div class="card" style="padding:16px"><dl class="pstats"><div><dt>戦力</dt><dd class="num">${jp(me.power)}</dd></div><div><dt>溶鉱炉</dt><dd class="num">${furnaceLabel(me.furnace_level)}</dd></div><div><dt>階級</dt><dd>${rankPill(me.alliance_rank_label, me.alliance_rank)}</dd></div></dl></div>` : "")
+      + `<div class="note">くわしい情報（英雄・兵士・領主装備など）は、次の朝のデータ取得（1日1回）のあとに出ます。</div>`;
     return;
   }
-  const B = d.border_rank || 95;
-  const LN = d.lab_top_n || 100;
-  const hasLab = (d.players || []).length > 0;
-  const base = d.base || {};
-  const all = d.alliances.map((a, i) => {
-    const b = base[`${a.kid}|${a.abbr}`];
-    return { ...a, _rank: i + 1, _diff: b != null ? a.power - b : null };
-  });
-  const border = all[B - 1];
-  const mine = all.filter(a => a.kid === MY);
-  const kids = new Set((d.states || []).map(s => s.kid));
-  // 王国ごとの上位50入り
-  const top50 = all.slice(0, 50);
-  const byKid = new Map();
-  for (const a of top50) { const e = byKid.get(a.kid) || { kid: a.kid, list: [] }; e.list.push(a); byKid.set(a.kid, e); }
-  const kidRow = k => `<div><span class="kidtag ${k.kid === MY ? "mine" : ""}">#${k.kid}</span><span class="dots" title="${k.list.map(a => `${a._rank}位 [${esc(a.abbr)}]`).join("、")}">${k.list.map(a => `<i class="${a._rank <= 10 ? "t10" : ""}"></i>`).join("")} <span class="dim">${k.list.length}（${k.list.map(a => `${a._rank}位 [${esc(a.abbr)}]`).join("・")}）</span></span></div>`;
-  const kidRows = [...byKid.values()].sort((a, b) => b.list.length - a.list.length || a.list[0]._rank - b.list[0]._rank);
-  app.innerHTML = `
-    <h1>霜竜エリアの強い同盟</h1>
-    <p class="lead">#${d.from}〜#${d.to} の各王国の同盟戦力ランキングをまとめて、戦力の順に並べました。更新 ${ago(d.updated_at)}（1日1回）。</p>
-    <dl class="stats">
-      <div><dt>王国</dt><dd class="num">${kids.size}</dd></div>
-      <div><dt>${B}位の戦力</dt><dd class="num">${border ? jp(border.power) : "–"}</dd></div>
-      <div><dt>#${MY} の最上位</dt><dd class="num">${mine[0] ? `${mine[0]._rank}位` : "–"}</dd></div>
-      <div><dt>#${MY} の${B}位以内</dt><dd class="num">${mine.filter(a => a._rank <= B).length}同盟</dd></div>
-    </dl>
-    <div class="seg mode" role="tablist" id="mode">
-      <button role="tab" aria-selected="true" data-m="a">同盟で見る</button>
-      <button role="tab" aria-selected="false" data-m="p">地底探検の上位（強い人）</button>
-    </div>
-    <div id="paneA">
-    <div class="seg" role="tablist" id="seg">
-      <button role="tab" aria-selected="true" data-v="50">上位50</button>
-      <button role="tab" aria-selected="false" data-v="${B}">${B}位まで</button>
-      <button role="tab" aria-selected="false" data-v="all">すべて（${all.length}）</button>
-      <button role="tab" aria-selected="false" data-v="mine">#${MY} だけ</button>
-    </div>
-    <div class="toolsrow"><input type="search" id="q" placeholder="同盟タグ・名前・王国番号で検索" autocomplete="off" aria-label="同盟を検索"></div>
-    <div id="list"></div>
-    <p class="dim" style="margin-top:8px">「トップの人」は同盟でいちばん地底探検が高い人と、エリア全体での順位。「上位${LN}人」はエリアの地底探検の上位${LN}人に入っている人数です。戦力が高くても強い人が少ない同盟は、駐屯で守りきれないことがあります（<span class="warnweak">赤い数字</span>＝${B}位以内なのに上位${LN}人が1人以下で、柱が少ない同盟）。</p>
-    </div>
-    <div id="paneP" hidden>
-      <div class="toolsrow"><input type="search" id="pq" placeholder="領主・同盟タグ・王国番号で検索" autocomplete="off" aria-label="領主を検索"></div>
-      <div id="plist"></div>
-      <p class="dim" style="margin-top:8px">各王国の地底探検ランキング上位${esc(d.lab_limit ?? 50)}人を集めて、点数の順に並べました（エリアの上位${(d.players || []).length}人まで）。同盟の欄の「${B}位以内」は、その同盟が戦力で${B}位以内にいるかどうかです。</p>
-    </div>
-    <div id="paneK">
-    <h2>王国ごとの上位50入り <small>丸1つ＝1同盟、オレンジは10位以内</small></h2>
-    <div class="card" style="padding:12px 16px"><div class="kidbars">${kidRows.filter(k => k.list.length > 1 || k.kid === MY).map(kidRow).join("")}</div>
-      ${kidRows.some(k => k.list.length === 1 && k.kid !== MY) ? `<details style="margin-top:8px"><summary class="dim" style="cursor:pointer">1同盟だけの王国（${kidRows.filter(k => k.list.length === 1 && k.kid !== MY).length}）</summary><div class="kidbars">${kidRows.filter(k => k.list.length === 1 && k.kid !== MY).map(kidRow).join("")}</div></details>` : ""}</div>
-    <p class="dim" style="margin-top:12px">Whiteout Stats API の「同盟戦力」で並べています。霜竜の参戦資格はゲーム内の「総力ランキング」で決まるので、数字や順位が少し違うことがあります（12/14 のゲーム内表示では 1位 [LUV] #3473 468億、95位 [CNC] #3490 233億）。各王国の上位15同盟までを集めています。${d.base_day ? `前日比は ${esc(d.base_day)} の値との差です。` : "前日比は2日目から出ます。"}</p>
-    </div>`;
-  let view = "50";
-  const q = app.querySelector("#q");
-  const table = sortableTable({
-    rows: all, initialSort: { key: "_rank", dir: "asc" }, pageSize: 200,
-    filter: () => {
-      const v = q.value.trim().toLowerCase().replace(/^#/, "");
-      return r => (view === "all" || (view === "mine" ? r.kid === MY : r._rank <= Number(view))) &&
-        (!v || String(r.abbr).toLowerCase().includes(v) || String(r.name).toLowerCase().includes(v) || String(r.kid).includes(v));
-    },
-    columns: [
-      { key: "_rank", label: "順位", r: true, cell: r => `<span class="num arank ${r._rank > B ? "out" : ""}">${r._rank}</span>` },
-      { key: "abbr", label: "同盟", cls: "wrap", cell: r => `<span class="labbest"><span><span class="tag">[${esc(r.abbr)}]</span> ${esc(r.name)}</span><small><span class="kidtag ${r.kid === MY ? "mine" : ""}">#${r.kid}</span>・王国内${r.srank}位</small></span>` },
-      { key: "power", label: "戦力", bar: true, cell: (r, i, mx) => bar(r.power, mx) },
-      ...(hasLab ? [
-        { key: "_labBest", label: "トップの人", cls: "wrap", sortVal: r => r.lab_best?.score ?? null, cell: r => r.lab_best ? `<span class="labbest"><span>${esc(r.lab_best.nick)}</span><small>エリア${r.lab_best.arank}位</small></span>` : `<span class="dim">圏外</span>` },
-        { key: "lab_n", label: `上位<br>${LN}人`, r: true, cell: r => `<span class="num labn ${r._rank <= B && r.lab_n <= 1 ? "weak" : r.lab_n ? "" : "zero"}" ${r._rank <= B && r.lab_n <= 1 ? `title="柱が少ない"` : ""}>${r.lab_n}</span>` },
-      ] : []),
-      { key: "_diff", label: "前日比", r: true, sp: false, cell: r => r._diff == null ? `<span class="dim">–</span>` : `<span class="delta ${r._diff >= 0 ? "up" : "down"}">${r._diff >= 0 ? "▲" : "▼"}${jp(Math.abs(r._diff))}</span>` },
-      { key: "members", label: "人数", r: true, sp: false, cell: r => `<span class="num">${int(r.members)}</span>` },
-    ],
-  });
-  app.querySelector("#list").append(table);
-  q.oninput = () => table.rerender();
-  app.querySelectorAll("#seg button").forEach(b => b.onclick = () => {
-    view = b.dataset.v;
-    app.querySelectorAll("#seg button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-    table.rerender();
-  });
-  // 地底探検の上位
-  const inB = new Map(all.map(a => [`${a.kid}|${a.abbr}`, a._rank]));
-  const P = (d.players || []).map(p => ({ ...p, _ar: inB.get(`${p.kid}|${p.abbr}`) ?? null }));
-  const pq = app.querySelector("#pq");
-  const ptable = sortableTable({
-    rows: P, initialSort: { key: "arank", dir: "asc" }, pageSize: 100,
-    filter: () => { const v = pq.value.trim().toLowerCase().replace(/^#/, ""); return r => !v || String(r.nick).toLowerCase().includes(v) || String(r.abbr).toLowerCase().includes(v) || String(r.kid).includes(v); },
-    columns: [
-      { key: "arank", label: "順位", r: true, cell: r => `<span class="num arank">${r.arank}</span>` },
-      { key: "nick", label: "領主", cls: "wrap", cell: r => esc(r.nick) },
-      { key: "abbr", label: "同盟", cell: r => `<span class="labbest"><span>${r.abbr ? `<span class="tag">[${esc(r.abbr)}]</span>` : `<span class="dim">なし</span>`}</span><small><span class="kidtag ${r.kid === MY ? "mine" : ""}">#${r.kid}</span>${r._ar != null && r._ar <= B ? `・同盟${r._ar}位` : `・${B}位外`}</small></span>` },
-      { key: "score", label: "地底探検", r: true, cell: r => `<span class="num">${jp(r.score)}</span>` },
-    ],
-  });
-  app.querySelector("#plist").append(ptable);
-  pq.oninput = () => ptable.rerender();
-  if (!hasLab) app.querySelector("#mode").hidden = true;
-  app.querySelectorAll("#mode button").forEach(b => b.onclick = () => {
-    const m = b.dataset.m;
-    app.querySelectorAll("#mode button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-    app.querySelector("#paneA").hidden = m !== "a";
-    app.querySelector("#paneK").hidden = m !== "a";
-    app.querySelector("#paneP").hidden = m !== "p";
-  });
-}
+  const b = d.base || {}, r = d.ranks || {}, st = d.stats || {};
+  const name = b.nick_name || me?.nick_name || "?";
+  document.title = `${name}｜${baseTitle}`;
+  const chip = (l, v) => v ? `<span class="rchip"><small>${esc(l)}</small><b class="num">${int(v)}位</b></span>` : "";
+  const statList = STAT_ROWS.map(([k, l, c]) => ({ l, c, v: Number(st[k]?.value) || 0, rank: st[k]?.rank })).filter(x => x.v > 0);
+  const tot = statList.reduce((s, x) => s + x.v, 0);
+  const boards = (r.boards || []).filter(x => x.state_rank && x.state_rank <= 100).sort((a, b2) => a.state_rank - b2.state_rank);
+  const cg = d.chief_gear;
+  const ORD = ["帽子", "時計", "コート", "ズボン", "指輪", "杖"];
+  app.innerHTML = `${nav}
+    <section class="phead card">
+      ${avatar(name, b.uid ?? uid, b.avatar).replace('class="av"', 'class="av pav-l"')}
+      <div class="pw"><h1>${esc(name)}</h1>
+        <p>${b.alliance?.abbr ? `<span class="tag">[${esc(b.alliance.abbr)}]</span> ${esc(b.alliance.name || "")}` : "同盟なし"}${me ? `・${esc(me.alliance_rank_label || (me.alliance_rank ? "R" + me.alliance_rank : ""))}` : b.alliance?.rank_label ? `・${esc(b.alliance.rank_label)}` : ""}${b.office ? `・${esc(b.office)}` : ""}</p>
+        <dl class="pstats"><div><dt>戦力</dt><dd class="num">${jp(b.power ?? me?.power)}</dd></div><div><dt>溶鉱炉</dt><dd class="num">${furnaceLabel(b.furnace_level ?? me?.furnace_level)}</dd></div><div><dt>撃破数</dt><dd class="num">${jp(b.kills)}</dd></div>${r.labyrinth ? `<div><dt>地底探検</dt><dd class="num">${int(r.labyrinth)}</dd></div>` : ""}</dl>
+      </div>
+    </section>
+    <div class="rchips">${chip("王国の戦力", r.power_rank)}${chip("撃破数", r.kills_rank)}${chip("溶鉱炉", r.furnace_rank)}${chip("地底探検", r.labyrinth_rank)}</div>
+    ${boards.length ? `<details class="more-info"><summary>王国のランキングで100位以内（${boards.length}種類）</summary><div class="rchips">${boards.map(x => chip(BOARD_JA[x.name] || x.name, x.state_rank)).join("")}</div></details>` : ""}
 
+    <h2>戦力の内訳</h2>
+    ${tot ? `<div class="pbar" role="img" aria-label="戦力の内訳">${statList.map(x => `<i style="width:${x.v / tot * 100}%;background:${x.c}" title="${esc(x.l)} ${jp(x.v)}"></i>`).join("")}</div>
+      <ul class="plegend">${statList.map(x => `<li><span class="sw" style="background:${x.c}"></span><b>${esc(x.l)}</b><span class="num">${jp(x.v)}</span><small>${Math.round(x.v / tot * 100)}%${x.rank ? `・王国${int(x.rank)}位` : ""}</small></li>`).join("")}</ul>`
+      : `<div class="note">戦力の内訳はまだありません（次の取得で入ることがあります）。</div>`}
+
+    <h2>伸び</h2>
+    <div class="grid2"><section class="card gcol"><h3>戦力</h3>${sparkline(d.hist, 1, jp)}</section><section class="card gcol"><h3>地底探検</h3>${sparkline(d.hist, 2, int)}</section></div>
+
+    <h2>兵士 <small>いちばん高い Tier と火晶のレベル</small></h2>
+    ${d.troops?.length ? `<div class="troops">${d.troops.map(t => `<div class="card"><small>${esc(TROOP[t.type] || t.type)}</small><b class="num">T${esc(t.tier ?? "?")}</b>${t.fire_crystal_level ? `<span class="fc">FC${esc(t.fire_crystal_level)}</span>` : ""}</div>`).join("")}</div>` : `<div class="note">記録がありません。</div>`}
+
+    <h2>英雄 <small>闘技場の防衛の英雄</small></h2>
+    ${d.heroes?.length ? `<div class="pheroes">${d.heroes.map(h => { const hj = heroOf(h.name); return `<article class="card phero">
+      <div class="hh2">${hj ? heroArtP(hj) : ""}<div><b>${esc(hj?.ja || h.name || "?")}</b>${hj ? `<small class="hen">${esc(hj.en)}</small>` : ""}<span class="dim">Lv${esc(h.level ?? "?")}</span>${starJa(h) ? `<span class="dim">${esc(starJa(h))}</span>` : ""}</div></div>
+      ${h.power ? `<p class="num hp">${jp(h.power)}</p>` : ""}
+      ${h.skills?.length ? `<p class="dim">スキル ${h.skills.map(x => esc(x)).join("・")}</p>` : ""}
+      ${h.ex ? `<p>専用武器 <b>Lv${esc(h.ex.level ?? h.exclusive_gear_level ?? "?")}</b></p>` : ""}
+      ${h.gear?.length ? `<ul class="hgear">${[...h.gear].sort((a, b) => gearOrder(a) - gearOrder(b)).map(g => `<li class="${g.red ? "red" : ""}" title="${esc(g.name || "")}"><span>${esc(gearJa(g))}</span><b class="num">+${esc(g.enhancement_level ?? 0)}</b>${g.refine_level ? `<small>錬成${esc(g.refine_level)}</small>` : ""}</li>`).join("")}</ul>` : ""}
+    </article>`; }).join("")}</div>` : `<div class="note">記録がありません。</div>`}
+
+    <h2>領主装備</h2>
+    ${cg?.hidden ? `<div class="note">この人は領主装備を非公開にしています。</div>` : cg?.items?.length ? `<div class="tablewrap card"><table><thead><tr><th>部位</th><th>装備</th><th>ランク</th><th class="r">強化</th><th class="r">宝石</th></tr></thead><tbody>
+      ${cg.items.map(x => ({ j: chiefGearJa(x), x })).sort((a, b) => ORD.indexOf(a.j.slot) - ORD.indexOf(b.j.slot)).map(({ j, x }) => `<tr><td>${esc(j.slot)}${j.troop ? `<small class="dim" style="display:block">${esc(j.troop)}</small>` : ""}</td><td class="wrap" title="${esc(x.name || "")}">${esc(j.name)}</td><td>${esc(j.rank)}</td><td class="r num">${esc(x.strength_level ?? "–")}</td><td class="r num">${esc(x.gems ?? 0)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="note">記録がありません。</div>`}
+
+    <p class="dim">${esc(ago(d.updated_at))} の取得（Whiteout Stats・1日1回）${own ? "" : "。いまは王国ポータルのデータを出しています"}。英雄は闘技場の防衛に出している英雄だけです。数字はゲーム内の表示と少し違うことがあります。</p>`;
+}
 let baseTitle = document.title;
 async function route() {
   document.title = baseTitle;
@@ -807,7 +847,7 @@ async function route() {
     if (page === "members") await viewMembers();
     else if (page === "formations") await viewFormations();
     else if (page === "tools") await viewTools();
-    else if (page === "area") await viewArea();
+    else if (page === "member") await viewMember(decodeURIComponent(parts[1] || ""));
     else if (page === "guides") await viewGuides(decodeURIComponent(parts[1] || ""));
     else await viewHome();
   } catch (e) {
@@ -921,7 +961,7 @@ async function route() {
     power: ["kingdom", "3476 のいまを見てみよう"], alliance: ["kingdom", "同盟のみんなの顔ぶれだよ"], ranking: ["kingdom", "みんながんばってる！"], record: ["kingdom", "今週伸びたのはだれかな？"], player: ["kingdom", "強さのひみつを見てみよう"], map: ["kingdom", "王国の地図だよ"], rules: ["kingdom", "ルールを守って、なかよくね"],
     start: ["start", "ようこそ 3476 へ！"], migration: ["start", "新しい仲間、大かんげい！"],
     // 同盟サイト
-    members: ["kingdom", "同盟のなかまたちだよ"], formations: ["war", "この編成でいこう！"], guides: ["prep", "迷ったらここを見てね"], area: ["war", "持ち場をおぼえておこう"],
+    members: ["kingdom", "同盟のなかまたちだよ"], formations: ["war", "この編成でいこう！"], guides: ["prep", "迷ったらここを見てね"], member: ["kingdom", "強さのひみつを見てみよう"],
   };
   const isAlliance = /同盟サイト/.test(document.title + (document.querySelector("header")?.textContent || ""));
   const pageKey = () => {
