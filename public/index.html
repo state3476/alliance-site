@@ -178,6 +178,14 @@
   .notice p { margin: 0; font-size: 14px; }
   .notice.pinned { border: 2px solid var(--flame); }
   .about { padding: 8px 16px; }
+  /* うんちく（2026-12-24） */
+  .trivia { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .triv { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px 16px; align-items: start; }
+  .triv .tno { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: var(--accent-soft); }
+  .triv h3 { margin: 2px 0 4px; font-size: 15px; }
+  .triv p { margin: 0; font-size: 13px; line-height: 1.8; }
+  .triv small { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); }
+  .triv small a { color: var(--muted); }
   .about dl { margin: 0; display: grid; grid-template-columns: 7em 1fr; }
   .about dt, .about dd { padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; font-size: 14px; }
   .about dt { color: var(--muted); font-size: 13px; }
@@ -557,7 +565,9 @@ async function viewHome() {
           </dl>
         </section>
       </div>
-    </div>`;
+    </div>
+    ${(a?.trivia || []).length ? `<h2>${esc(a.trivia_title || "うんちく")}</h2>
+    <div class="trivia">${a.trivia.map((t, i) => `<article class="card triv"><span class="tno">${t.icon ? esc(t.icon) : i + 1}</span><div><h3>${esc(t.title || "")}</h3><p>${esc(t.body || "")}</p>${t.src?.url ? `<small>出典：<a href="${esc(t.src.url)}" target="_blank" rel="noopener">${esc(t.src.label || "リンク")}</a></small>` : ""}</div></article>`).join("")}</div>` : ""}`;
 }
 
 // ---------- 名簿 ----------
