@@ -1126,7 +1126,6 @@ function foundryMap(me) {
   return `<svg class="fmap" viewBox="-20 -12 630 514" role="img" aria-label="兵器工場のマップ">
     <rect x="-20" y="-12" width="630" height="514" fill="#C9CFDD"/>
     <path class="fground2" d="M295 -6 L604 240 L295 496 L-14 240Z"/><path class="fground" d="M295 14 L578 240 L295 470 L12 240Z"/>
-    ${FTILE.map(([x, y]) => `<path class="ftile" d="M${x - 20} ${y} L${x} ${y - 13} L${x + 20} ${y} L${x} ${y + 13}Z"/>`).join("")}
     ${safe(45, "L")}${safe(545, "R")}
     ${FB.map(bld).join("")}</svg>`;
 }
@@ -1137,6 +1136,7 @@ function foundryGuide(me) {
     <li class="def"><i></i><div><b>うちに近い施設</b><span>${near.join("・")}。取りやすいので、序盤に手分けして取ります。</span></div></li>
     <li class="pal"><i></i><div><b>まん中（取り合い）</b><span>王室兵器工場（15分に開く・毎分1,800点）・傭兵野営地・兵器倉庫。</span></div></li>
     <li class="epal"><i></i><div><b>相手に近い施設</b><span>${far.join("・")}。相手が先に取りに来ます。</span></div></li>
+    <li class="gate"><i></i><div><b>武器工房（20分から）</b><span>マップのランダムな場所に4つ出ます。出た場所を見て、手が空いている人が取りに行きます。</span></div></li>
   </ul>`;
 }
 
@@ -1260,7 +1260,7 @@ async function viewPlan(key) {
     <div class="card cmapbox"><div id="fmapsvg"></div>
       <div class="clegend game"><span class="def"><i></i>うちに近い</span><span class="pal"><i></i>まん中（取り合い）</span><span class="epal"><i></i>相手に近い</span></div></div>
     <div id="fguide"></div>
-    <p class="dim">施設の配置は、ゲームの戦場マップの画面をもとに描きました。西と東の Safe zone が、それぞれの同盟のスタート地点です（どちらになるかは毎回変わります）。配置は東西で点対称なので、どちらになっても形は同じです。</p>`}
+    <p class="dim">施設の配置は、ゲームの戦場マップの画面をもとに描きました。西と東の Safe zone が、それぞれの同盟のスタート地点です（どちらになるかは毎回変わります）。配置は東西で点対称なので、どちらになっても形は同じです。武器工房は出る場所が毎回ちがうので、マップには描いていません。</p>`}
     <h2>勝つためのコツ</h2>
     <ol class="evtips">${e.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
     <p class="dim evsrc">班の分け方の参考：${P.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("・")}。班のメンバーは指揮役が決めて、このページに載せます。<a href="#/events/${k}">${esc(e.name)}の基本（流れ・点数・ルール）→</a></p>`;
