@@ -229,7 +229,7 @@
   .cland { fill: #F4F7FC; stroke: #F4F7FC; stroke-width: 70; stroke-linejoin: round; }
   .cland.me { fill: #E3EEFF; stroke: #E3EEFF; }
   .croad { stroke: #7C8BB0; stroke-width: 3; stroke-linecap: round; }
-  .clink { stroke: #9AA6BE; stroke-width: 2.5; stroke-dasharray: 6 6; } .clink.pal { stroke: #E8B53C; stroke-dasharray: 3 5; }
+  .clink { stroke: #8A93A6; stroke-width: 3; stroke-dasharray: 8 6; } .clink.pal { stroke: #E8A23C; stroke-width: 3; stroke-dasharray: 8 6; }
   .cn polygon, .cn circle:not(.ring), .cn rect { stroke-width: 2.5; }
   .cn.fort polygon { fill: #FFFFFF; stroke: #2A2F48; } .cn.rg circle:not(.ring) { fill: #F2C6A8; stroke: #B0561C; } .cn.ru circle:not(.ring) { fill: #FFFFFF; stroke: #6A7494; }
   .cn.air rect { fill: #FFFFFF; stroke: #2E6FB0; } .cn.tw circle:not(.ring) { fill: #9AA6BE; stroke: none; }
@@ -988,10 +988,12 @@ const C_EST = ["F2", "F3", "F25"], CPAL = [521, 318];
 const CNAME = { S: "左上", F: "右上", I: "下" };
 const CNEXT = { S: { a: "I", b: "F" }, F: { a: "S", b: "I" }, I: { a: "F", b: "S" } }; // a＝18・27 の先、b＝19・28 の先
 const CTYPE = n => n === 24 ? "fort" : [3, 21, 22, 23, 29].includes(n) ? "rg" : [2, 4, 9, 10, 11, 12, 13, 25, 26].includes(n) ? "ru" : [18, 19, 27, 28, 30, 31].includes(n) ? "air" : "tw";
-const CROADS = [[13,20],[20,24],[24,28],[9,14],[14,21],[21,25],[25,29],[29,31],[5,10],[10,15],[15,22],[22,26],[3,7],[7,11],[16,23],[4,8],[8,12],[23,27],
-  [19,13],[13,9],[9,5],[5,2],[20,14],[14,10],[10,6],[6,3],[24,21],[21,15],[30,29],[29,26],[26,23],[23,17],[17,12],[12,18],[25,22],[22,16],[16,11]];
+// 道：ゲームの戦場マップのスクショで、3つの陣地それぞれの道を画像から読み取り（線の濃さで判定）、目でも確かめたもの。どの陣地も同じつながり。
+const CROADS = [[2,5],[3,6],[3,7],[4,8],[5,9],[6,10],[7,11],[8,12],[9,13],[9,14],[10,15],[11,16],[12,17],[12,18],[13,19],[13,20],[14,21],[15,21],[15,22],[16,22],[16,23],[17,23],[20,24],[21,24],[21,25],[22,25],[22,26],[23,26],[23,27],[24,28],[25,29],[26,29],[29,30],[29,31]];
 const CHQROAD = [2, 3, 4];
-const CPAIRS = [["S28", "F27"], ["S19", "F18"], ["F28", "I27"], ["F19", "I18"], ["I28", "S27"], ["I19", "S18"]];
+// 空港どうしのつながり（スクショの白い点線を画像から読み取って確認）。30・31 は宮殿と、となりの陣地の 31・30 にもつながる
+const CPAIRS = [["S28", "F27"], ["S19", "F18"], ["F28", "I27"], ["F19", "I18"], ["I28", "S27"], ["I19", "S18"], ["S30", "F31"], ["F30", "I31"], ["I30", "S31"]];
+const C3031 = { S: { 30: "F31", 31: "I30" }, F: { 30: "I31", 31: "S30" }, I: { 30: "S31", 31: "F30" } };
 const cpos = id => CN[id[0]][id.slice(1)];
 function canyonRoles(me) {
   if (!me) return {};
@@ -1033,11 +1035,11 @@ function canyonGuide(me) {
   const dir = p => { const ang = Math.atan2(p[1] - hq[1], p[0] - hq[0]) * 180 / Math.PI; return ["右", "右下", "下", "左下", "左", "左上", "上", "右上"][((Math.round(ang / 45) % 8) + 8) % 8]; };
   const L = [
     ["def", `前衛要塞 ${me}24`, `大本営から見て${dir(CN[me][24])}、宮殿との間にあります。20分に開きます。守護者を置くと燃料 +60,000。`],
-    ["def", `宮殿への空港 ${me}30・${me}31`, `陣地のいちばん宮殿寄り。40分に宮殿 100 が開いたら、ここから宮殿へ向かいます。`],
+    ["def", `宮殿への空港 ${me}30・${me}31`, `宮殿 100 へつながる空港。${me}30 はとなりの ${C3031[me][30]}、${me}31 は ${C3031[me][31]} ともつながっているので、敵もここから入ってきます。40分に宮殿が開いたら、ここから宮殿へ。`],
     ["def", `遺跡群 ${me}29`, `宮殿のそばの遺跡群（毎分600点）。ほかの遺跡群は ${me}3（大本営のすぐ前）・${me}21・${me}22・${me}23。`],
     ["gate", `敵への入口 ${me}18・${me}27 → ${CNAME[a]}（${a}）`, `${me}19・${me}28 → ${CNAME[b]}（${b}）。ここからは宮殿へは行けません。`],
     ["efort", `敵の要塞 ${a}24・${b}24`, `相手の陣地の前衛要塞。2つ持つとかなり有利になります。`],
-    ["epal", `敵の宮殿入口 ${a}30・${a}31・${b}30・${b}31`, `40分から、相手もここを通って宮殿に来ます。`],
+    ["epal", `敵の宮殿入口 ${a}30・${a}31・${b}30・${b}31`, `相手もここから宮殿へ来ます。${C3031[me][30]}・${C3031[me][31]} は、うちの ${me}30・${me}31 と直接つながっています。`],
   ];
   return `<ul class="cguide">${L.map(([r, t, x]) => `<li class="${r}"><i></i><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join("")}<li class="pal"><i></i><div><b>宮殿 100</b><span>40分に開きます。終わったときに持っていると +50,000。</span></div></li></ul>`;
 }
@@ -1157,7 +1159,7 @@ async function viewPlan(key) {
         <span class="sh"><svg viewBox="-12 -12 24 24"><polygon points="${[0,1,2,3,4,5].map(i => `${11*Math.cos(Math.PI/3*i+Math.PI/6)},${11*Math.sin(Math.PI/3*i+Math.PI/6)}`).join(" ")}" class="s-fort"/></svg>要塞</span><span class="sh"><svg viewBox="-12 -12 24 24"><circle r="10" class="s-rg"/></svg>遺跡群</span><span class="sh"><svg viewBox="-12 -12 24 24"><circle r="8" class="s-ru"/></svg>遺跡</span><span class="sh"><svg viewBox="-12 -12 24 24"><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" class="s-air"/></svg>空港</span><span class="sh"><svg viewBox="-12 -12 24 24"><circle r="5" class="s-tw"/></svg>見張り塔</span></div>
     </div>
     <div id="cguide"></div>
-    <p class="dim">番号と位置は、ゲームの戦場マップのスクショをもとに描きました。左上は S、右上は F、下は I で、番号はどの陣地も同じ並びです。画面の外で見えなかった F2・F3・F25 と、左上・右上の大本営は、ほかの陣地の並びからの推定です（点線）。線は行き来できる道です（道のつながりは下 I の陣地で読み取り、どの陣地も同じ並びとして描いています）。点線は、ほかの陣地や宮殿へ飛べる空港のつながりです。</p>` : `<h2>マップ <small>配置はイメージ。ゲームの戦場マップのスクショが届いたら描き直します</small></h2>
+    <p class="dim">番号と位置は、ゲームの戦場マップのスクショをもとに描きました。左上は S、右上は F、下は I で、番号はどの陣地も同じ並びです。画面の外で見えなかった F2・F3・F25 と、左上・右上の大本営は、ほかの陣地の並びからの推定です（点線）。線は行き来できる道です（3つの陣地の道をスクショから読み取り、どの陣地も同じつながりなのを確かめて描いています。ゲームでは曲がっている道も、まっすぐの線で描いています）。点線は空港のつながりです（黄色＝宮殿へ、灰色＝となりの陣地へ。30・31 はとなりの陣地の 31・30 ともつながっています）。</p>` : `<h2>マップ <small>配置はイメージ。ゲームの戦場マップのスクショが届いたら描き直します</small></h2>
     <div class="fdmap card" aria-label="兵器工場の配置のイメージ">${FD_MAP.map(([id, x, y]) => { const b = e.bld.find(q => q[4] === id); return `<span class="fdb fd-${id}" style="left:${x}%;top:${y}%">${esc(b[0].replace("武器", "").replace("スチーム", "").replace("王室兵器工場", "王室"))}</span>`; }).join("")}</div>`}
     <h2>勝つためのコツ</h2>
     <ol class="evtips">${e.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
