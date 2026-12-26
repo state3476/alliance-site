@@ -226,9 +226,9 @@
   /* 峡谷のマップ（2026-12-26） */
   .cmapbox { padding: 8px; overflow: hidden; }
   .cmap { width: 100%; height: auto; display: block; background: linear-gradient(180deg, #DCE7F7, #C8D7EE); border-radius: 12px; }
-  .cland { fill: #F4F7FC; stroke: #F4F7FC; stroke-width: 70; stroke-linejoin: round; }
+  .cland { fill: #F4F7FC; stroke: #F4F7FC; stroke-width: 56; stroke-linejoin: round; }
   .cland.me { fill: #E3EEFF; stroke: #E3EEFF; }
-  .croad { stroke: #7C8BB0; stroke-width: 3; stroke-linecap: round; }
+  .croad { fill: none; stroke: #6F7FA8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .clink { stroke: #8A93A6; stroke-width: 3; stroke-dasharray: 8 6; } .clink.pal { stroke: #E8A23C; stroke-width: 3; stroke-dasharray: 8 6; }
   .cn polygon, .cn circle:not(.ring), .cn rect { stroke-width: 2.5; }
   .cn.fort polygon { fill: #FFFFFF; stroke: #2A2F48; } .cn.rg circle:not(.ring) { fill: #F2C6A8; stroke: #B0561C; } .cn.ru circle:not(.ring) { fill: #FFFFFF; stroke: #6A7494; }
@@ -270,6 +270,45 @@
   .evgo b { font-size: 17px; } .evgo span { grid-row: 2; font-size: 13px; opacity: .9; } .evgo i { grid-row: 1 / 3; grid-column: 2; font-style: normal; font-size: 24px; }
   .evwk { margin: 16px 0 0; font-size: 14px; } .evwk small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
   @media (max-width: 560px) { .ptime > li { grid-template-columns: 1fr; gap: 8px; } .pth { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; } .ptime ul li b { display: block; min-width: 0; } }
+  /* 峡谷のマップ：ゲームの見た目（2026-12-26） */
+  .cmap.game { background: #D5E0F0; }
+  .gchasm { fill: none; stroke: #3D6DB5; stroke-width: 70; stroke-linecap: butt; stroke-linejoin: round; }
+  .gchasm2 { fill: none; stroke: #2A5294; stroke-width: 26; stroke-linecap: butt; stroke-linejoin: round; opacity: .7; }
+  .gland, .gcliff { stroke-width: 10; stroke-linejoin: round; }
+  .groad { fill: none; stroke: #2C3E6B; stroke-opacity: .55; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .glink { stroke: #FFFFFF; stroke-opacity: .8; stroke-width: 2.5; stroke-dasharray: 3 6; stroke-linecap: round; }
+  .glink.pal { stroke: #FFE7A0; stroke-opacity: .95; }
+  .gicon path, .gicon rect, .gicon ellipse { fill: #FFFFFF; stroke: #6B7590; stroke-width: 1.6; stroke-linejoin: round; }
+  .gn .gicon { filter: drop-shadow(0 2px 1.5px rgba(20,30,60,.35)); }
+  .gbadge circle { fill: #FFFFFF; stroke: #E0445A; stroke-width: 1.8; } .gbadge text { font-size: 9px; font-weight: 800; fill: #E0445A; text-anchor: middle; }
+  .glabel { font-size: 12px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; paint-order: stroke; stroke: #33405F; stroke-width: 3px; font-family: var(--font-round), sans-serif; }
+  .glabel.big { font-size: 15px; }
+  .gring { fill: rgba(255,255,255,.25); stroke-width: 4; }
+  .gn.def .gring { stroke: #22D3EE; } .gn.gate .gring { stroke: #E5E9F2; } .gn.epal .gring { stroke: #FF6B81; } .gn.efort .gring { stroke: #FFB020; }
+  .gn.def .glabel, .gn.gate .glabel, .gn.epal .glabel, .gn.efort .glabel { font-size: 15px; }
+  .ghq .gicon path { fill: #FFFFFF; stroke: #5A6585; stroke-width: 2; }
+  .gme rect { fill: #FFFFFF; stroke: #2F6FC2; stroke-width: 2.5; } .gme text { font-size: 13px; font-weight: 800; fill: #2F6FC2; text-anchor: middle; }
+  .gpbase { fill: #24477F; } .gpcol { fill: #6F8DBE; } .gptop { fill: #DCE6F5; stroke: #8EA4C8; stroke-width: 2; }
+  .gpbld { fill: #F4F6FA; stroke: #7C88A6; stroke-width: 2; stroke-linejoin: round; }
+  .gring.pal { fill: none; stroke: #FFD447; stroke-width: 4; }
+  .clegend.game { background: #2B3F6B; border-radius: 12px; color: #FFFFFF; margin-top: 8px; padding: 12px 16px; }
+  .clegend.game i { background: none; }
+  .clegend.game .def i { border-color: #22D3EE; } .clegend.game .gate i { border-color: #E5E9F2; } .clegend.game .pal i { border-color: #FFD447; } .clegend.game .epal i { border-color: #FF6B81; } .clegend.game .efort i { border-color: #FFB020; }
+  .clegend.game .tm { width: 12px; height: 12px; border-radius: 50%; border: 0; }
+  /* 兵器工場のマップ（2026-12-27） */
+  .fmap { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .fground2 { fill: #8E6A73; } .fground { fill: #B88C92; stroke: #A77B82; stroke-width: 3; }
+  .ftile { fill: rgba(255,255,255,.18); stroke: #F2B36B; stroke-width: 2; }
+  .fbase { fill: rgba(60,40,50,.25); } .fbox { fill: #D6D9E2; stroke: #5D6275; stroke-width: 1.6; stroke-linejoin: round; } .fline { fill: none; stroke: #5D6275; stroke-width: 1.2; }
+  .ffire { fill: #F28C38; }
+  .fb .ficon { filter: drop-shadow(0 2px 2px rgba(30,20,30,.35)); }
+  .flabel rect { fill: #2F3348; opacity: .92; } .flabel text { font-size: 12px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; font-family: var(--font-round), sans-serif; }
+  .fb.big .flabel text { font-size: 13px; }
+  .fpt { font-size: 10px; font-weight: 800; text-anchor: middle; fill: #FFF3D6; paint-order: stroke; stroke: #5A3A44; stroke-width: 3px; }
+  .fring { fill: rgba(255,255,255,.18); stroke-width: 4; }
+  .fb.near .fring { stroke: #22D3EE; } .fb.mid .fring { stroke: #FFD447; } .fb.far .fring { stroke: #FF6B81; }
+  .fsafe path { stroke: #FFFFFF; stroke-width: 2.5; opacity: .9; } .fsafe text { font-size: 11px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; paint-order: stroke; stroke: #3A4060; stroke-width: 3px; }
+  .fsafe.me path { stroke: #2F6FC2; stroke-width: 4; } .fsafe.me text { font-size: 14px; }
   .about { padding: 8px 16px; }
   /* うんちく（2026-12-24） */
   .trivia { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
@@ -980,11 +1019,13 @@ const EV = {
   },
 };
 
-// 峡谷のマップ（2026-12-26）。番号と位置は、ゲームの戦場マップのスクショ（くにさん提供）から読み取った。
-// 画面の外で見えなかった F2・F3・F25 と、左上・右上の大本営の位置は、ほかの陣地の並びから推定（点線）。
-const CN = {"S":{"2":[68,160],"3":[47,225],"4":[15,290],"5":[160,100],"6":[97,195],"7":[94,265],"8":[80,340],"9":[256,31],"10":[149,157],"11":[146,300],"12":[156,392],"13":[363,30],"14":[262,87],"15":[202,197],"16":[199,262],"17":[217,352],"18":[85,445],"19":[471,57],"20":[430,79],"21":[274,144],"22":[248,227],"23":[272,312],"24":[370,119],"25":[320,175],"26":[318,276],"27":[289,369],"28":[456,136],"29":[391,227],"30":[442,215],"31":[382,290]},"F":{"2":[994,290],"3":[958,223],"4":[952,150],"5":[952,342],"6":[942,262],"7":[942,195],"8":[858,85],"9":[877,387],"10":[890,300],"11":[890,157],"12":[764,64],"13":[810,440],"14":[820,355],"15":[835,262],"16":[834,195],"17":[817,105],"18":[671,64],"19":[895,515],"20":[748,402],"21":[762,310],"22":[785,229],"23":[762,140],"24":[695,357],"25":[732,293],"26":[712,172],"27":[665,142],"28":[690,412],"29":[642,227],"30":[650,292],"31":[582,212]},"I":{"2":[430,730],"3":[525,712],"4":[620,725],"5":[364,687],"6":[478,682],"7":[571,685],"8":[685,680],"9":[292,632],"10":[422,640],"11":[625,645],"12":[751,632],"13":[226,587],"14":[350,600],"15":[475,610],"16":[571,610],"17":[700,600],"18":[835,660],"19":[97,592],"20":[283,550],"21":[402,555],"22":[522,570],"23":[644,555],"24":[337,512],"25":[450,522],"26":[596,522],"27":[727,545],"28":[409,460],"29":[522,470],"30":[472,439],"31":[576,437]}};
-const CHQ = {"I":[515,772],"S":[-2,216],"F":[1024,225]};
-const C_EST = ["F2", "F3", "F25"], CPAL = [521, 318];
+// 峡谷のマップ（2026-12-26）。番号・位置・道は、ゲームの戦場マップの画面（くにさんのスクショ2枚）から読み取った。1＝大本営。
+// CROADS2 は陣地ごとの道（曲がり角があるものは角の位置つき）。
+const CN = {"S":{"2":[647,557],"3":[625,622],"4":[592,680],"5":[735,497],"6":[675,590],"7":[671,657],"8":[657,730],"9":[827,427],"10":[724,552],"11":[721,690],"12":[732,782],"13":[932,427],"14":[834,485],"15":[776,592],"16":[773,655],"17":[790,740],"18":[662,832],"19":[1037,457],"20":[997,477],"21":[845,540],"22":[820,620],"23":[842,702],"24":[937,515],"25":[890,570],"26":[890,670],"27":[860,757],"28":[1022,532],"29":[960,620],"30":[1007,610],"31":[950,680]},"F":{"2":[1564,684],"3":[1541,619],"4":[1506,547],"5":[1503,733],"6":[1494,656],"7":[1494,590],"8":[1413,481],"9":[1430,779],"10":[1443,690],"11":[1442,550],"12":[1320,461],"13":[1367,824],"14":[1375,744],"15":[1390,656],"16":[1390,590],"17":[1371,504],"18":[1233,461],"19":[1447,904],"20":[1309,787],"21":[1320,701],"22":[1343,621],"23":[1320,539],"24":[1255,747],"25":[1274,670],"26":[1273,570],"27":[1226,539],"28":[1250,804],"29":[1203,621],"30":[1210,684],"31":[1146,610]},"I":{"2":[998,1114],"3":[1091,1096],"4":[1179,1106],"5":[933,1071],"6":[1043,1066],"7":[1134,1069],"8":[1244,1064],"9":[864,1019],"10":[992,1026],"11":[1187,1028],"12":[1309,1015],"13":[799,974],"14":[918,982],"15":[1042,993],"16":[1134,994],"17":[1259,983],"18":[1387,1040],"19":[674,979],"20":[854,937],"21":[972,943],"22":[1088,958],"23":[1204,943],"27":[1286,932],"24":[906,895],"25":[1017,908],"26":[1157,908],"28":[976,848],"29":[1087,860],"30":[1038,825],"31":[1140,821]}};
+const CHQ = {"S":[555,625],"F":[1608,627],"I":[1084,1154]};
+const CROADS2 = {"S":[[2,5,null],[3,6,null],[3,7,null],[4,8,null],[5,9,null],[6,10,null],[7,11,null],[8,12,null],[9,13,[882,390]],[9,14,[871,460]],[10,15,null],[11,16,null],[12,17,null],[12,18,null],[13,19,[966,404]],[13,20,null],[14,21,[801,507]],[15,21,null],[15,22,null],[16,22,null],[16,23,null],[17,23,null],[20,24,null],[21,24,[911,496]],[21,25,null],[22,25,null],[22,26,null],[23,26,null],[23,27,[889,737]],[24,28,[990,554]],[25,29,null],[26,29,null],[29,30,[992,599]],[29,31,[998,648]],[1,2,null],[1,3,[594,599]],[1,4,[536,638]]],"F":[[2,5,null],[3,6,null],[3,7,null],[4,8,null],[5,9,null],[6,10,null],[7,11,null],[8,12,[1354,438]],[9,13,null],[9,14,null],[10,15,null],[11,16,null],[12,17,null],[12,18,[1278,430]],[13,19,null],[13,20,null],[14,21,null],[15,21,null],[15,22,null],[16,22,null],[16,23,null],[17,23,null],[20,24,null],[21,24,null],[21,25,null],[22,25,null],[22,26,null],[23,26,null],[23,27,[1275,506]],[24,28,[1212,776]],[25,29,null],[26,29,null],[29,30,[1162,649]],[29,31,[1168,595]],[1,2,[1627,641]],[1,3,[1570,599]],[1,4,null]],"I":[[2,5,null],[3,6,null],[3,7,null],[4,8,null],[5,9,null],[6,10,null],[7,11,null],[8,12,null],[9,13,null],[9,14,null],[10,15,null],[11,16,null],[12,17,null],[12,18,[1364,1056]],[13,19,[743,932]],[13,20,null],[14,21,null],[15,21,null],[15,22,null],[16,22,null],[16,23,null],[17,23,null],[20,24,null],[21,24,null],[21,25,null],[22,25,null],[22,26,null],[23,26,null],[23,27,[1254,909]],[24,28,null],[25,29,null],[26,29,null],[29,30,null],[29,31,null],[1,2,null],[1,3,[1046,1126]],[1,4,null]]};
+const CLAND = {"S":[[392.7,677.1],[702.5,906.6],[1226.4,552.8],[916.6,323.3]],"F":[[937.7,617.2],[1413.6,969.8],[1791.9,714.3],[1316.0,361.7]],"I":[[612.3,977.3],[1056.7,1306.6],[1474.6,1024.3],[1030.2,695.1]]};
+const C_EST = [], CPAL = [1090, 710];
 const CNAME = { S: "左上", F: "右上", I: "下" };
 const CNEXT = { S: { a: "I", b: "F" }, F: { a: "S", b: "I" }, I: { a: "F", b: "S" } }; // a＝18・27 の先、b＝19・28 の先
 const CTYPE = n => n === 24 ? "fort" : [3, 21, 22, 23, 29].includes(n) ? "rg" : [2, 4, 9, 10, 11, 12, 13, 25, 26].includes(n) ? "ru" : [18, 19, 27, 28, 30, 31].includes(n) ? "air" : "tw";
@@ -1005,6 +1046,7 @@ function canyonRoles(me) {
   return R;
 }
 function canyonMap(me) {
+  // ゲームの戦場マップの見た目に合わせる（雪原・谷・陣地の色の板・白い建物・白い番号・赤い等級の札）
   const R = canyonRoles(me);
   const hull = pts => { // 凸包
     pts = [...pts].sort((p, q) => p[0] - q[0] || p[1] - q[1]);
@@ -1014,20 +1056,32 @@ function canyonMap(me) {
     for (const p of pts.reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
     return lo.slice(0, -1).concat(up.slice(0, -1));
   };
-  const land = Object.keys(CN).map(t => { const h = hull([...Object.values(CN[t]), CHQ[t]]); return `<path class="cland ${t === me ? "me" : ""}" d="M${h.map(p => p.join(",")).join("L")}Z"/>`; }).join("");
-  const roads = Object.keys(CN).map(t => CROADS.map(([p, q]) => `<line class="croad" x1="${CN[t][p][0]}" y1="${CN[t][p][1]}" x2="${CN[t][q][0]}" y2="${CN[t][q][1]}"/>`).join("")
-    + CHQROAD.map(n => `<line class="croad" x1="${CN[t][n][0]}" y1="${CN[t][n][1]}" x2="${CHQ[t][0]}" y2="${CHQ[t][1]}"/>`).join("")).join("");
-  const links = Object.keys(CN).flatMap(t => [30, 31].map(n => `<line class="clink pal" x1="${CN[t][n][0]}" y1="${CN[t][n][1]}" x2="${CPAL[0]}" y2="${CPAL[1]}"/>`)).join("")
-    + CPAIRS.map(([p, q]) => `<line class="clink" x1="${cpos(p)[0]}" y1="${cpos(p)[1]}" x2="${cpos(q)[0]}" y2="${cpos(q)[1]}"/>`).join("");
-  const shape = (n, r) => { const t = CTYPE(n);
-    if (t === "fort") return `<polygon points="${[0, 1, 2, 3, 4, 5].map(i => `${(r + 4) * Math.cos(Math.PI / 3 * i + Math.PI / 6)},${(r + 4) * Math.sin(Math.PI / 3 * i + Math.PI / 6)}`).join(" ")}"/>`;
-    if (t === "air") return `<rect x="${-r + 2}" y="${-r + 2}" width="${2 * r - 4}" height="${2 * r - 4}" transform="rotate(45)"/>`;
-    return `<circle r="${t === "rg" ? r + 1 : t === "ru" ? r - 1 : r - 4}"/>`; };
-  const nodes = Object.keys(CN).flatMap(t => Object.entries(CN[t]).map(([n, p]) => { const id = t + n, role = R[id] || "";
-    return `<g class="cn ${CTYPE(+n)} ${role} ${C_EST.includes(id) ? "est" : ""} ${t === me ? "mine" : ""}" transform="translate(${p[0]},${p[1]})">${role ? `<circle class="ring" r="17"/>` : ""}${shape(+n, 9)}<text y="${role ? 31 : 22}">${role ? id : n}</text></g>`; })).join("");
-  const hq = Object.keys(CHQ).map(t => `<g class="chq ${t === me ? "me" : ""}" transform="translate(${CHQ[t][0]},${CHQ[t][1]})"><rect x="-38" y="-17" width="76" height="34" rx="9"/><text y="6">${t === me ? "うち" : `${t} 大本営`}</text></g>`).join("");
-  const pal = `<g class="cpal" transform="translate(${CPAL[0]},${CPAL[1]})"><circle class="ring" r="30"/><polygon points="0,-20 18,-8 18,12 0,22 -18,12 -18,-8"/><text y="48">100 宮殿</text></g>`;
-  return `<svg class="cmap" viewBox="-60 -10 1130 820" role="img" aria-label="峡谷合戦のマップ">${land}${roads}${links}${pal}${nodes}${hq}</svg>`;
+  // 陣地の色：うち＝青、相手＝オレンジと紫（ゲームの同盟の色）。選ぶ前は灰色
+  const others = me ? Object.keys(CN).filter(t => t !== me) : [];
+  const col = t => !me ? ["#9DB0CF", "#7C8FB2"] : t === me ? ["#4C9BF5", "#2F6FC2"] : t === others[0] ? ["#F2A42C", "#C47A12"] : ["#7E6BD6", "#5A49A8"];
+  const P1 = (t, n) => n === 1 ? CHQ[t] : CN[t][n];
+  const land = Object.keys(CN).map(t => { const d = `M${CLAND[t].map(p => p.join(",")).join("L")}Z`, [c, c2] = col(t);
+    return `<g clip-path="url(#gclip${t})"><path class="gcliff" d="${d}" transform="translate(0,22)" style="fill:${c2};stroke:${c2}"/><path class="gland" d="${d}" style="fill:${c};stroke:${c}"/></g>`; }).join("");
+  const chasm = `<path class="gchasm" d="M1090 330 L1090 710 L470 1150 M1090 710 L1710 1160"/><path class="gchasm2" d="M1090 330 L1090 710 L470 1150 M1090 710 L1710 1160"/>`;
+  const roads = Object.keys(CN).map(t => CROADS2[t].map(([p, q, c]) => `<polyline class="groad" points="${[P1(t, p), ...(c ? [c] : []), P1(t, q)].map(x => x.join(",")).join(" ")}"/>`).join("")).join("");
+  const links = Object.keys(CN).flatMap(t => [30, 31].map(n => `<line class="glink pal" x1="${CN[t][n][0]}" y1="${CN[t][n][1]}" x2="${CPAL[0]}" y2="${CPAL[1]}"/>`)).join("")
+    + CPAIRS.map(([p, q]) => `<line class="glink" x1="${cpos(p)[0]}" y1="${cpos(p)[1]}" x2="${cpos(q)[0]}" y2="${cpos(q)[1]}"/>`).join("");
+  // 建物の絵（ゲームの白い建物に似せた小さな絵）
+  const ICON = {
+    tw: `<path d="M0 -13 L3 -6 L10 -7 L5 -1 L8 7 L0 3 L-8 7 L-5 -1 L-10 -7 L-3 -6Z"/><rect x="-3" y="2" width="6" height="7" rx="1"/>`,
+    air: `<path d="M0 -13 L3 -6 L10 -7 L5 -1 L8 7 L0 3 L-8 7 L-5 -1 L-10 -7 L-3 -6Z"/><rect x="-3" y="2" width="6" height="7" rx="1"/>`,
+    ru: `<path d="M-11 4 L-11 -4 L-4 -8 L3 -4 L3 4 L-4 8Z"/><path d="M1 6 L1 -1 L7 -5 L13 -1 L13 6 L7 10Z"/><path d="M-5 -7 L-5 -14 L0 -17 L5 -14 L5 -7"/>`,
+    rg: `<path d="M-11 4 L-11 -4 L-4 -8 L3 -4 L3 4 L-4 8Z"/><path d="M1 6 L1 -1 L7 -5 L13 -1 L13 6 L7 10Z"/><path d="M-5 -7 L-5 -14 L0 -17 L5 -14 L5 -7"/>`,
+    fort: `<ellipse cx="0" cy="6" rx="14" ry="7"/><path d="M-11 6 L-11 -6 L11 -6 L11 6"/><ellipse cx="0" cy="-6" rx="11" ry="5.5"/><path d="M-5 -8 L-5 -16 L5 -16 L5 -8"/><path d="M0 -16 L0 -22"/>`,
+  };
+  const BADGE = { rg: 3, fort: 4 };
+  const nodes = Object.keys(CN).flatMap(t => Object.entries(CN[t]).map(([n, p]) => { const id = t + n, role = R[id] || "", ty = CTYPE(+n);
+    return `<g class="gn ${ty} ${role}" transform="translate(${p[0]},${p[1]})">${role ? `<circle class="gring" r="20"/>` : ""}<g class="gicon">${ICON[ty]}</g>${BADGE[ty] ? `<g class="gbadge" transform="translate(16,-4)"><circle r="6.5"/><text y="3.5">${BADGE[ty]}</text></g>` : ""}<text class="glabel" y="24">${id}</text></g>`; })).join("");
+  const hq = Object.keys(CHQ).map(t => `<g class="ghq ${t === me ? "me" : ""}" transform="translate(${CHQ[t][0]},${CHQ[t][1]})"><g class="gicon"><path d="M-18 8 L0 -14 L18 8 L10 12 L0 4 L-10 12Z"/><path d="M-7 10 L0 1 L7 10"/><path d="M0 -14 L0 -24 L9 -21 L0 -18"/></g><text class="glabel" y="28">${t}1 大本営</text>${t === me ? `<g class="gme" transform="translate(0,-40)"><rect x="-22" y="-12" width="44" height="22" rx="11"/><text y="4">うち</text></g>` : ""}</g>`).join("");
+  const pal = `<g class="gpal" transform="translate(${CPAL[0]},${CPAL[1]})"><ellipse class="gpbase" cx="0" cy="22" rx="46" ry="20"/><rect class="gpcol" x="-36" y="-6" width="72" height="30"/><ellipse class="gptop" cx="0" cy="-6" rx="36" ry="16"/><path class="gpbld" d="M-18 -4 L-18 -20 L0 -30 L18 -20 L18 -4 L0 6Z M0 -30 L0 -14 M-18 -20 L0 -10 L18 -20"/><circle class="gring pal" r="44" cy="-4"/><text class="glabel big" y="48">100 氷封宮殿</text></g>`;
+  const SECT = { S: "1090,710 1090,330 470,330 470,1150", F: "1090,710 1090,330 1710,330 1710,1160", I: "1090,710 470,1150 470,1230 1710,1230 1710,1160" };
+  return `<svg class="cmap game" viewBox="470 330 1240 900" role="img" aria-label="峡谷合戦のマップ"><defs>${Object.entries(SECT).map(([t, q]) => `<clipPath id="gclip${t}"><polygon points="${q}"/></clipPath>`).join("")}<pattern id="gsnow" width="80" height="60" patternUnits="userSpaceOnUse"><ellipse cx="20" cy="18" rx="16" ry="6" fill="#C3D1E8"/><ellipse cx="62" cy="44" rx="12" ry="5" fill="#C3D1E8"/></pattern></defs>
+    <rect x="470" y="330" width="1240" height="900" fill="#D5E0F0"/><rect x="470" y="330" width="1240" height="900" fill="url(#gsnow)"/>${land}${chasm}${roads}${links}${pal}${nodes}${hq}</svg>`;
 }
 function canyonGuide(me) {
   if (!me) return `<div class="note">今日のスタート地点を上で選ぶと、守る所・敵への入口などに色が付いて、説明が出ます。</div>`;
@@ -1042,6 +1096,48 @@ function canyonGuide(me) {
     ["epal", `敵の宮殿入口 ${a}30・${a}31・${b}30・${b}31`, `相手もここから宮殿へ来ます。${C3031[me][30]}・${C3031[me][31]} は、うちの ${me}30・${me}31 と直接つながっています。`],
   ];
   return `<ul class="cguide">${L.map(([r, t, x]) => `<li class="${r}"><i></i><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join("")}<li class="pal"><i></i><div><b>宮殿 100</b><span>40分に開きます。終わったときに持っていると +50,000。</span></div></li></ul>`;
+}
+
+// 兵器工場のマップ（2026-12-27）。配置はゲームの戦場マップの画面（くにさん提供）から読み取った。東西の Safe zone がそれぞれの同盟のスタート地点（どちらになるかは毎回変わる）。
+// 配置は点対称（ボイラー↔中継所、第1↔第2試験場、第1↔第2修理工場、第3↔第4修理工場、傭兵野営地↔兵器倉庫）。
+const FB = [
+  { id: "c", name: "王室兵器工場", x: 285, y: 235, pt: 1800, big: 1, side: "" },
+  { id: "m", name: "傭兵野営地", x: 275, y: 132, pt: 240, side: "" },
+  { id: "w", name: "兵器倉庫", x: 275, y: 350, pt: 240, side: "" },
+  { id: "b", name: "スチームボイラー", x: 200, y: 70, pt: 240, side: "L" },
+  { id: "t1", name: "第1武器試験場", x: 150, y: 200, pt: 1200, side: "L", up: 1 },
+  { id: "r1", name: "第1武器修理工場", x: 115, y: 262, pt: 600, side: "L" },
+  { id: "r3", name: "第3武器修理工場", x: 190, y: 405, pt: 600, side: "L" },
+  { id: "s", name: "中継所", x: 350, y: 407, pt: 240, side: "R" },
+  { id: "t2", name: "第2武器試験場", x: 395, y: 285, pt: 1200, side: "R" },
+  { id: "r2", name: "第2武器修理工場", x: 450, y: 210, pt: 600, side: "R" },
+  { id: "r4", name: "第4武器修理工場", x: 350, y: 70, pt: 600, side: "R" },
+];
+const FTILE = [[150, 125], [192, 159], [360, 140], [410, 172], [150, 318], [192, 345], [345, 328], [395, 357]];
+function foundryMap(me) {
+  const role = b => !me ? "" : b.side === "" ? "mid" : b.side === me ? "near" : "far";
+  const bld = b => { const r = role(b), w = b.big ? 34 : 20;
+    return `<g class="fb ${r} ${b.big ? "big" : ""}" transform="translate(${b.x},${b.y})">${r ? `<ellipse class="fring" rx="${w + 12}" ry="${(w + 12) * .62}"/>` : ""}
+      <g class="ficon"><path d="M${-w} 4 L0 ${-w * .55 + 4} L${w} 4 L0 ${w * .55 + 4}Z" class="fbase"/><path d="M${-w * .62} 2 L${-w * .62} ${-w * .5} L0 ${-w * .85} L${w * .62} ${-w * .5} L${w * .62} 2 L0 ${w * .35}Z" class="fbox"/><path d="M0 ${-w * .85} L0 ${w * .35} M${-w * .62} ${-w * .5} L0 ${-w * .16} L${w * .62} ${-w * .5}" class="fline"/>${b.big ? `<rect x="-6" y="-48" width="12" height="22" rx="3" class="fbox"/><circle cx="0" cy="-50" r="5" class="ffire"/>` : `<rect x="${w * .2}" y="${-w * 1.05}" width="6" height="${w * .5}" rx="2" class="fbox"/>`}</g>
+      <g class="flabel" transform="translate(0,${b.up ? -50 : b.big ? 48 : 30})"><rect x="${-b.name.length * 6.2 - 8}" y="-11" width="${b.name.length * 12.4 + 16}" height="20" rx="5"/><text y="4">${b.name}</text></g>
+      <text class="fpt" y="${b.up ? -30 : b.big ? 70 : 50}">${b.pt.toLocaleString()}点/分</text></g>`; };
+  const safe = (x, t) => { const c = !me ? "#9AA3B8" : me === t ? "#4C9BF5" : "#F07A7A";
+    return `<g class="fsafe ${me === t ? "me" : ""}" transform="translate(${x},240)"><path d="M-34 0 L0 -22 L34 0 L0 22Z" style="fill:${c}"/><text y="5">${!me ? (t === "L" ? "西" : "東") : me === t ? "うち" : "相手"}</text></g>`; };
+  return `<svg class="fmap" viewBox="-20 -12 630 514" role="img" aria-label="兵器工場のマップ">
+    <rect x="-20" y="-12" width="630" height="514" fill="#C9CFDD"/>
+    <path class="fground2" d="M295 -6 L604 240 L295 496 L-14 240Z"/><path class="fground" d="M295 14 L578 240 L295 470 L12 240Z"/>
+    ${FTILE.map(([x, y]) => `<path class="ftile" d="M${x - 20} ${y} L${x} ${y - 13} L${x + 20} ${y} L${x} ${y + 13}Z"/>`).join("")}
+    ${safe(45, "L")}${safe(545, "R")}
+    ${FB.map(bld).join("")}</svg>`;
+}
+function foundryGuide(me) {
+  if (!me) return `<div class="note">スタート地点（Safe zone）は毎回、西（左）か東（右）のどちらかになります。今日のうちの場所を上で選ぶと、近い施設・取り合いの施設に色が付いて、説明が出ます。</div>`;
+  const near = FB.filter(b => b.side === me).map(b => b.name), far = FB.filter(b => b.side && b.side !== me).map(b => b.name);
+  return `<ul class="cguide">
+    <li class="def"><i></i><div><b>うちに近い施設</b><span>${near.join("・")}。取りやすいので、序盤に手分けして取ります。</span></div></li>
+    <li class="pal"><i></i><div><b>まん中（取り合い）</b><span>王室兵器工場（15分に開く・毎分1,800点）・傭兵野営地・兵器倉庫。</span></div></li>
+    <li class="epal"><i></i><div><b>相手に近い施設</b><span>${far.join("・")}。相手が先に取りに来ます。</span></div></li>
+  </ul>`;
 }
 
 // 兵器工場の配置のイメージ（altema.jp の地図の位置関係をもとに、こちらで簡単にしたもの）
@@ -1147,6 +1243,7 @@ async function viewPlan(key) {
     <h1>作戦</h1>
     <p class="lead">本番の前に、自分の班の動きを確かめておきましょう。</p>
     <div class="seg" role="tablist">${Object.entries(EV).map(([id, x]) => `<button role="tab" aria-selected="${id === k}" data-ev="${id}">${x.emoji} ${esc(x.name)}</button>`).join("")}</div>
+    ${k === "foundry" ? `<div class="pstart"><span>今日のうちのスタート地点</span><div class="seg" role="tablist" id="fstart"><button role="tab" data-me="L">西（左）</button><button role="tab" data-me="R">東（右）</button></div></div>` : ""}
     ${k === "canyon" ? `<div class="pstart"><span>今日のうちのスタート地点</span><div class="seg" role="tablist" id="cstart">${["S", "F", "I"].map(t => `<button role="tab" data-me="${t}">${CNAME[t]}（${t}）</button>`).join("")}</div><small id="cstartnote"></small></div>` : ""}
     <h2>役割分担</h2>
     <div class="pteams" id="pteams"></div>
@@ -1155,12 +1252,15 @@ async function viewPlan(key) {
     <div id="ptime"></div>
     ${k === "canyon" ? `<h2>マップ</h2>
     <div class="card cmapbox"><div id="cmapsvg"></div>
-      <div class="clegend"><span class="def"><i></i>守る</span><span class="gate"><i></i>敵への入口</span><span class="pal"><i></i>宮殿</span><span class="epal"><i></i>敵の宮殿入口</span><span class="efort"><i></i>敵の要塞</span>
-        <span class="sh"><svg viewBox="-12 -12 24 24"><polygon points="${[0,1,2,3,4,5].map(i => `${11*Math.cos(Math.PI/3*i+Math.PI/6)},${11*Math.sin(Math.PI/3*i+Math.PI/6)}`).join(" ")}" class="s-fort"/></svg>要塞</span><span class="sh"><svg viewBox="-12 -12 24 24"><circle r="10" class="s-rg"/></svg>遺跡群</span><span class="sh"><svg viewBox="-12 -12 24 24"><circle r="8" class="s-ru"/></svg>遺跡</span><span class="sh"><svg viewBox="-12 -12 24 24"><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)" class="s-air"/></svg>空港</span><span class="sh"><svg viewBox="-12 -12 24 24"><circle r="5" class="s-tw"/></svg>見張り塔</span></div>
+      <div class="clegend game"><span class="def"><i></i>守る</span><span class="gate"><i></i>敵への入口</span><span class="pal"><i></i>宮殿</span><span class="epal"><i></i>敵の宮殿入口</span><span class="efort"><i></i>敵の要塞</span>
+        <span><i class="tm" style="background:#4C9BF5"></i>うち</span><span><i class="tm" style="background:#F2A42C"></i><i class="tm" style="background:#7E6BD6"></i>相手</span><span>③遺跡群　④前衛要塞</span></div>
     </div>
     <div id="cguide"></div>
-    <p class="dim">番号と位置は、ゲームの戦場マップのスクショをもとに描きました。左上は S、右上は F、下は I で、番号はどの陣地も同じ並びです。画面の外で見えなかった F2・F3・F25 と、左上・右上の大本営は、ほかの陣地の並びからの推定です（点線）。線は行き来できる道です（3つの陣地の道をスクショから読み取り、どの陣地も同じつながりなのを確かめて描いています。ゲームでは曲がっている道も、まっすぐの線で描いています）。点線は空港のつながりです（黄色＝宮殿へ、灰色＝となりの陣地へ。30・31 はとなりの陣地の 31・30 ともつながっています）。</p>` : `<h2>マップ <small>配置はイメージ。ゲームの戦場マップのスクショが届いたら描き直します</small></h2>
-    <div class="fdmap card" aria-label="兵器工場の配置のイメージ">${FD_MAP.map(([id, x, y]) => { const b = e.bld.find(q => q[4] === id); return `<span class="fdb fd-${id}" style="left:${x}%;top:${y}%">${esc(b[0].replace("武器", "").replace("スチーム", "").replace("王室兵器工場", "王室"))}</span>`; }).join("")}</div>`}
+    <p class="dim">番号・位置・道は、ゲームの戦場マップの画面から読み取って描きました。左上は S、右上は F、下は I で、番号はどの陣地も同じ並びです（1 は大本営）。線は行き来できる道で、曲がり角もゲームの画面に合わせています。点線は空港のつながりです（黄色＝宮殿へ、灰色＝となりの陣地へ。30・31 はとなりの陣地の 31・30 ともつながっています）。</p>` : `<h2>マップ</h2>
+    <div class="card cmapbox"><div id="fmapsvg"></div>
+      <div class="clegend game"><span class="def"><i></i>うちに近い</span><span class="pal"><i></i>まん中（取り合い）</span><span class="epal"><i></i>相手に近い</span></div></div>
+    <div id="fguide"></div>
+    <p class="dim">施設の配置は、ゲームの戦場マップの画面をもとに描きました。西と東の Safe zone が、それぞれの同盟のスタート地点です（どちらになるかは毎回変わります）。配置は東西で点対称なので、どちらになっても形は同じです。</p>`}
     <h2>勝つためのコツ</h2>
     <ol class="evtips">${e.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
     <p class="dim evsrc">班の分け方の参考：${P.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("・")}。班のメンバーは指揮役が決めて、このページに載せます。<a href="#/events/${k}">${esc(e.name)}の基本（流れ・点数・ルール）→</a></p>`;
@@ -1180,6 +1280,11 @@ async function viewPlan(key) {
     }
   };
   app.querySelectorAll("#cstart button").forEach(b => b.onclick = () => { me = b.dataset.me; try { localStorage.setItem("canyon-start2", JSON.stringify({ d: today, me })); } catch {} draw(); });
+  let fme = null; try { const v = JSON.parse(localStorage.getItem("foundry-start") || "null"); if (v?.d === today) fme = v.me; } catch {}
+  const fdraw = () => { const box = app.querySelector("#fmapsvg"); if (!box) return; box.innerHTML = foundryMap(fme); app.querySelector("#fguide").innerHTML = foundryGuide(fme);
+    app.querySelectorAll("#fstart button").forEach(b => b.setAttribute("aria-selected", b.dataset.me === fme ? "true" : "false")); };
+  app.querySelectorAll("#fstart button").forEach(b => b.onclick = () => { fme = b.dataset.me; try { localStorage.setItem("foundry-start", JSON.stringify({ d: today, me: fme })); } catch {} fdraw(); });
+  fdraw();
   draw();
 }
 
