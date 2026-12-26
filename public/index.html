@@ -994,6 +994,7 @@ const CHQROAD = [2, 3, 4];
 const CPAIRS = [["S28", "F27"], ["S19", "F18"], ["F28", "I27"], ["F19", "I18"], ["I28", "S27"], ["I19", "S18"]];
 const cpos = id => CN[id[0]][id.slice(1)];
 function canyonRoles(me) {
+  if (!me) return {};
   const { a, b } = CNEXT[me], R = {};
   [`${me}24`, `${me}29`, `${me}30`, `${me}31`].forEach(x => R[x] = "def");
   [`${me}18`, `${me}19`, `${me}27`, `${me}28`].forEach(x => R[x] = "gate");
@@ -1027,6 +1028,7 @@ function canyonMap(me) {
   return `<svg class="cmap" viewBox="-60 -10 1130 820" role="img" aria-label="峡谷合戦のマップ">${land}${roads}${links}${pal}${nodes}${hq}</svg>`;
 }
 function canyonGuide(me) {
+  if (!me) return `<div class="note">今日のスタート地点を上で選ぶと、守る所・敵への入口などに色が付いて、説明が出ます。</div>`;
   const { a, b } = CNEXT[me], hq = CHQ[me];
   const dir = p => { const ang = Math.atan2(p[1] - hq[1], p[0] - hq[0]) * 180 / Math.PI; return ["右", "右下", "下", "左下", "左", "左上", "上", "右上"][((Math.round(ang / 45) % 8) + 8) % 8]; };
   const L = [
@@ -1098,17 +1100,17 @@ async function viewEventsGuide(key) {
 // 班のメンバーは content/plans.json に書く（空なら「未定」）。
 const PLAN = {
   canyon: {
-    teams: me => { const { a, b } = CNEXT[me]; return [
+    teams: me => { const X = n => me ? me + n : n, { a, b } = me ? CNEXT[me] : { a: "", b: "" }, E24 = me ? `${a}24・${b}24` : "（相手の陣地の24）"; return [
       { id: "cmd", name: "指揮", c: "#2A2F48", who: "R4・指揮役", job: `20分・40分の号令。燃料が残っている人を守護者に任命` },
-      { id: "A", name: "A班 守り", c: "#1E9CC4", who: "粘れる人", job: `前衛要塞 ${me}24 と、宮殿への空港 ${me}30・${me}31 を守る` },
-      { id: "B", name: "B班 稼ぎ", c: "#D9822B", who: "中堅", job: `遺跡群 ${me}29・${me}21・${me}22・${me}23・${me}3 を取って守護者を置く` },
-      { id: "C", name: "C班 主力", c: "#C0473A", who: "いちばん強い人を中心に", job: `敵への入口 ${me}18・${me}19・${me}27・${me}28 をおさえ、20分に敵の要塞 ${a}24・${b}24 へ` },
+      { id: "A", name: "A班 守り", c: "#1E9CC4", who: "粘れる人", job: `前衛要塞 ${X(24)} と、宮殿への空港 ${X(30)}・${X(31)} を守る` },
+      { id: "B", name: "B班 稼ぎ", c: "#D9822B", who: "中堅", job: `遺跡群 ${X(29)}・${X(21)}・${X(22)}・${X(23)}・${X(3)} を取って守護者を置く` },
+      { id: "C", name: "C班 主力", c: "#C0473A", who: "いちばん強い人を中心に", job: `敵への入口 ${X(18)}・${X(19)}・${X(27)}・${X(28)} をおさえ、20分に敵の要塞 ${E24} へ` },
     ]; },
-    time: me => { const { a, b } = CNEXT[me]; return [
-      ["0〜3分", "準備", { cmd: "担当の確認", A: `${me}24・${me}30・${me}31 のそばへ`, B: `${me}3 から遺跡群へ向かう`, C: "敵への入口のそばへ" }],
+    time: me => { const X = n => me ? me + n : n, { a, b } = me ? CNEXT[me] : { a: "", b: "" }; return [
+      ["0〜3分", "準備", { cmd: "担当の確認", A: `${X(24)}・${X(30)}・${X(31)} のそばへ`, B: `${X(3)} から遺跡群へ向かう`, C: "敵への入口のそばへ" }],
       ["3〜20分", "都市攻撃", { cmd: "守護者を任命", A: "近くの遺跡・見張り塔を取る", B: "遺跡群・遺跡を取って守護者を置く", C: "入口をおさえる。深追いしない" }],
-      ["20分", "前衛要塞が開く", { cmd: "号令「要塞」", A: `${me}24 を取って守る`, B: "取った建物を守る", C: `敵の要塞 ${a}24 か ${b}24 へ` }],
-      ["40分", "宮殿が開く", { cmd: "号令「宮殿」", A: `${me}30・${me}31 を守る`, B: "余裕があれば宮殿へ", C: "宮殿 100 へ先頭で" }],
+      ["20分", "前衛要塞が開く", { cmd: "号令「要塞」", A: `${X(24)} を取って守る`, B: "取った建物を守る", C: me ? `敵の要塞 ${a}24 か ${b}24 へ` : "敵の要塞（相手の陣地の24）へ" }],
+      ["40分", "宮殿が開く", { cmd: "号令「宮殿」", A: `${X(30)}・${X(31)} を守る`, B: "余裕があれば宮殿へ", C: "宮殿 100 へ先頭で" }],
       ["40〜60分", "最後まで", { all: "宮殿を取ったら10部隊キープ。終わるまで持っていると +50,000" }],
     ]; },
     src: [["Canyon Clash Strategy（3班の作戦・Notion）", "https://sunny-bathroom-4ea.notion.site/Canyon-Clash-Strategy-19fb6e629b5a803e86a2d07895183adb"], ["mone.gg（守護者と燃料）", "https://www.mone.gg/blog/whiteout-survival/canyon-clash-guide.html"], ["BlueStacks（要塞・深追い）", "https://www.bluestacks.com/blog/game-guides/white-out-survival/wos-canyon-clash-guide-en.html"]],
@@ -1134,13 +1136,16 @@ async function viewPlan(key) {
   const k = EV[key] ? key : "canyon", e = EV[k], P = PLAN[k];
   const plans = await load("content/plans.json");
   const pc = plans?.[k] || {};
-  let me = pc.start || "F"; try { me = localStorage.getItem("canyon-start") || me; } catch {}
+  // スタート地点は毎回変わるので決めつけない。plans.json の start（その日の分）か、この端末でその日に選んだものだけを使う
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  let me = pc.start && pc.date === today ? pc.start : null;
+  try { const v = JSON.parse(localStorage.getItem("canyon-start2") || "null"); if (v?.d === today) me = v.me; } catch {}
   let team = ""; try { team = localStorage.getItem(`plan-team-${k}`) || ""; } catch {}
   app.innerHTML = `
     <h1>作戦</h1>
     <p class="lead">本番の前に、自分の班の動きを確かめておきましょう。</p>
     <div class="seg" role="tablist">${Object.entries(EV).map(([id, x]) => `<button role="tab" aria-selected="${id === k}" data-ev="${id}">${x.emoji} ${esc(x.name)}</button>`).join("")}</div>
-    ${k === "canyon" ? `<div class="pstart"><span>うちのスタート地点</span><div class="seg" role="tablist" id="cstart">${["F", "S", "I"].map(t => `<button role="tab" data-me="${t}">${CNAME[t]}（${t}）</button>`).join("")}</div></div>` : ""}
+    ${k === "canyon" ? `<div class="pstart"><span>今日のうちのスタート地点</span><div class="seg" role="tablist" id="cstart">${["S", "F", "I"].map(t => `<button role="tab" data-me="${t}">${CNAME[t]}（${t}）</button>`).join("")}</div><small id="cstartnote"></small></div>` : ""}
     <h2>役割分担</h2>
     <div class="pteams" id="pteams"></div>
     <h2>時間ごとの動き <small>班を選ぶと、その班だけ出ます</small></h2>
@@ -1169,9 +1174,10 @@ async function viewPlan(key) {
     if (k === "canyon") {
       app.querySelector("#cmapsvg").innerHTML = canyonMap(me); app.querySelector("#cguide").innerHTML = canyonGuide(me);
       app.querySelectorAll("#cstart button").forEach(b => b.setAttribute("aria-selected", b.dataset.me === me ? "true" : "false"));
+      app.querySelector("#cstartnote").textContent = me ? "" : "まだ選ばれていません。ゲームの戦場マップで自分の大本営の場所を見て選んでください。";
     }
   };
-  app.querySelectorAll("#cstart button").forEach(b => b.onclick = () => { me = b.dataset.me; try { localStorage.setItem("canyon-start", me); } catch {} draw(); });
+  app.querySelectorAll("#cstart button").forEach(b => b.onclick = () => { me = b.dataset.me; try { localStorage.setItem("canyon-start2", JSON.stringify({ d: today, me })); } catch {} draw(); });
   draw();
 }
 
