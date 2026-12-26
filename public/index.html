@@ -223,26 +223,6 @@
     .evtl { flex-direction: column; } .evtl div { flex: none !important; } .evtick { display: none; }
     .fdmap { height: 260px; } .fdb { font-size: 10px; padding: 4px 6px; } .fdb.fd-c { font-size: 12px; padding: 8px 10px; }
   }
-  /* 漫画のコマ（2026-12-26） */
-  .manga { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin: 16px 0 8px; }
-  .koma { position: relative; margin: 0; background: #FFFFFF radial-gradient(circle, rgba(58,63,92,.07) 1.2px, transparent 1.4px) 0 0 / 9px 9px; border: 3px solid #2A2F48; border-radius: 6px; padding: 10px 12px 12px; display: grid; gap: 6px; box-shadow: 4px 4px 0 #2A2F48; }
-  .koma:nth-child(even) { transform: rotate(.4deg); } .koma:nth-child(odd) { transform: rotate(-.4deg); }
-  .koma.hot { background: #FFF6E0 repeating-conic-gradient(from 0deg at 50% 40%, rgba(232,162,60,.18) 0 6deg, transparent 6deg 14deg); }
-  .koma figcaption { font-family: var(--font-round); font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-  .koma figcaption b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #2A2F48; color: #FFFFFF; font-size: 13px; }
-  .kart svg { width: 100%; height: auto; max-height: 150px; display: block; }
-  .kart text { text-anchor: middle; font-family: var(--font-round), sans-serif; font-weight: 800; fill: #2A2F48; }
-  .kart .ks { font-size: 11px; } .kart .kw { font-size: 11px; fill: #FFFFFF; } .kart .kbig { font-size: 26px; }
-  .kfoot { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; }
-  .kpiyo svg { width: 64px; height: 64px; display: block; }
-  .kbub { position: relative; margin: 0; background: #FFFFFF; border: 2.5px solid #2A2F48; border-radius: 18px; padding: 8px 12px; font-size: 14px; line-height: 1.6; font-weight: 600; }
-  .kbub::before { content: ""; position: absolute; left: -12px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-right: 12px solid #2A2F48; border-left: 0; }
-  .kbub::after { content: ""; position: absolute; left: -8px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right: 9px solid #FFFFFF; border-left: 0; }
-  .kbub b { color: #C0473A; }
-  @media (prefers-reduced-motion: no-preference) { .koma.hot .kburst { animation: kpulse 1.6s ease-in-out infinite; transform-origin: 110px 62px; } }
-  @keyframes kpulse { 50% { transform: scale(1.06); } }
-  details.evmore { margin-top: 20px; } details.evmore > summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-  @media (max-width: 560px) { .koma { transform: none !important; } }
   .about { padding: 8px 16px; }
   /* うんちく（2026-12-24） */
   .trivia { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
@@ -921,14 +901,6 @@ const EV = {
     phases: [[0, 3, "準備", "まだ何も取れない"], [3, 20, "都市攻撃", "24番と中央以外の建物が取れる"], [20, 40, "前衛要塞", "各陣地の24番（3か所）が開く"], [40, 60, "氷封宮殿", "中央の100番が開く"]],
     bld: [["氷封宮殿", 1, 1800, "40分から。終わったときに持っていると +50,000"], ["前衛要塞", 3, 1800, "20分から"], ["大本営", 3, 1800, "各同盟のスタート地点"], ["遺跡群", null, 600, ""], ["遺跡", null, 180, ""], ["空港・見張り塔", null, 60, ""]],
     bonus: 50000,
-    manga: [
-      { t: "峡谷合戦ってなに？", art: "three", face: "happy", say: "よその王国の<b>2同盟</b>とうちで、<b>60分</b>の陣取りだよ！" },
-      { t: "1週間の流れ", art: "calc", face: "normal", say: "月火に投票、水木に登録。<b>登録のあとに同盟を移ると出られない</b>から気をつけてね" },
-      { t: "部隊は3つ", art: "units", face: "normal", say: "1部隊に<b>盾・槍・弓の英雄を1人ずつ</b>。兵士は自動で入るよ" },
-      { t: "戦いは建物の中", art: "queue", face: "wow", say: "着いた順に<b>1対1</b>！勝ったら列の後ろ、負けたら大本営に戻されちゃう" },
-      { t: "燃料に注意", art: "fuel", face: "sweat", say: "出撃も撤退も<b>燃料</b>を使うの。むだ足すると動けなくなる…！" },
-      { t: "最後まであきらめない", art: "palace", face: "wow", fx: "hot", say: "40分で宮殿が開くよ。<b>最後に持ってたら＋5万点</b>で大逆転！" },
-    ],
     rules: [
       ["⚔️", "戦いは建物の中だけ", "着いた順に列に並んで1対1。勝った部隊は列の後ろへ、負けた部隊は大本営へ戻る。"],
       ["⛽", "燃料がなくなると動けない", "出征・徴兵・突進・撤退・すぐに復活、どれにも燃料を使う。むだ足をしない。"],
@@ -947,14 +919,6 @@ const EV = {
     week: [["2日", "投票", "戦う時間帯を決める"], ["2日", "登録", "R3以下は志願して、R4以上が承認"], ["日曜", "戦闘", "60分の本番（3476 では日曜）"]],
     phases: [[0, 15, "第1段階", "試験場・修理工場・ボイラー・中継所"], [15, 20, "第2段階", "王室兵器工場・兵器倉庫・傭兵野営地が開く"], [20, 60, "武器工房", "マップのどこかに4つ出てくる"]],
     bld: [["王室兵器工場", 1, 1800, "15分から。初回 +9,000", "c"], ["武器試験場", 2, 1200, "初回 +6,000", "t"], ["武器修理工場", 4, 600, "初回 +3,000", "r"], ["兵器倉庫", 1, 240, "部隊の与ダメージ +15%・被ダメージ −15%", "w"], ["傭兵野営地", 1, 240, "傭兵がいちばん近い敵の施設を攻撃して弱らせる", "m"], ["スチームボイラー", 1, 240, "施設を取るのにかかる時間 2分→1分", "b"], ["中継所", 1, 240, "移転の待ち時間 12分→6分", "s"]],
-    manga: [
-      { t: "兵器工場ってなに？", art: "vs", face: "happy", say: "同じくらいの戦力の<b>相手1同盟</b>と、<b>60分</b>の施設の取り合い！" },
-      { t: "1週間の流れ", art: "calf", face: "normal", say: "投票と登録が2日ずつで、3476 は<b>日曜</b>が本番。<b>2週間に1回</b>だよ" },
-      { t: "はじめは まわりから", art: "outer", face: "normal", say: "最初は<b>試験場・修理工場・ボイラー・中継所</b>が取れるよ" },
-      { t: "15分になったら", art: "royal", face: "wow", fx: "hot", say: "まん中の<b>王室兵器工場</b>が開く！<b>毎分1,800点</b>でいちばんおいしいよ" },
-      { t: "取ると強くなる施設", art: "buffs", face: "happy", say: "<b>兵器倉庫</b>はダメージ±15%、<b>傭兵野営地</b>は近くの敵を弱らせる！" },
-      { t: "けがしても大丈夫", art: "heal", face: "normal", say: "けがは<b>ただで治る</b>。でも抜けると<b>12分</b>戻れない。手が空いたら<b>武器工房</b>へ！" },
-    ],
     rules: [
       ["🏥", "けがは戦場でただで治る", "戦場の軍医所は資源いらず・容量なし。時間だけで治る。"],
       ["🚪", "抜けると12分戻れない", "戦場を出ると負傷兵は全回復するが、12分は入り直せない（チャットも見えない）。"],
@@ -968,33 +932,6 @@ const EV = {
   },
 };
 
-// 漫画のコマ（2026-12-26）。ぴよの顔と、コマの絵（SVG）
-function piyoFace(face) {
-  const eyes = {
-    happy: '<path d="M70 106 q8 -9 16 0" stroke="#3A2A22" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M114 106 q8 -9 16 0" stroke="#3A2A22" stroke-width="5" stroke-linecap="round" fill="none"/>',
-    wow: '<circle cx="78" cy="104" r="9" fill="#3A2A22"/><circle cx="122" cy="104" r="9" fill="#3A2A22"/><circle cx="81" cy="100" r="3" fill="#FFF"/><circle cx="125" cy="100" r="3" fill="#FFF"/>',
-    sweat: '<ellipse cx="78" cy="104" rx="6.5" ry="8.5" fill="#3A2A22"/><ellipse cx="122" cy="104" rx="6.5" ry="8.5" fill="#3A2A22"/><path d="M150 70 q8 12 0 18 q-8 -6 0 -18z" fill="#8FC8F0"/>',
-    normal: '<ellipse cx="78" cy="104" rx="6.5" ry="8.5" fill="#3A2A22"/><ellipse cx="122" cy="104" rx="6.5" ry="8.5" fill="#3A2A22"/><circle cx="80" cy="101" r="2.3" fill="#FFF"/><circle cx="124" cy="101" r="2.3" fill="#FFF"/>',
-  };
-  const mouth = face === "wow" ? '<ellipse cx="100" cy="124" rx="8" ry="9" fill="#F2A03D"/><ellipse cx="100" cy="125" rx="4" ry="5" fill="#C8641E"/>' : '<path d="M91 116 L109 116 L100 127 Z" fill="#F2A03D" stroke="#F2A03D" stroke-width="3" stroke-linejoin="round"/>';
-  return `<svg viewBox="20 10 160 170" aria-hidden="true"><path d="M100 48 C92 36 95 25 104 18 C104 28 113 31 112 41 C111 47 106 50 100 48 Z" fill="#F08A3C"/><ellipse cx="40" cy="124" rx="14" ry="23" transform="rotate(${face === "wow" || face === "happy" ? -50 : -22} 40 124)" fill="#FFC93A"/><ellipse cx="160" cy="124" rx="14" ry="23" transform="rotate(${face === "wow" || face === "happy" ? 50 : 22} 160 124)" fill="#FFC93A"/><ellipse cx="100" cy="112" rx="66" ry="64" fill="#FFD95A"/><ellipse cx="100" cy="134" rx="42" ry="34" fill="#FFE68C"/><path d="M46 142 Q100 162 154 142 L156 156 Q100 178 44 156 Z" fill="#8FD3C7"/><ellipse cx="64" cy="120" rx="10" ry="5.5" fill="#F4A7A0" opacity=".75"/><ellipse cx="136" cy="120" rx="10" ry="5.5" fill="#F4A7A0" opacity=".75"/>${eyes[face] || eyes.normal}${mouth}</svg>`;
-}
-const MG_T = (x, y, t, o = "") => `<text x="${x}" y="${y}" ${o}>${t}</text>`;
-const MG_FLAG = (x, y, c, l) => `<g transform="translate(${x},${y})"><path d="M0 0 V34" stroke="#3A3F5C" stroke-width="3"/><path d="M0 0 h22 l-6 7 l6 7 h-22z" fill="${c}"/>${l ? MG_T(11, 50, l, 'class="ks"') : ""}</g>`;
-const MG_ART = {
-  three: `<svg viewBox="0 0 220 130"><circle cx="110" cy="68" r="52" fill="#EAF4FF"/><path d="M88 84 v-26 h8 v-8 h8 v-14 l6 -8 l6 8 v14 h8 v8 h8 v26z" fill="#9FD4FF" stroke="#3A6FB0" stroke-width="2.5"/><path d="M104 84 v-12 a6 6 0 0 1 12 0 v12" fill="#3A6FB0"/>${MG_T(110, 100, "氷封宮殿", 'class="ks"')}${MG_FLAG(28, 18, "#5B6FD0", "うち")}${MG_FLAG(176, 8, "#E8784A", "A")}${MG_FLAG(176, 62, "#2FA58C", "B")}<text x="110" y="24" class="kbig">60分</text></svg>`,
-  calc: `<svg viewBox="0 0 220 130">${[["月火", "投票"], ["水木", "登録"], ["金", "組合せ"], ["土", "本番！"]].map(([d, t], i) => `<g transform="translate(${8 + i * 52},26)"><rect width="46" height="62" rx="8" fill="${i === 3 ? "#F2B79C" : "#FFFFFF"}" stroke="#3A3F5C" stroke-width="2.5"/><rect width="46" height="16" rx="6" fill="${i === 3 ? "#D2463A" : "#5B6FD0"}"/>${MG_T(23, 12, d, 'class="kw"')}${MG_T(23, 46, t, `class="ks" ${t.length > 4 ? 'style="font-size:9px"' : ""}`)}</g>`).join("")}${MG_T(110, 116, "→ → → ドン！", 'class="ks"')}</svg>`,
-  calf: `<svg viewBox="0 0 220 130">${[["2日", "投票"], ["2日", "登録"], ["日曜", "本番！"]].map(([d, t], i) => `<g transform="translate(${18 + i * 64},26)"><rect width="56" height="62" rx="8" fill="${i === 2 ? "#F2B79C" : "#FFFFFF"}" stroke="#3A3F5C" stroke-width="2.5"/><rect width="56" height="16" rx="6" fill="${i === 2 ? "#D2463A" : "#5B6FD0"}"/>${MG_T(28, 12, d, 'class="kw"')}${MG_T(28, 46, t, 'class="ks"')}</g>`).join("")}${MG_T(110, 116, "2週間に1回", 'class="ks"')}</svg>`,
-  units: `<svg viewBox="0 0 220 130">${[["盾", "#5B6FD0"], ["槍", "#2FA58C"], ["弓", "#E8784A"]].map(([t, c], i) => `<g transform="translate(${30 + i * 60},30)"><path d="M20 0 L40 8 V30 C40 46 28 54 20 58 C12 54 0 46 0 30 V8z" fill="${c}" stroke="#3A3F5C" stroke-width="2.5"/>${MG_T(20, 36, t, 'class="kw" style="font-size:18px"')}</g>`).join("")}${MG_T(110, 116, "部隊は3つまで", 'class="ks"')}</svg>`,
-  queue: `<svg viewBox="0 0 220 130"><rect x="140" y="30" width="60" height="56" rx="6" fill="#FFFFFF" stroke="#3A3F5C" stroke-width="2.5"/><path d="M136 32 l34 -20 l34 20z" fill="#C9D3F6" stroke="#3A3F5C" stroke-width="2.5"/>${MG_T(170, 64, "建物", 'class="ks"')}${[0, 1, 2, 3].map(i => `<circle cx="${118 - i * 24}" cy="70" r="9" fill="${i % 2 ? "#E8784A" : "#5B6FD0"}" stroke="#3A3F5C" stroke-width="2"/>`).join("")}<path d="M120 50 q-40 -30 -90 0" stroke="#2FA58C" stroke-width="3" fill="none" marker-end="url(#ah)"/>${MG_T(70, 28, "勝ち→後ろへ", 'class="ks"')}<path d="M118 84 q-30 30 -80 24" stroke="#D2463A" stroke-width="3" fill="none" stroke-dasharray="5 4"/>${MG_T(66, 124, "負け→大本営へ", 'class="ks"')}<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#2FA58C"/></marker></defs></svg>`,
-  fuel: `<svg viewBox="0 0 220 130"><rect x="70" y="24" width="64" height="84" rx="10" fill="#FFFFFF" stroke="#3A3F5C" stroke-width="3"/><rect x="76" y="86" width="52" height="16" rx="4" fill="#D2463A"/><path d="M134 40 h14 v40 a6 6 0 0 0 12 0 v-30" stroke="#3A3F5C" stroke-width="3" fill="none"/>${MG_T(102, 58, "燃料", 'class="kbig" style="font-size:20px"')}${MG_T(102, 78, "あとちょっと", 'class="ks" style="fill:#D2463A;font-size:9px"')}${MG_T(186, 40, "!!", 'class="kbig" style="fill:#D2463A"')}</svg>`,
-  palace: `<svg viewBox="0 0 220 130"><g class="kburst"><path d="M110 8 l10 26 l28 -14 l-8 30 l30 6 l-26 16 l20 24 l-30 -4 l-4 30 l-20 -22 l-20 22 l-4 -30 l-30 4 l20 -24 l-26 -16 l30 -6 l-8 -30 l28 14z" fill="#FFE68C" stroke="#E8A23C" stroke-width="2"/></g>${MG_T(110, 66, "+50,000", 'class="kbig" style="fill:#C0473A"')}<rect x="10" y="108" width="200" height="12" rx="6" fill="#DCE4FF"/><rect x="77" y="108" width="66" height="12" fill="#F9D9C9"/><rect x="143" y="108" width="67" height="12" rx="6" fill="#F2B79C"/>${MG_T(77, 104, "20分", 'class="ks"')}${MG_T(143, 104, "40分", 'class="ks"')}</svg>`,
-  vs: `<svg viewBox="0 0 220 130">${MG_FLAG(40, 30, "#5B6FD0", "うち")}${MG_FLAG(160, 30, "#E8784A", "あいて")}${MG_T(110, 70, "VS", 'class="kbig" style="font-size:38px;fill:#C0473A"')}${MG_T(110, 116, "60分", 'class="ks"')}</svg>`,
-  outer: `<svg viewBox="0 0 220 130"><rect x="10" y="8" width="200" height="114" rx="10" fill="#EEF1FA"/>${[[30, 22], [190, 22], [30, 108], [190, 108]].map(([x, y]) => `<rect x="${x - 14}" y="${y - 9}" width="28" height="18" rx="4" fill="#5B6FD0"/>`).join("")}${[[60, 90], [160, 90]].map(([x, y]) => `<rect x="${x - 16}" y="${y - 10}" width="32" height="20" rx="4" fill="#5B6FD0"/>`).join("")}<rect x="96" y="12" width="28" height="16" rx="4" fill="#5B6FD0"/><rect x="96" y="104" width="28" height="16" rx="4" fill="#5B6FD0"/><rect x="92" y="52" width="36" height="26" rx="6" fill="#FFFFFF" stroke="#9AA0B4" stroke-width="2" stroke-dasharray="4 3"/>${MG_T(110, 69, "まだ", 'class="ks"')}</svg>`,
-  royal: `<svg viewBox="0 0 220 130"><g class="kburst"><circle cx="110" cy="62" r="54" fill="#FFF0C8"/></g><path d="M74 96 v-36 l12 -10 v10 l12 -10 v10 l12 -10 v-18 h10 v18 l10 10 v36z" fill="#F2B79C" stroke="#3A3F5C" stroke-width="2.5"/>${MG_T(110, 86, "王室", 'class="kw" style="font-size:14px"')}${MG_T(110, 122, "毎分 1,800点", 'class="kbig" style="font-size:18px;fill:#C0473A"')}${MG_T(186, 30, "15分〜", 'class="ks"')}</svg>`,
-  buffs: `<svg viewBox="0 0 220 130"><g transform="translate(20,20)"><path d="M30 0 L60 12 V40 C60 62 44 74 30 80 C16 74 0 62 0 40 V12z" fill="#5B6FD0" stroke="#3A3F5C" stroke-width="2.5"/>${MG_T(30, 40, "±15%", 'class="kw" style="font-size:13px"')}${MG_T(30, 100, "兵器倉庫", 'class="ks"')}</g><g transform="translate(128,26)"><path d="M0 60 L36 0 L72 60z" fill="#E8784A" stroke="#3A3F5C" stroke-width="2.5"/><path d="M28 60 L36 40 L44 60z" fill="#3A3F5C"/>${MG_T(36, 94, "傭兵野営地", 'class="ks"')}</g><path d="M200 40 l14 -10" stroke="#D2463A" stroke-width="3"/>${MG_T(206, 22, "!", 'class="kbig" style="fill:#D2463A;font-size:20px"')}</svg>`,
-  heal: `<svg viewBox="0 0 220 130"><g transform="translate(14,24)"><rect width="56" height="56" rx="12" fill="#FFFFFF" stroke="#3A3F5C" stroke-width="2.5"/><path d="M22 12 h12 v10 h10 v12 h-10 v10 h-12 v-10 h-10 v-12 h10z" fill="#D2463A"/>${MG_T(28, 76, "ただで治る", 'class="ks"')}</g><g transform="translate(82,24)"><rect width="56" height="56" rx="6" fill="#C9D3F6" stroke="#3A3F5C" stroke-width="2.5"/><rect x="14" y="10" width="28" height="46" fill="#8A6A4A"/><circle cx="36" cy="34" r="2.5" fill="#FFE68C"/>${MG_T(28, 76, "出たら12分", 'class="ks"')}</g><g transform="translate(150,24)"><rect width="56" height="56" rx="12" fill="#FFF0C8" stroke="#3A3F5C" stroke-width="2.5"/><path d="M16 40 l18 -18 M28 14 l14 14 l-6 6 l-14 -14z" stroke="#3A3F5C" stroke-width="4" fill="#9AA0B4"/>${MG_T(28, 76, "武器工房", 'class="ks"')}</g></svg>`,
-};
 // 兵器工場の配置のイメージ（altema.jp の地図の位置関係をもとに、こちらで簡単にしたもの）
 const FD_MAP = [["c", 50, 50], ["m", 50, 28], ["w", 50, 72], ["b", 50, 8], ["s", 50, 92], ["t", 22, 70], ["t", 78, 70], ["r", 10, 12], ["r", 90, 12], ["r", 10, 88], ["r", 90, 88]];
 async function viewEventsGuide(key) {
@@ -1009,7 +946,7 @@ async function viewEventsGuide(key) {
   const maxPt = Math.max(...e.bld.map(b => b[2]));
   app.innerHTML = `
     <h1>イベント</h1>
-    <p class="lead">峡谷と兵器工場を、ぴよが6コマで説明します。</p>
+    <p class="lead">峡谷と兵器工場を、3分でわかるようにまとめました。</p>
     <div class="seg" role="tablist">${Object.entries(EV).map(([id, x]) => `<button role="tab" aria-selected="${id === k}" data-ev="${id}">${x.emoji} ${esc(x.name)}</button>`).join("")}</div>
 
     <section class="card evhero ${k}">
@@ -1017,13 +954,15 @@ async function viewEventsGuide(key) {
       <div><h2 class="evname">${esc(e.name)}</h2><p class="evcatch">${esc(e.catch)}</p></div>
       <div class="evnext">${nd ? `<small>次の${esc(e.short)}</small><b class="num">${esc(nd.slice(5).replace("-", "/"))}（${wd}）</b><span>${days === 0 ? "きょう！" : days === 1 ? "あした" : `あと${days}日`}</span>${next.title?.includes("予定") ? `<em>予定・ゲームで確認</em>` : ""}` : `<small>次の${esc(e.short)}</small><b>未定</b>`}</div>
     </section>
-    <div class="manga">${e.manga.map((m, n) => `<figure class="koma ${m.fx || ""}">
-      <figcaption><b>${n + 1}</b>${esc(m.t)}</figcaption>
-      <div class="kart">${MG_ART[m.art] || ""}</div>
-      <div class="kfoot"><span class="kpiyo">${piyoFace(m.face)}</span><p class="kbub">${m.say}</p></div>
-    </figure>`).join("")}</div>
+    <dl class="evnums">${e.nums.map(([v, l]) => `<div><dd class="num">${esc(v)}</dd><dt>${esc(l)}</dt></div>`).join("")}</dl>
 
-    <details class="evmore"><summary>もっとくわしく（建物の点数・ルール・出られる人・報酬）</summary>
+    <h2>1週間の流れ</h2>
+    <ol class="evweek">${e.week.map(([d, t, x], i) => `<li class="${i === e.week.length - 1 ? "last" : ""}"><small>${esc(d)}</small><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join("")}</ol>
+
+    <h2>60分の流れ</h2>
+    <div class="evtl">${e.phases.map(([a, b, t, x]) => `<div style="flex:${b - a}"><b>${esc(t)}</b><small>${a}〜${b}分</small><span>${esc(x)}</span></div>`).join("")}</div>
+    <div class="evtick"><span>0</span><span>15</span><span>30</span><span>45</span><span>60分</span></div>
+
     <h2>どこを取るといい？ <small>建物ごとの、持っているあいだ毎分もらえる点数</small></h2>
     ${k === "foundry" ? `<div class="fdmap card" aria-label="兵器工場の配置のイメージ">${FD_MAP.map(([id, x, y], i) => { const b = e.bld.find(q => q[4] === id); return `<span class="fdb fd-${id}" style="left:${x}%;top:${y}%">${esc(b[0].replace("武器", "").replace("スチーム", "").replace("王室兵器工場", "王室"))}</span>`; }).join("")}<small class="fdnote">配置はイメージです（altema.jp の地図をもとに簡単にしたもの）</small></div>` : ""}
     <div class="evbld">${e.bld.map((b, i) => `<div class="card evb">
@@ -1044,7 +983,6 @@ async function viewEventsGuide(key) {
       <section class="card evbox"><h3>出られる人</h3><ul>${e.join.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
       <section class="card evbox"><h3>報酬</h3><p>${esc(e.reward)}</p><p><a href="#/formations">出撃メンバーを見る（編成・配置）→</a></p></section>
     </div>
-    </details>
     <p class="dim evsrc">出典：${e.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("・")}。数字はアップデートで変わることがあります。いちばん確かなのはゲーム内のイベント画面の説明です。</p>`;
   app.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => { location.hash = `#/events/${b.dataset.ev}`; });
 }
