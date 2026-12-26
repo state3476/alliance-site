@@ -309,6 +309,39 @@
   .fb.near .fring { stroke: #22D3EE; } .fb.mid .fring { stroke: #FFD447; } .fb.far .fring { stroke: #FF6B81; }
   .fsafe path { stroke: #FFFFFF; stroke-width: 2.5; opacity: .9; } .fsafe text { font-size: 11px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; paint-order: stroke; stroke: #3A4060; stroke-width: 3px; }
   .fsafe.me path { stroke: #2F6FC2; stroke-width: 4; } .fsafe.me text { font-size: 14px; }
+  /* スタート地点の選択（2026-12-27） */
+  .pstart.need { display: grid; gap: 8px; margin-top: 16px; padding: 16px; border-radius: 18px; background: var(--flame-soft, #FDEDE6); border: 2px solid #E8784A; animation: pneed 1.6s ease-in-out infinite; }
+  .pstart.need b { font-size: 17px; color: #A2492A; } .pstart.need > span { font-size: 13px; color: var(--ink); line-height: 1.7; }
+  .pbtns { display: flex; flex-wrap: wrap; gap: 8px; } .pbtns button { font: inherit; font-size: 15px; font-weight: 800; padding: 12px 24px; border-radius: 16px; border: 0; background: var(--grad-btn); color: #FFFFFF; cursor: pointer; box-shadow: var(--halo); }
+  @keyframes pneed { 50% { box-shadow: 0 0 0 6px rgba(232,120,74,.18); } }
+  @media (prefers-reduced-motion: reduce) { .pstart.need { animation: none; } }
+  .pstart.ok { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 16px; border-radius: 16px; background: var(--accent-soft); }
+  .pstart.ok span { font-size: 13px; color: var(--muted); font-weight: 700; } .pstart.ok b { font-size: 17px; color: var(--accent); }
+  .ghq[data-me], .fsafe[data-me] { cursor: pointer; }
+  /* 役割分担の表（2026-12-27） */
+  .rbtn { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); cursor: pointer; }
+  .rbtn.main { background: var(--grad-btn); color: #FFFFFF; border-color: transparent; box-shadow: var(--halo); }
+  .rshare { margin-top: 16px; }
+  .rwrap { display: grid; grid-template-columns: 1fr 320px; gap: 16px; margin-top: 16px; align-items: start; }
+  .rteams { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .rteam { padding: 12px 16px 16px; border-top: 6px solid var(--tc); min-height: 120px; transition: background .15s; }
+  .rteam.over { background: var(--accent-soft); }
+  .rteam header { display: grid; gap: 4px; margin-bottom: 8px; } .rteam header b { color: var(--tc); font-size: 15px; } .rteam header small { font-size: 12px; color: var(--muted); }
+  .rteam ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .rteam li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 999px; background: var(--sunk); font-size: 13px; cursor: grab; }
+  .rteam li button { border: 0; background: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; color: var(--muted); font-size: 15px; }
+  .rteam li.rempty { padding: 8px 12px; background: none; border: 2px dashed var(--line); color: var(--muted); cursor: default; }
+  .rpool { padding: 12px 16px 16px; position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; gap: 8px; }
+  .rpool header { display: grid; gap: 4px; } .rpool header small { font-size: 12px; color: var(--muted); }
+  .rpool input[type=search] { font: inherit; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); }
+  .ronly { font-size: 12px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+  .rlist { list-style: none; margin: 0; padding: 0; overflow: auto; display: grid; gap: 4px; }
+  .rlist li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 4px 8px; border-radius: 12px; border-left: 6px solid transparent; cursor: grab; }
+  .rlist li.in { border-left-color: var(--tc); background: var(--sunk); }
+  .rn { font-size: 13px; font-weight: 700; display: grid; } .rn small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .rlist select { font: inherit; font-size: 12px; padding: 4px; border-radius: 8px; border: 1px solid var(--line); max-width: 140px; }
+  .ractions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+  @media (max-width: 860px) { .rwrap { grid-template-columns: 1fr; } .rpool { position: static; max-height: none; } .rlist { max-height: 60vh; } }
   .about { padding: 8px 16px; }
   /* うんちく（2026-12-24） */
   .trivia { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
@@ -526,6 +559,7 @@
         <a href="#/members">名簿</a>
         <a href="#/events">イベント</a>
         <a href="#/plan">作戦</a>
+        <a href="#/roles">役割分担</a>
         <a href="#/formations">編成・配置</a>
         <a href="#/guides">攻略</a>
         <a href="#/tools">ツール</a>
@@ -545,7 +579,7 @@
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
     link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>' };
   const KEY = [["勢力図", "map"], ["ランキング", "crown"], ["日程", "cal"], ["霜竜", "flame"], ["執政官", "shield"], ["移民", "move"], ["ルール", "book"], ["ツール", "tool"],
-    ["ホーム", "home"], ["名簿", "people"], ["編成", "flag"], ["攻略", "star"], ["イベント", "cal"], ["作戦", "flag"]];
+    ["ホーム", "home"], ["名簿", "people"], ["編成", "flag"], ["攻略", "star"], ["イベント", "cal"], ["作戦", "flag"], ["役割", "people"]];
   const nav = document.getElementById("tabs"), menu = document.getElementById("menu"), btn = document.getElementById("menubtn"), dim = document.getElementById("menudim");
   const deco = () => nav.querySelectorAll("a").forEach(a => {
     if (a.querySelector("svg")) return;
@@ -1077,7 +1111,7 @@ function canyonMap(me) {
   const BADGE = { rg: 3, fort: 4 };
   const nodes = Object.keys(CN).flatMap(t => Object.entries(CN[t]).map(([n, p]) => { const id = t + n, role = R[id] || "", ty = CTYPE(+n);
     return `<g class="gn ${ty} ${role}" transform="translate(${p[0]},${p[1]})">${role ? `<circle class="gring" r="20"/>` : ""}<g class="gicon">${ICON[ty]}</g>${BADGE[ty] ? `<g class="gbadge" transform="translate(16,-4)"><circle r="6.5"/><text y="3.5">${BADGE[ty]}</text></g>` : ""}<text class="glabel" y="24">${id}</text></g>`; })).join("");
-  const hq = Object.keys(CHQ).map(t => `<g class="ghq ${t === me ? "me" : ""}" transform="translate(${CHQ[t][0]},${CHQ[t][1]})"><g class="gicon"><path d="M-18 8 L0 -14 L18 8 L10 12 L0 4 L-10 12Z"/><path d="M-7 10 L0 1 L7 10"/><path d="M0 -14 L0 -24 L9 -21 L0 -18"/></g><text class="glabel" y="28">${t}1 大本営</text>${t === me ? `<g class="gme" transform="translate(0,-40)"><rect x="-22" y="-12" width="44" height="22" rx="11"/><text y="4">うち</text></g>` : ""}</g>`).join("");
+  const hq = Object.keys(CHQ).map(t => `<g class="ghq ${t === me ? "me" : ""}" data-me="${t}" transform="translate(${CHQ[t][0]},${CHQ[t][1]})"><g class="gicon"><path d="M-18 8 L0 -14 L18 8 L10 12 L0 4 L-10 12Z"/><path d="M-7 10 L0 1 L7 10"/><path d="M0 -14 L0 -24 L9 -21 L0 -18"/></g><text class="glabel" y="28">${t}1 大本営</text>${t === me ? `<g class="gme" transform="translate(0,-40)"><rect x="-22" y="-12" width="44" height="22" rx="11"/><text y="4">うち</text></g>` : ""}</g>`).join("");
   const pal = `<g class="gpal" transform="translate(${CPAL[0]},${CPAL[1]})"><ellipse class="gpbase" cx="0" cy="22" rx="46" ry="20"/><rect class="gpcol" x="-36" y="-6" width="72" height="30"/><ellipse class="gptop" cx="0" cy="-6" rx="36" ry="16"/><path class="gpbld" d="M-18 -4 L-18 -20 L0 -30 L18 -20 L18 -4 L0 6Z M0 -30 L0 -14 M-18 -20 L0 -10 L18 -20"/><circle class="gring pal" r="44" cy="-4"/><text class="glabel big" y="48">100 氷封宮殿</text></g>`;
   const SECT = { S: "1090,710 1090,330 470,330 470,1150", F: "1090,710 1090,330 1710,330 1710,1160", I: "1090,710 470,1150 470,1230 1710,1230 1710,1160" };
   return `<svg class="cmap game" viewBox="470 330 1240 900" role="img" aria-label="峡谷合戦のマップ"><defs>${Object.entries(SECT).map(([t, q]) => `<clipPath id="gclip${t}"><polygon points="${q}"/></clipPath>`).join("")}<pattern id="gsnow" width="80" height="60" patternUnits="userSpaceOnUse"><ellipse cx="20" cy="18" rx="16" ry="6" fill="#C3D1E8"/><ellipse cx="62" cy="44" rx="12" ry="5" fill="#C3D1E8"/></pattern></defs>
@@ -1122,7 +1156,7 @@ function foundryMap(me) {
       <g class="flabel" transform="translate(0,${b.up ? -50 : b.big ? 48 : 30})"><rect x="${-b.name.length * 6.2 - 8}" y="-11" width="${b.name.length * 12.4 + 16}" height="20" rx="5"/><text y="4">${b.name}</text></g>
       <text class="fpt" y="${b.up ? -30 : b.big ? 70 : 50}">${b.pt.toLocaleString()}点/分</text></g>`; };
   const safe = (x, t) => { const c = !me ? "#9AA3B8" : me === t ? "#4C9BF5" : "#F07A7A";
-    return `<g class="fsafe ${me === t ? "me" : ""}" transform="translate(${x},240)"><path d="M-34 0 L0 -22 L34 0 L0 22Z" style="fill:${c}"/><text y="5">${!me ? (t === "L" ? "西" : "東") : me === t ? "うち" : "相手"}</text></g>`; };
+    return `<g class="fsafe ${me === t ? "me" : ""}" data-me="${t}" transform="translate(${x},240)"><path d="M-34 0 L0 -22 L34 0 L0 22Z" style="fill:${c}"/><text y="5">${!me ? (t === "L" ? "西" : "東") : me === t ? "うち" : "相手"}</text></g>`; };
   return `<svg class="fmap" viewBox="-20 -12 630 514" role="img" aria-label="兵器工場のマップ">
     <rect x="-20" y="-12" width="630" height="514" fill="#C9CFDD"/>
     <path class="fground2" d="M295 -6 L604 240 L295 496 L-14 240Z"/><path class="fground" d="M295 14 L578 240 L295 470 L12 240Z"/>
@@ -1236,16 +1270,21 @@ async function viewPlan(key) {
   const pc = plans?.[k] || {};
   // スタート地点は毎回変わるので決めつけない。plans.json の start（その日の分）か、この端末でその日に選んだものだけを使う
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  let me = pc.start && pc.date === today ? pc.start : null;
-  try { const v = JSON.parse(localStorage.getItem("canyon-start2") || "null"); if (v?.d === today) me = v.me; } catch {}
+  const SKEY = k === "canyon" ? "canyon-start2" : "foundry-start";
+  let me = k === "canyon" && pc.start && pc.date === today ? pc.start : null;
+  try { const v = JSON.parse(localStorage.getItem(SKEY) || "null"); if (v?.d === today) me = v.me; } catch {}
+  const SOPT = k === "canyon" ? ["S", "F", "I"].map(t => [t, `${CNAME[t]}（${t}）`]) : [["L", "西（左）"], ["R", "東（右）"]];
+  // 役割分担：この端末の表（役割分担のページで作ったもの）→ plans.json の名前
+  const roster = await load("data/roster.json");
+  const RL = loadRoles(k), nm = uid => (roster?.members || []).find(m => String(m.uid) === String(uid))?.nick_name || `ID ${uid}`;
+  const memOf = id => RL?.teams?.[id]?.length ? RL.teams[id].map(nm) : (pc.teams?.[id] || []);
   let team = ""; try { team = localStorage.getItem(`plan-team-${k}`) || ""; } catch {}
   app.innerHTML = `
     <h1>作戦</h1>
     <p class="lead">本番の前に、自分の班の動きを確かめておきましょう。</p>
     <div class="seg" role="tablist">${Object.entries(EV).map(([id, x]) => `<button role="tab" aria-selected="${id === k}" data-ev="${id}">${x.emoji} ${esc(x.name)}</button>`).join("")}</div>
-    ${k === "foundry" ? `<div class="pstart"><span>今日のうちのスタート地点</span><div class="seg" role="tablist" id="fstart"><button role="tab" data-me="L">西（左）</button><button role="tab" data-me="R">東（右）</button></div></div>` : ""}
-    ${k === "canyon" ? `<div class="pstart"><span>今日のうちのスタート地点</span><div class="seg" role="tablist" id="cstart">${["S", "F", "I"].map(t => `<button role="tab" data-me="${t}">${CNAME[t]}（${t}）</button>`).join("")}</div><small id="cstartnote"></small></div>` : ""}
-    <h2>役割分担</h2>
+    <div id="pstartbox"></div>
+    <h2>役割分担 <small><a href="#/roles/${k}">班のメンバーを決める →</a></small></h2>
     <div class="pteams" id="pteams"></div>
     <h2>時間ごとの動き <small>班を選ぶと、その班だけ出ます</small></h2>
     <div class="seg" role="tablist" id="pteam"></div>
@@ -1267,26 +1306,100 @@ async function viewPlan(key) {
   app.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => { location.hash = `#/plan/${b.dataset.ev}`; });
   const draw = () => {
     const teams = P.teams(me), time = P.time(me);
-    app.querySelector("#pteams").innerHTML = teams.map(t => { const m = pc.teams?.[t.id] || [];
+    app.querySelector("#pteams").innerHTML = teams.map(t => { const m = memOf(t.id);
       return `<article class="card pteam" style="--tc:${t.c}"><header><b>${esc(t.name)}</b><small>${esc(t.who)}</small></header><p>${esc(t.job)}</p>
         <div class="pmem">${m.length ? m.map(n => `<span>${esc(n)}</span>`).join("") : `<em>メンバーは未定</em>`}</div></article>`; }).join("");
     app.querySelector("#pteam").innerHTML = [["", "全部"], ...teams.map(t => [t.id, t.name])].map(([id, n]) => `<button role="tab" data-t="${id}" aria-selected="${id === team}">${esc(n)}</button>`).join("");
     app.querySelector("#ptime").innerHTML = `<ol class="ptime">${time.map(([tm, ph, row]) => `<li><div class="pth"><b class="num">${esc(tm)}</b><span>${esc(ph)}</span></div><ul>${row.all ? `<li class="pall" style="--tc:#2A2F48"><i></i><span><b>全員</b>${esc(row.all)}</span></li>` : teams.filter(t => !team || t.id === team || t.id === "cmd" && !team).filter(t => row[t.id]).map(t => `<li style="--tc:${t.c}"><i></i><span><b>${esc(t.name)}</b>${esc(row[t.id])}</span></li>`).join("")}</ul></li>`).join("")}</ol>`;
     app.querySelectorAll("#pteam button").forEach(b => b.onclick = () => { team = b.dataset.t; try { localStorage.setItem(`plan-team-${k}`, team); } catch {} draw(); });
-    if (k === "canyon") {
-      app.querySelector("#cmapsvg").innerHTML = canyonMap(me); app.querySelector("#cguide").innerHTML = canyonGuide(me);
-      app.querySelectorAll("#cstart button").forEach(b => b.setAttribute("aria-selected", b.dataset.me === me ? "true" : "false"));
-      app.querySelector("#cstartnote").textContent = me ? "" : "まだ選ばれていません。ゲームの戦場マップで自分の大本営の場所を見て選んでください。";
-    }
+    if (k === "canyon") { app.querySelector("#cmapsvg").innerHTML = canyonMap(me); app.querySelector("#cguide").innerHTML = canyonGuide(me); }
+    else { app.querySelector("#fmapsvg").innerHTML = foundryMap(me); app.querySelector("#fguide").innerHTML = foundryGuide(me); }
+    const sb = app.querySelector("#pstartbox"), lab = SOPT.find(o => o[0] === me)?.[1];
+    sb.innerHTML = me ? `<div class="pstart ok"><span>今日のうちのスタート地点</span><b>${esc(lab)}</b><button type="button" class="rbtn" id="pchange">変える</button></div>`
+      : `<div class="pstart need"><b>まず、今日のうちのスタート地点を選んでください</b><span>${k === "canyon" ? "ゲームの戦場マップで、自分の大本営がどこにあるかを見て選びます。" : "ゲームの戦場マップで、自分の Safe zone が西（左）か東（右）かを見て選びます。"}下のマップの${k === "canyon" ? "大本営" : "Safe zone"}を押しても選べます。</span>
+        <div class="pbtns">${SOPT.map(([v, l]) => `<button type="button" data-me="${v}">${esc(l)}</button>`).join("")}</div></div>`;
+    sb.querySelectorAll("[data-me]").forEach(b => b.onclick = () => pick(b.dataset.me));
+    const ch = sb.querySelector("#pchange"); if (ch) ch.onclick = () => { me = null; try { localStorage.removeItem(SKEY); } catch {} draw(); };
+    // 地図の大本営・Safe zone を押して選ぶ
+    app.querySelectorAll(".ghq[data-me], .fsafe[data-me]").forEach(g => g.onclick = () => pick(g.dataset.me));
   };
-  app.querySelectorAll("#cstart button").forEach(b => b.onclick = () => { me = b.dataset.me; try { localStorage.setItem("canyon-start2", JSON.stringify({ d: today, me })); } catch {} draw(); });
-  let fme = null; try { const v = JSON.parse(localStorage.getItem("foundry-start") || "null"); if (v?.d === today) fme = v.me; } catch {}
-  const fdraw = () => { const box = app.querySelector("#fmapsvg"); if (!box) return; box.innerHTML = foundryMap(fme); app.querySelector("#fguide").innerHTML = foundryGuide(fme);
-    app.querySelectorAll("#fstart button").forEach(b => b.setAttribute("aria-selected", b.dataset.me === fme ? "true" : "false")); };
-  app.querySelectorAll("#fstart button").forEach(b => b.onclick = () => { fme = b.dataset.me; try { localStorage.setItem("foundry-start", JSON.stringify({ d: today, me: fme })); } catch {} fdraw(); });
-  fdraw();
+  const pick = v => { me = v; try { localStorage.setItem(SKEY, JSON.stringify({ d: today, me })); } catch {} draw(); };
   draw();
 }
+
+// ---------- 役割分担の表（2026-12-27） ----------
+// 指揮役がメンバーを班に入れる。ドラッグで入れるか、メンバーの横の選択から班を選ぶ。
+// この端末に保存し、共有リンク（#/roles/<イベント>?t=…）で配れる。作戦のページはこの端末の表 → plans.json の順で使う。
+const rolesKey = k => `roles-${k}`;
+function loadRoles(k) { try { return JSON.parse(localStorage.getItem(rolesKey(k)) || "null"); } catch { return null; } }
+function saveRoles(k, r) { try { localStorage.setItem(rolesKey(k), JSON.stringify(r)); } catch {} }
+const encRoles = r => btoa(unescape(encodeURIComponent(Object.entries(r.teams || {}).filter(([, v]) => v.length).map(([t, v]) => `${t}:${v.join(",")}`).join(";")))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const decRoles = s => { try { const t = {}; decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))).split(";").forEach(x => { const [id, v] = x.split(":"); if (id) t[id] = (v || "").split(",").filter(Boolean); }); return { teams: t }; } catch { return null; } };
+async function viewRoles(key, query) {
+  const k = EV[key] ? key : "canyon", e = EV[k], P = PLAN[k];
+  const roster = await load("data/roster.json");
+  const mem = [...(roster?.members || [])].sort((a, b) => (b.power || 0) - (a.power || 0));
+  const name = uid => mem.find(m => String(m.uid) === String(uid))?.nick_name || `ID ${uid}`;
+  const teams = P.teams(null);
+  const shared = new URLSearchParams(query || "").get("t");
+  let R = shared ? decRoles(shared) : null;
+  const isShared = !!R;
+  R = R || loadRoles(k) || { teams: {} };
+  teams.forEach(t => R.teams[t.id] = R.teams[t.id] || []);
+  const teamOf = uid => teams.find(t => R.teams[t.id].includes(String(uid)))?.id || "";
+  let q = "";
+  app.innerHTML = `
+    <h1>役割分担</h1>
+    <p class="lead">メンバーを班に入れます。ドラッグで班に入れるか、名前の横の選択から班を選んでください。</p>
+    <div class="seg" role="tablist">${Object.entries(EV).map(([id, x]) => `<button role="tab" aria-selected="${id === k}" data-ev="${id}">${x.emoji} ${esc(x.name)}</button>`).join("")}</div>
+    ${isShared ? `<div class="note rshare">共有された役割分担を開きました。この端末に保存したので、作戦のページにもこの班分けが出ます。</div>` : ""}
+    ${mem.length ? "" : `<div class="note">名簿がまだありません。名簿のデータが入ると、メンバーを選べるようになります。</div>`}
+    <div class="rwrap">
+      <div class="rteams" id="rteams"></div>
+      <aside class="card rpool"><header><b>メンバー</b><small id="rcount"></small></header>
+        <input type="search" id="rq" placeholder="名前で探す" aria-label="名前で探す">
+        <label class="ronly"><input type="checkbox" id="ronly"> まだ班に入っていない人だけ</label>
+        <ul id="rlist" class="rlist"></ul></aside>
+    </div>
+    <div class="ractions">
+      <button type="button" class="rbtn main" id="rlink">共有リンクをコピー</button>
+      <button type="button" class="rbtn" id="rchat">チャット用にコピー</button>
+      <button type="button" class="rbtn" id="rclear">全部はずす</button>
+      <span id="rmsg" class="dim"></span>
+    </div>
+    <p class="dim">表はこの端末に保存されます。みんなに見せるときは「共有リンクをコピー」で、同盟チャットなどに貼ってください。開いた人の作戦のページにも、この班分けが出ます。<a href="#/plan/${k}">作戦のページへ →</a></p>`;
+  app.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => { location.hash = `#/roles/${b.dataset.ev}`; });
+  const save = () => saveRoles(k, R);
+  if (isShared) save();
+  const move = (uid, to) => { uid = String(uid); teams.forEach(t => R.teams[t.id] = R.teams[t.id].filter(x => x !== uid)); if (to) R.teams[to].push(uid); save(); draw(); };
+  const draw = () => {
+    app.querySelector("#rteams").innerHTML = teams.map(t => `<section class="card rteam" data-team="${t.id}" style="--tc:${t.c}">
+      <header><b>${esc(t.name)}</b><small>${R.teams[t.id].length}人・${esc(t.who)}</small></header>
+      <ul>${R.teams[t.id].map(u => `<li draggable="true" data-uid="${esc(u)}"><span>${esc(name(u))}</span><button type="button" data-out="${esc(u)}" aria-label="${esc(name(u))}をはずす">×</button></li>`).join("") || `<li class="rempty">ここにドラッグ</li>`}</ul></section>`).join("");
+    const only = app.querySelector("#ronly").checked;
+    const list = mem.filter(m => (!q || String(m.nick_name).toLowerCase().includes(q)) && (!only || !teamOf(m.uid)));
+    app.querySelector("#rcount").textContent = `${mem.filter(m => teamOf(m.uid)).length} / ${mem.length}人が班に入っています`;
+    app.querySelector("#rlist").innerHTML = list.map(m => { const tid = teamOf(m.uid), t = teams.find(x => x.id === tid);
+      return `<li draggable="true" data-uid="${esc(m.uid)}" ${t ? `style="--tc:${t.c}" class="in"` : ""}><span class="rn">${esc(m.nick_name)}<small>${jp(m.power)}</small></span>
+        <select data-sel="${esc(m.uid)}" aria-label="${esc(m.nick_name)}の班"><option value="">班なし</option>${teams.map(x => `<option value="${x.id}" ${x.id === tid ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></li>`; }).join("");
+    app.querySelectorAll("[data-sel]").forEach(s => s.onchange = () => move(s.dataset.sel, s.value));
+    app.querySelectorAll("[data-out]").forEach(b => b.onclick = () => move(b.dataset.out, ""));
+    app.querySelectorAll("[draggable=true]").forEach(li => li.ondragstart = ev => { ev.dataTransfer.setData("text/plain", li.dataset.uid); ev.dataTransfer.effectAllowed = "move"; });
+    app.querySelectorAll(".rteam").forEach(sec => { sec.ondragover = ev => { ev.preventDefault(); sec.classList.add("over"); }; sec.ondragleave = () => sec.classList.remove("over");
+      sec.ondrop = ev => { ev.preventDefault(); sec.classList.remove("over"); const u = ev.dataTransfer.getData("text/plain"); if (u) move(u, sec.dataset.team); }; });
+    const pool = app.querySelector(".rpool"); pool.ondragover = ev => ev.preventDefault(); pool.ondrop = ev => { ev.preventDefault(); const u = ev.dataTransfer.getData("text/plain"); if (u) move(u, ""); };
+  };
+  app.querySelector("#rq").oninput = ev => { q = ev.target.value.trim().toLowerCase(); draw(); };
+  app.querySelector("#ronly").onchange = draw;
+  const msg = t => { const m = app.querySelector("#rmsg"); m.textContent = t; setTimeout(() => m.textContent = "", 3000); };
+  const copy = async (text, ok) => { try { await navigator.clipboard.writeText(text); msg(ok); } catch { prompt("コピーしてください", text); } };
+  app.querySelector("#rlink").onclick = () => copy(`${location.origin}${location.pathname}#/roles/${k}?t=${encRoles(R)}`, "共有リンクをコピーしました");
+  app.querySelector("#rchat").onclick = () => copy(`【${e.name} 役割分担】\n` + teams.filter(t => R.teams[t.id].length).map(t => `■${t.name}：${R.teams[t.id].map(name).join("、")}`).join("\n"), "チャット用の文をコピーしました");
+  app.querySelector("#rclear").onclick = () => { if (!confirmClear()) return; teams.forEach(t => R.teams[t.id] = []); save(); draw(); };
+  const confirmClear = () => { const b = app.querySelector("#rclear"); if (b.dataset.sure) { delete b.dataset.sure; b.textContent = "全部はずす"; return true; } b.dataset.sure = 1; b.textContent = "もう一度押すと全部はずします"; setTimeout(() => { delete b.dataset.sure; b.textContent = "全部はずす"; }, 3000); return false; };
+  draw();
+}
+
 
 let baseTitle = document.title;
 async function route() {
@@ -1303,6 +1416,7 @@ async function route() {
     if (page === "members") await viewMembers();
     else if (page === "events") await viewEventsGuide(parts[1] || "");
     else if (page === "plan") await viewPlan(parts[1] || "");
+    else if (page === "roles") { const [rk, rq = ""] = (parts[1] || "").split("?"); await viewRoles(rk, rq); }
     else if (page === "formations") await viewFormations();
     else if (page === "tools") await viewTools();
     else if (page === "member") await viewMember(decodeURIComponent(parts[1] || ""));
@@ -1419,7 +1533,7 @@ async function route() {
     power: ["kingdom", "3476 のいまを見てみよう"], alliance: ["kingdom", "同盟のみんなの顔ぶれだよ"], ranking: ["kingdom", "みんながんばってる！"], record: ["kingdom", "今週伸びたのはだれかな？"], player: ["kingdom", "強さのひみつを見てみよう"], map: ["kingdom", "王国の地図だよ"], rules: ["kingdom", "ルールを守って、なかよくね"],
     start: ["start", "ようこそ 3476 へ！"], migration: ["start", "新しい仲間、大かんげい！"],
     // 同盟サイト
-    members: ["kingdom", "同盟のなかまたちだよ"], formations: ["war", "この編成でいこう！"], guides: ["prep", "迷ったらここを見てね"], member: ["kingdom", "強さのひみつを見てみよう"], plan: ["war", "作戦を立てよう！"],
+    members: ["kingdom", "同盟のなかまたちだよ"], formations: ["war", "この編成でいこう！"], guides: ["prep", "迷ったらここを見てね"], member: ["kingdom", "強さのひみつを見てみよう"], plan: ["war", "作戦を立てよう！"], roles: ["war", "だれがどこへ行くか決めよう"],
   };
   const isAlliance = /同盟サイト/.test(document.title + (document.querySelector("header")?.textContent || ""));
   const pageKey = () => {
