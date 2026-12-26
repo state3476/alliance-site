@@ -199,23 +199,15 @@
   .evtl b { font-size: 13px; } .evtl small { font-size: 11px; color: var(--muted); } .evtl span { font-size: 11px; line-height: 1.5; }
   .evtick { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); padding: 2px 2px 0; }
   .fdmap { position: relative; height: 300px; margin-bottom: 10px; background: radial-gradient(circle at 50% 50%, #FFF3E6, #EEF1FA 70%); overflow: hidden; }
-  .fdb { position: absolute; transform: translate(-50%, -50%); font: inherit; font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--line); background: #FFFFFF; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .fdb { position: absolute; transform: translate(-50%, -50%); font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--line); background: #FFFFFF; color: var(--ink); white-space: nowrap; }
   .fdb.fd-c { font-size: 14px; padding: 12px 16px; border-color: #E8A27C; } .fdb.fd-t { border-color: #C9D3F6; }
-  .fdb.on { background: var(--grad-btn); color: #FFFFFF; border-color: transparent; box-shadow: var(--halo); }
   .fdnote { position: absolute; left: 10px; bottom: 6px; font-size: 10px; color: var(--muted); }
   .evbld { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-  .evb { font: inherit; text-align: left; color: var(--ink); cursor: pointer; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; border: 2px solid transparent; }
-  .evb.on { border-color: var(--accent); background: #F4F6FF; }
+  .evb { padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; border: 2px solid transparent; }
   .evbh b { font-size: 15px; } .evbh small { margin-left: 6px; color: var(--muted); }
   .evpt { grid-row: 1 / 3; grid-column: 2; text-align: right; align-self: center; } .evpt b { display: block; font-size: 20px; } .evpt small { font-size: 10px; color: var(--muted); }
   .evbar { height: 8px; border-radius: 999px; background: var(--sunk); overflow: hidden; align-self: center; } .evbar i { display: block; height: 100%; background: linear-gradient(90deg, #8EA2EE, #E8784A); }
   .evbx { grid-column: 1 / -1; font-size: 12px; color: var(--muted); line-height: 1.5; }
-  .evown { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--accent); }
-  .evcnt { display: inline-flex; align-items: center; gap: 8px; } .evcnt i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); font-size: 16px; } .evcnt em { font-style: normal; min-width: 1.5em; text-align: center; font-size: 15px; }
-  .evcalc { margin-top: 10px; padding: 14px 16px; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; align-items: end; position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 8px 24px rgba(29,35,64,.12); }
-  .evcalc small { display: block; font-size: 11px; color: var(--muted); } .evcalc b { font-size: 22px; } .evcalc span { font-size: 11px; color: var(--muted); margin-left: 4px; }
-  .evcalc input { width: 100%; accent-color: var(--accent); }
-  #evsum { color: var(--flame-ink, #A2492A); }
   .evrules { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
   .evrules article { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 12px 14px; }
   .evi { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); font-size: 20px; }
@@ -230,7 +222,6 @@
     .evnums { grid-template-columns: 1fr 1fr; } .evweek { grid-auto-flow: row; }
     .evtl { flex-direction: column; } .evtl div { flex: none !important; } .evtick { display: none; }
     .fdmap { height: 260px; } .fdb { font-size: 10px; padding: 4px 6px; } .fdb.fd-c { font-size: 12px; padding: 8px 10px; }
-    .evcalc { grid-template-columns: 1fr 1fr; } .evcalc > div:nth-child(2) { grid-column: 1 / -1; order: 3; }
   }
   .about { padding: 8px 16px; }
   /* うんちく（2026-12-24） */
@@ -971,17 +962,15 @@ async function viewEventsGuide(key) {
     <div class="evtl">${e.phases.map(([a, b, t, x]) => `<div style="flex:${b - a}"><b>${esc(t)}</b><small>${a}〜${b}分</small><span>${esc(x)}</span></div>`).join("")}</div>
     <div class="evtick"><span>0</span><span>15</span><span>30</span><span>45</span><span>60分</span></div>
 
-    <h2>どこを取るといい？ <small>押すと「うちが持ってる」になって、点数を計算します</small></h2>
-    ${k === "foundry" ? `<div class="fdmap card" aria-label="兵器工場の配置のイメージ">${FD_MAP.map(([id, x, y], i) => { const b = e.bld.find(q => q[4] === id); return `<button type="button" class="fdb fd-${id}" data-b="${e.bld.indexOf(b)}" data-i="${i}" style="left:${x}%;top:${y}%">${esc(b[0].replace("武器", "").replace("スチーム", "").replace("王室兵器工場", "王室"))}</button>`; }).join("")}<small class="fdnote">配置はイメージです（altema.jp の地図をもとに簡単にしたもの）</small></div>` : ""}
-    <div class="evbld">${e.bld.map((b, i) => `<button type="button" class="card evb" data-b="${i}" ${b[1] == null ? 'data-n="1"' : ""}>
+    <h2>どこを取るといい？ <small>建物ごとの、持っているあいだ毎分もらえる点数</small></h2>
+    ${k === "foundry" ? `<div class="fdmap card" aria-label="兵器工場の配置のイメージ">${FD_MAP.map(([id, x, y], i) => { const b = e.bld.find(q => q[4] === id); return `<span class="fdb fd-${id}" style="left:${x}%;top:${y}%">${esc(b[0].replace("武器", "").replace("スチーム", "").replace("王室兵器工場", "王室"))}</span>`; }).join("")}<small class="fdnote">配置はイメージです（altema.jp の地図をもとに簡単にしたもの）</small></div>` : ""}
+    <div class="evbld">${e.bld.map((b, i) => `<div class="card evb">
       <span class="evbh"><b>${esc(b[0])}</b>${b[1] ? `<small>×${b[1]}</small>` : ""}</span>
       <span class="evbar"><i style="width:${Math.max(4, b[2] / maxPt * 100)}%"></i></span>
       <span class="evpt"><b class="num">${int(b[2])}</b><small>点/分</small></span>
       ${b[3] ? `<span class="evbx">${esc(b[3])}</span>` : ""}
-      <span class="evown" data-own>${b[1] == null ? `<span class="evcnt"><i data-d="-1">−</i><em>0</em><i data-d="1">＋</i></span>` : "うちが持ってる？"}</span>
-    </button>`).join("")}</div>
-    <div class="card evcalc"><div><small>うちが持っているぶん</small><b class="num" id="evper">0</b><span>点/分</span></div><div><small>残り</small><input type="range" id="evmin" min="1" max="60" value="30" aria-label="残りの分"><b class="num" id="evminv">30分</b></div><div><small>このまま行くと</small><b class="num" id="evsum">0</b><span>点</span></div></div>
-    <p class="dim">${k === "foundry" ? `全部の施設を持つと毎分 ${int(total)} 点。そのうち王室兵器工場だけで約${Math.round(1800 / total * 100)}%です。初回に取ったときのボーナス点は計算に入れていません。` : `遺跡群・遺跡・空港・見張り塔は数がマップしだいなので、＋−で数を入れてください。最後に宮殿を持っているときの +${int(e.bonus)} は「このまま行くと」に足しています。`}</p>
+    </div>`).join("")}</div>
+    <p class="dim">${k === "foundry" ? `全部の施設を持つと毎分 ${int(total)} 点。そのうち王室兵器工場だけで約${Math.round(1800 / total * 100)}%です。初回に取ったときは、表の「初回」の点も入ります。` : `宮殿の +${int(e.bonus)} は、毎分1,800点の約28分ぶんです。`}</p>
 
     <h2>知っておきたいルール</h2>
     <div class="evrules">${e.rules.map(([i, t, x]) => `<article class="card"><span class="evi">${i}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></article>`).join("")}</div>
@@ -995,30 +984,6 @@ async function viewEventsGuide(key) {
     </div>
     <p class="dim evsrc">出典：${e.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("・")}。数字はアップデートで変わることがあります。いちばん確かなのはゲーム内のイベント画面の説明です。</p>`;
   app.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => { location.hash = `#/events/${b.dataset.ev}`; });
-  // 点数の計算
-  const own = e.bld.map(b => b[1] == null ? 0 : 0); // 持っている数
-  const per = () => e.bld.reduce((s, b, i) => s + own[i] * b[2], 0);
-  const draw = () => {
-    const m = Number(app.querySelector("#evmin").value), pm = per();
-    const palace = k === "canyon" && own[0] > 0 ? e.bonus : 0;
-    app.querySelector("#evper").textContent = int(pm);
-    app.querySelector("#evminv").textContent = `${m}分`;
-    app.querySelector("#evsum").textContent = int(pm * m + palace);
-    app.querySelectorAll(".evb").forEach(el => { const i = +el.dataset.b; el.classList.toggle("on", own[i] > 0); const em = el.querySelector("em"); if (em) em.textContent = own[i]; else el.querySelector("[data-own]").textContent = own[i] ? (e.bld[i][1] > 1 ? `うちが ${own[i]}/${e.bld[i][1]}` : "うちのもの！") : "うちが持ってる？"; });
-    app.querySelectorAll(".fdb").forEach(el => el.classList.toggle("on", !!el.dataset.on));
-  };
-  app.querySelectorAll(".evb").forEach(el => el.onclick = ev => {
-    const i = +el.dataset.b, b = e.bld[i];
-    if (b[1] == null) { const d = ev.target.closest("[data-d]"); if (!d) return; own[i] = Math.max(0, Math.min(20, own[i] + Number(d.dataset.d))); }
-    else { own[i] = own[i] >= b[1] ? 0 : own[i] + 1; app.querySelectorAll(`.fdb[data-b="${i}"]`).forEach((f, n) => { if (n < own[i]) f.dataset.on = 1; else delete f.dataset.on; }); }
-    draw();
-  });
-  app.querySelectorAll(".fdb").forEach(el => el.onclick = () => {
-    const i = +el.dataset.b; if (el.dataset.on) delete el.dataset.on; else el.dataset.on = 1;
-    own[i] = app.querySelectorAll(`.fdb[data-b="${i}"][data-on]`).length; draw();
-  });
-  app.querySelector("#evmin").oninput = draw;
-  draw();
 }
 
 let baseTitle = document.title;
