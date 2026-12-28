@@ -107,15 +107,16 @@ async function fetchPlayers(members, log) {
   const today = jstDay(Date.now());
   let idx = null;
   try { idx = JSON.parse(await fs.readFile(path.join(PLAYERS, "index.json"), "utf8")); } catch {}
-  if (idx?.date === today) { log.push("メンバーの詳細: 今日は取得済み"); return; }
+  // 2026-12-28: 1日1回 → 前回から6時間たっていれば取る。max_age も 3600 に（1日前のデータを返されて反映が遅れていたため）
+  if (idx?.updated_at && Date.now() - Date.parse(idx.updated_at) < 6 * 3600e3) { log.push("メンバーの詳細: 前回から6時間たっていないので飛ばす"); return; }
   const list = members.filter((m) => m.uid != null);
   if (budget < list.length * 2 + 50) { log.push(`メンバーの詳細: 回数が足りないので飛ばす（残り ${budget}）`); return; }
   const rows = [];
   for (let i = 0; i < list.length; i += 50) {
     const part = list.slice(i, i + 50), ids = part.map((m) => m.uid).join(",");
-    const r = await api(`/players?ids=${ids}&id_type=uid&include=base,heroes,ranks,chief_gear,troops&max_age=86400`);
+    const r = await api(`/players?ids=${ids}&id_type=uid&include=base,heroes,ranks,chief_gear,troops&max_age=3600`);
     budget -= part.length - 1; lastCallAt = Date.now() + (part.length - 1) * 1000; // 1人1回なので、人数ぶん待つ
-    const s = await api(`/players/stats?ids=${ids}&id_type=uid&max_age=86400`);
+    const s = await api(`/players/stats?ids=${ids}&id_type=uid&max_age=3600`);
     budget -= part.length - 1; lastCallAt = Date.now() + (part.length - 1) * 1000;
     const got = firstArray(r, ["players", "items"]), st = new Map(firstArray(s, ["players", "items"]).map((x) => [String(x.uid), x.stats ?? null]));
     for (const o of got) {
